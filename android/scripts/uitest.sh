@@ -12,6 +12,9 @@ adb shell settings put global animator_duration_scale 0
 status=0
 for layout in phone tablet; do
   if [ "$layout" = tablet ]; then adb shell wm size 2560x1600; adb shell wm density 320; else adb shell wm size reset; adb shell wm density reset; fi
+  # A fresh app for each run (settings of the previous run would carry over)
+  adb shell pm clear com.michi635.slicer >/dev/null
+  adb logcat -c
   sleep 3
   mkdir -p "$OUT/$layout"
   timeout 2400 adb shell am instrument -w -r -e layout "$layout" -e class com.michi635.slicer.AppTest \

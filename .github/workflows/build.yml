@@ -80,6 +80,8 @@ jobs:
     needs: engine-x86_64
     runs-on: ubuntu-24.04
     timeout-minutes: 150
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -133,6 +135,16 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
           script: bash android/scripts/uitest.sh ui-test
+
+      # Also as a branch (ui-test-results): reachable with plain git where artifact downloads are blocked.
+      - name: Publish report and screenshots to branch ui-test-results
+        if: always()
+        run: |
+          [ -d ui-test ] || exit 0
+          cd ui-test
+          git init -q && git checkout -q -b ui-test-results && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q -m "UI test run ${{ github.run_number }}"
+          git push -f -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ui-test-results
 
       - uses: actions/upload-artifact@v4
         if: always()
