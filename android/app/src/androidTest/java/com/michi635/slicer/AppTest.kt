@@ -83,8 +83,20 @@ class AppTest {
         line((if (ok) "ok   " else "FAIL ") + name + (detail?.let { " ($it)" } ?: ""))
     }
 
+    /** Memory of the app process: number of mappings and the largest kinds, resident and virtual size. */
+    private fun memory(): String {
+        val maps = runCatching { File("/proc/self/maps").readLines() }.getOrDefault(emptyList())
+        val kinds = maps.groupingBy { l -> l.split(Regex("\\s+")).getOrNull(5)?.substringBefore(" (")?.substringAfterLast('/')?.take(40) ?: "anon" }
+            .eachCount().entries.sortedByDescending { it.value }.take(4).joinToString { "${it.key.ifEmpty { "anon" }}=${it.value}" }
+        val status = runCatching { File("/proc/self/status").readLines() }.getOrDefault(emptyList())
+        fun kb(k: String) = status.firstOrNull { it.startsWith(k) }?.filter { it.isDigit() }?.toLongOrNull()?.div(1024) ?: -1
+        val rt = Runtime.getRuntime()
+        return "maps ${maps.size} ($kinds) · RSS ${kb("VmRSS")} MB · virt ${kb("VmSize")} MB · Java ${(rt.totalMemory() - rt.freeMemory()) shr 20} MB"
+    }
+
     private fun step(name: String, block: () -> Unit) {
         line("== $name")
+        line("     Speicher: ${memory()}")
         try {
             block()
         } catch (t: Throwable) {
