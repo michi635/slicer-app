@@ -12,6 +12,9 @@ adb shell settings put global animator_duration_scale 0
 # The emulator's own launcher sometimes stops responding under load; its dialog would block every tap
 adb shell settings put global hide_error_dialogs 1
 adb shell settings put global anr_show_background 0
+# Its home screen starves under the slicing load and pops "Pixel Launcher isn't responding" over the app:
+# the test needs no home screen
+for l in com.google.android.apps.nexuslauncher com.android.launcher3; do adb shell pm disable-user --user 0 $l >/dev/null 2>&1; adb shell am force-stop $l >/dev/null 2>&1; done
 status=0
 for layout in phone tablet; do
   if [ "$layout" = tablet ]; then adb shell wm size 2560x1600; adb shell wm density 320; else adb shell wm size reset; adb shell wm density reset; fi
