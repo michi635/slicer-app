@@ -615,6 +615,16 @@ class AppTest {
         }
 
         step("Ergebnis: Aufteilung nach Element, Filament und Farbwechsel") {
+            // Where does the memory go while the preview loads?
+            line("     Speicher direkt: ${memory()}")
+            for (i in 1..6) { Thread.sleep(1500); line("     Speicher +${i * 1.5}s: ${memory()}") }
+            vm.result?.gcode?.let { f ->
+                val l = com.michi635.slicer.model.GcodePreview.read(f)
+                line("     Vorschau: ${l.size} Schichten, ${l.sumOf { it.count }} Bahnen")
+            }
+            line("     Speicher nach Einlesen: ${memory()}")
+            Runtime.getRuntime().gc(); Thread.sleep(1000)
+            line("     Speicher nach GC: ${memory()}")
             val u = vm.result?.usage
             check("Aufteilung von der Engine", u != null)
             u ?: return@step
@@ -644,6 +654,10 @@ class AppTest {
         }
 
         step("Ergebnis: Vorschau-Schalter") {
+            button("Draufsicht").go(); idle(1500)
+            line("     Speicher Draufsicht: ${memory()}")
+            button("3D").go(); idle(1500)
+            line("     Speicher wieder 3D: ${memory()}")
             button("Nur aktuelle Schicht").go(); shot("vorschau_schicht")
             button("Ganzes Teil").go()
             button("Nach Filament").go(); shot("vorschau_nach_filament")
