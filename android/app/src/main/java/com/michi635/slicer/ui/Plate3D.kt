@@ -43,8 +43,6 @@ object PlateCamera {
     @Volatile var viewProjection: FloatArray? = null
     @Volatile var width = 1
     @Volatile var height = 1
-    /** What the last touch gesture did, for the UI test report. */
-    @Volatile var lastGesture = ""
 
     /** Screen position (pixels in the view) of a point on the plate, or null before the first frame. */
     fun project(x: Float, y: Float, z: Float): FloatArray? {
@@ -181,10 +179,8 @@ class PlateGLView(context: Context) : GLSurfaceView(context) {
                 dragId = hit?.first
                 dragZ = hit?.second ?: 0f
                 dragPoint = if (hit != null) planePoint(event.x, event.y, dragZ) else null
-                PlateCamera.lastGesture = "down(%.0f,%.0f) hit=${hit?.first} z=%.1f plane=${dragPoint?.joinToString { "%.1f".format(it) }}"
-                    .format(event.x, event.y, dragZ)
             }
-            MotionEvent.ACTION_POINTER_DOWN -> { multiTouch = true; dragId = null; PlateCamera.lastGesture += " multi" }
+            MotionEvent.ACTION_POINTER_DOWN -> { multiTouch = true; dragId = null }
             MotionEvent.ACTION_MOVE -> {
                 if (!moved && hypot(event.x - downX, event.y - downY) > slop) {
                     moved = true
@@ -197,12 +193,10 @@ class PlateGLView(context: Context) : GLSurfaceView(context) {
                         val from = dragPoint
                         val to = planePoint(event.x, event.y, dragZ)
                         if (from != null && to != null) {
-                            PlateCamera.lastGesture += " m"
                             onMove((to[0] - from[0]).toDouble(), (to[1] - from[1]).toDouble())
                             dragPoint = to
                         }
                     } else {
-                        PlateCamera.lastGesture += " o"
                         renderer.orbit(event.x - lastX, event.y - lastY)
                         requestRender()
                     }
@@ -210,7 +204,6 @@ class PlateGLView(context: Context) : GLSurfaceView(context) {
                 lastX = event.x; lastY = event.y
             }
             MotionEvent.ACTION_UP -> {
-                PlateCamera.lastGesture += " up(%.0f,%.0f) moved=$moved".format(event.x, event.y)
                 if (!moved && !multiTouch) onSelect(dragId)
                 dragId = null; dragPoint = null
             }
