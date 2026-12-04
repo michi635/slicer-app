@@ -602,6 +602,35 @@ class AppTest {
             shot("ergebnis_1")
         }
 
+        step("Ergebnis: Aufteilung nach Element, Filament und Farbwechsel") {
+            val u = vm.result?.usage
+            check("Aufteilung von der Engine", u != null)
+            u ?: return@step
+            check("Elemente: Außenwand, Innenwand, Füllung", u.features.map { it.label }.containsAll(listOf("Außenwand", "Innenwand", "Füllung")),
+                u.features.joinToString { it.label })
+            check("Zwei Filamente aufgeteilt", u.filaments.size == 2 && u.filaments.all { it.features.isNotEmpty() }, u.filaments.size)
+            val sum = u.filaments.sumOf { it.grams }
+            check("Summe je Filament = Gesamtgewicht", kotlin.math.abs(sum - vm.result!!.weightGrams) < 0.05 * vm.result!!.weightGrams,
+                "%.1f g / %.1f g".format(sum, vm.result!!.weightGrams))
+            check("Farbwechsel mit Zeit", u.changes == vm.result!!.filamentChanges && u.changeSeconds > 0,
+                "${u.changes}× · ${u.changeSeconds.toInt()} s")
+            u.features.take(6).forEach { line("     %-22s %6.0f s  %6.2f g".format(it.label, it.seconds, it.grams)) }
+            line("     Farbwechsel: ${u.changes}×, ${u.changeSeconds.toInt()} s, gespült %.2f g".format(u.flushGrams))
+            rule.onNode(hasTestTag("usageFeatures")).performScrollTo()
+            check("Tabelle Elemente sichtbar", rule.onAllNodes(hasTestTag("usage:Außenwand"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
+            shot("ergebnis_1_elemente")
+            rule.onNode(hasTestTag("usageFilament:1")).performScrollTo()
+            shot("ergebnis_1_je_filament")
+            // Close and open a filament card
+            rule.onNode(hasTestTag("usageFilament:1")).performClick(); idle()
+            check("Filament zugeklappt", rule.onAllNodes(hasContentDescription("Aufklappen"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
+            rule.onNode(hasTestTag("usageFilament:1")).performClick(); idle()
+            rule.onNode(hasTestTag("usageChanges")).performScrollTo()
+            check("Farbwechsel-Block", rule.onAllNodes(hasText("Zeit je Wechsel"), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
+            shot("ergebnis_1_farbwechsel")
+            rule.onNode(hasText("Druckzeit (Schätzung)")).performScrollTo()
+        }
+
         step("Ergebnis: Vorschau-Schalter") {
             button("Nur aktuelle Schicht").go(); shot("vorschau_schicht")
             button("Ganzes Teil").go()
