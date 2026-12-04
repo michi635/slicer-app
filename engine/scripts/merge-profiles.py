@@ -46,11 +46,14 @@ def main(extra, system):
             # OrcaSlicer loads the index in order and needs every parent before the profiles inheriting it:
             # add our profiles parents first (a parent among them may sort after its children by name).
             def add(name, seen=()):
-                if name in known or name not in new:
+                if name in known:
                     return
+                if name not in new:
+                    sys.exit(f"{vendor}: parent profile {name!r} does not exist")
                 if name in seen:
                     sys.exit(f"inheritance loop at {name}")
-                add(new[name][1], seen + (name,))
+                if new[name][1] and not new[name][1].startswith("fdm_"):
+                    add(new[name][1], seen + (name,))
                 entries.append({"name": name, "sub_path": new[name][0]})
                 known.add(name)
             for name in sorted(new):

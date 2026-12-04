@@ -1,11 +1,11 @@
 {
     "type": "process",
-    "name": "0.16mm Überhänge @Anycubic Kobra X 0.4 nozzle",
-    "inherits": "0.16mm Standard @Anycubic Kobra X 0.4 nozzle",
+    "name": "0.16mm Überhänge @Anycubic Kobra X",
+    "inherits": "0.16mm Standard @Anycubic Kobra X",
     "from": "system",
     "setting_id": "OPAKX104",
     "instantiation": "true",
-    "print_settings_id": "0.16mm Überhänge @Anycubic Kobra X 0.4 nozzle",
+    "print_settings_id": "0.16mm Überhänge @Anycubic Kobra X",
     "compatible_printers": [
         "Anycubic Kobra X 0.4 nozzle"
     ],

@@ -157,6 +157,12 @@ struct Engine
             std::string preferred = bundle->printers.get_selected_preset().config.opt_string("default_print_profile");
             preferred             = preferred.substr(0, preferred.find(';'));
             const Preset     *choice    = bundle->prints.find_preset(preferred, false);
+            // The Kobra X names its default "… @Anycubic Kobra X 0.4 nozzle", its qualities "… @Anycubic Kobra X".
+            if (!usable_process(choice) && boost::ends_with(preferred, " nozzle")) {
+                const size_t cut = preferred.rfind(' ', preferred.size() - 8);
+                if (cut != std::string::npos)
+                    choice = bundle->prints.find_preset(preferred.substr(0, cut), false);
+            }
             if (!usable_process(choice)) {
                 choice = nullptr;
                 for (const Preset &p : bundle->prints)

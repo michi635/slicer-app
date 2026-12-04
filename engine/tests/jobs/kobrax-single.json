@@ -1,6 +1,6 @@
 {
   "printer": "Anycubic Kobra X 0.4 nozzle",
-  "process": "0.20mm Standard @Anycubic Kobra X 0.4 nozzle",
+  "process": "0.20mm Standard @Anycubic Kobra X",
   "filaments": [
     {
       "preset": "Anycubic PLA @Anycubic Kobra X 0.4 nozzle",

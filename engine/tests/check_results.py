@@ -54,7 +54,8 @@ def check_describe(results):
     for name, printer, processes in (("describe-s1", "Anycubic Kobra S1 0.4 nozzle", 15),
                                      ("describe-3max", "Anycubic Kobra 3 Max 0.4 nozzle", 13),
                                      ("describe-kobrax", "Anycubic Kobra X 0.4 nozzle", 16)):
-        default_process = "0.20mm Standard @" + printer
+        # OrcaSlicer names the Kobra X qualities without the nozzle ("0.20mm Standard @Anycubic Kobra X")
+        default_process = "0.20mm Standard @" + printer.replace("Kobra X 0.4 nozzle", "Kobra X")
         r = reply(results, name)
         if not r:
             continue

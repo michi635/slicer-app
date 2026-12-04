@@ -1,11 +1,11 @@
 {
     "type": "process",
-    "name": "0.20mm Extra stabil @Anycubic Kobra X 0.4 nozzle",
-    "inherits": "0.20mm Standard @Anycubic Kobra X 0.4 nozzle",
+    "name": "0.20mm Extra stabil @Anycubic Kobra X",
+    "inherits": "0.20mm Standard @Anycubic Kobra X",
     "from": "system",
     "setting_id": "OPAKX103",
     "instantiation": "true",
-    "print_settings_id": "0.20mm Extra stabil @Anycubic Kobra X 0.4 nozzle",
+    "print_settings_id": "0.20mm Extra stabil @Anycubic Kobra X",
     "compatible_printers": [
         "Anycubic Kobra X 0.4 nozzle"
     ],
