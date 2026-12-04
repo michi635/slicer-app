@@ -127,7 +127,16 @@ class AppTest {
     private fun SemanticsNodeInteraction.go(): SemanticsNodeInteraction {
         runCatching { doing = fetchSemanticsNode().config.toString().take(160) }
         runCatching { performScrollTo() }
-        performClick()
+        try {
+            performClick()
+        } catch (e: AssertionError) {
+            // The emulator sometimes refuses injected touches for a moment (window focus); then press the button
+            // the way accessibility services do: it still runs that very button's action
+            if (e.message?.contains("inject") != true) throw e
+            line("     (Tipp abgewiesen, Knopf über die Bedienungshilfe ausgelöst)")
+            idle(500)
+            performSemanticsAction(SemanticsActions.OnClick)
+        }
         idle()
         return this
     }
