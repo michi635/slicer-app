@@ -13,6 +13,7 @@ import com.michi635.slicer.engine.SlicerCore
 import com.michi635.slicer.model.Catalog
 import com.michi635.slicer.model.ColorChange
 import com.michi635.slicer.model.Filament
+import com.michi635.slicer.model.Usage
 import com.michi635.slicer.model.FilamentSlot
 import com.michi635.slicer.model.Mesh
 import com.michi635.slicer.model.PlateObject
@@ -458,7 +459,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             val warnings = r.optJSONArray("warnings")?.let { a -> (0 until a.length()).map { a.getString(it) } } ?: emptyList()
             val gcode = File(r.optString("gcode", out.path))
             result = SliceResult(gcode, gcode.name, s.optDouble("time"), s.optDouble("weight"), s.optInt("layer_count"),
-                s.optInt("filament_changes"), filaments, warnings)
+                s.optInt("filament_changes"), filaments, warnings, Usage.parse(r.optJSONObject("usage")))
         }
     }
 

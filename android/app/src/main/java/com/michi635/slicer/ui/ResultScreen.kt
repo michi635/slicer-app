@@ -131,7 +131,12 @@ fun ResultScreen(vm: MainViewModel, r: SliceResult) {
                 SectionTitle("Schichtvorschau")
                 LayerPreview(r.gcode, vm.printer, vm.slots.map { parseColor(it.color) }, Modifier.fillMaxWidth())
 
-                if (r.filaments.isNotEmpty()) {
+                val usage = r.usage
+                if (usage != null) {
+                    UsageByFeature(usage, r.timeSeconds)
+                    if (usage.filaments.isNotEmpty()) UsageByFilament(usage, vm)
+                    FilamentChanges(usage)
+                } else if (r.filaments.isNotEmpty()) {
                     SectionTitle("Verbrauch je Filament")
                     r.filaments.forEach { (slot, meters, grams) ->
                         val s = vm.slots.getOrNull(slot - 1)

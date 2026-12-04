@@ -21,6 +21,7 @@
 #include "libslic3r/Arrange.hpp"
 #include "libslic3r/BoundingBox.hpp"
 #include "libslic3r/Exception.hpp"
+#include "libslic3r/ExtrusionEntity.hpp"
 #include "libslic3r/FlushVolCalc.hpp"
 #include "libslic3r/GCode/GCodeProcessor.hpp"
 #include "libslic3r/GCode/GCodeStatistics.hpp"
@@ -1130,6 +1131,70 @@ json run_arrange(Engine &engine, const Job &job)
     return {{"ok", true}, {"objects", object_positions(model)}, {"prime_tower", tower_json(tower)}};
 }
 
+// Material and time per filament and per feature (outer wall, infill, support, ...), the flush of each filament and the
+// filament changes, for the result screen. Summed like the statistics file: a feature gets the time of its extrusions.
+json usage_json(const GCodeProcessorResult &result)
+{
+    constexpr size_t normal = static_cast<size_t>(PrintEstimatedStatistics::ETimeMode::Normal);
+    const auto area = [&result](size_t f) {
+        const double d = f < result.filament_diameters.size() ? double(result.filament_diameters[f]) : 1.75;
+        return M_PI * 0.25 * d * d;
+    };
+    const auto grams = [&result](size_t f, double volume) {
+        const double density = f < result.filament_densities.size() && result.filament_densities[f] > 0.f ?
+                                   double(result.filament_densities[f]) : 1.24;
+        return 0.001 * volume * density;
+    };
+    const auto round2 = [](double v) { return std::round(v * 100.) / 100.; };
+    struct Use { double time = 0., volume = 0.; };
+    std::map<size_t, std::map<std::string, Use>> per_filament;
+    std::map<std::string, Use>                   features;
+    double                                       travel = 0.;
+    for (const GCodeProcessorResult::MoveVertex &move : result.moves) {
+        const double time = move.time[normal];
+        if (move.type == EMoveType::Travel)
+            travel += time;
+        if (move.type != EMoveType::Extrude || move.internal_only)
+            continue;
+        const std::string role   = ExtrusionEntity::role_to_string(move.extrusion_role);
+        const double      volume = double(move.delta_extruder) * area(move.extruder_id);
+        Use &u = per_filament[move.extruder_id][role];
+        u.time += time;
+        u.volume += volume;
+        Use &f = features[role];
+        f.time += time;
+        f.volume += volume;
+    }
+    const PrintEstimatedStatistics &stats     = result.print_statistics;
+    json                            filaments = json::array();
+    for (const auto &[f, total] : stats.total_volumes_per_extruder) {
+        json   feats = json::object();
+        double time  = 0.;
+        for (const auto &[role, u] : per_filament[f]) {
+            feats[role] = json{ { "time", std::round(u.time) }, { "weight", round2(grams(f, u.volume)) } };
+            time += u.time;
+        }
+        const auto   flush        = stats.flush_per_filament.find(f);
+        const double flush_volume = flush == stats.flush_per_filament.end() ? 0. : flush->second;
+        filaments.push_back(json{ { "id", f + 1 },
+                                  { "weight", round2(grams(f, total)) },
+                                  { "length", std::round(total / area(f)) / 1000. },
+                                  { "time", std::round(time) },
+                                  { "flush", round2(grams(f, flush_volume)) },
+                                  { "features", feats } });
+    }
+    json feats = json::object();
+    for (const auto &[role, u] : features)
+        feats[role] = json{ { "time", std::round(u.time) }, { "volume", std::round(u.volume) } };
+    const double change_time = double(stats.total_filament_load_time) + double(stats.total_filament_unload_time) +
+                               double(stats.total_tool_change_time);
+    return json{ { "filaments", filaments },
+                 { "features", feats },
+                 { "travel_time", std::round(travel) },
+                 { "prepare_time", std::round(stats.modes[normal].prepare_time) },
+                 { "changes", json{ { "count", stats.total_filament_changes }, { "time", std::round(change_time) } } } };
+}
+
 json run_slice(Engine &engine, const Job &job, const std::string &out_path)
 {
     progress(2, "Profile vorbereiten");
@@ -1196,6 +1261,7 @@ json run_slice(Engine &engine, const Job &job, const std::string &out_path)
     out["gcode"]       = gcode_path;
     out["statistics"]  = statistics_path;
     out["summary"]     = statistics["summary"];
+    out["usage"]       = usage_json(gcode_result);
     out["objects"]     = object_positions(model);
     out["prime_tower"] = tower_json(tower);
     json w = json::array();

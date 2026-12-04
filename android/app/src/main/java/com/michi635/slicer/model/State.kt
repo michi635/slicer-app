@@ -157,6 +157,84 @@ data class SliceResult(
     /** Per used filament slot: slot number (1-based), length in m, weight in g. */
     val filaments: List<Triple<Int, Double, Double>>,
     val warnings: List<String>,
+    /** Breakdown of time and material (from the engine's "usage"), null for an older engine. */
+    val usage: Usage? = null,
 )
+
+/** One kind of extrusion (outer wall, infill, ...): print time in s and filament in g. */
+data class FeatureUse(val key: String, val seconds: Double, val grams: Double) {
+    val label get() = featureLabel(key)
+    val feature get() = Feature.of(key)
+}
+
+data class FilamentUse(
+    val slot: Int,
+    val meters: Double,
+    val grams: Double,
+    val seconds: Double,
+    /** Filament flushed out when changing to this filament (g). */
+    val flushGrams: Double,
+    val features: List<FeatureUse>,
+)
+
+data class Usage(
+    val filaments: List<FilamentUse>,
+    /** All filaments together, slowest first. */
+    val features: List<FeatureUse>,
+    val travelSeconds: Double,
+    val prepareSeconds: Double,
+    val changes: Int,
+    val changeSeconds: Double,
+) {
+    val flushGrams get() = filaments.sumOf { it.flushGrams }
+
+    companion object {
+        fun parse(o: JSONObject?): Usage? {
+            if (o == null) return null
+            fun feats(f: JSONObject?) = f?.keys()?.asSequence()?.map { k ->
+                val v = f.getJSONObject(k)
+                FeatureUse(k, v.optDouble("time", 0.0), v.optDouble("weight", 0.0))
+            }?.filter { it.seconds > 0.5 || it.grams > 0.005 }?.toList() ?: emptyList()
+            val filaments = o.optJSONArray("filaments")?.objects()?.map {
+                FilamentUse(
+                    it.getInt("id"), it.optDouble("length"), it.optDouble("weight"), it.optDouble("time"),
+                    it.optDouble("flush", 0.0), feats(it.optJSONObject("features")).sortedByDescending { f -> f.grams },
+                )
+            } ?: emptyList()
+            // Weight per feature over all filaments; the time comes from the engine's total per feature
+            val weights = filaments.flatMap { it.features }.groupBy { it.key }.mapValues { e -> e.value.sumOf { it.grams } }
+            val all = o.optJSONObject("features")
+            val features = all?.keys()?.asSequence()?.map { k ->
+                FeatureUse(k, all.getJSONObject(k).optDouble("time", 0.0), weights[k] ?: 0.0)
+            }?.filter { it.seconds > 0.5 || it.grams > 0.005 }?.sortedByDescending { it.seconds }?.toList() ?: emptyList()
+            val c = o.optJSONObject("changes")
+            return Usage(filaments, features, o.optDouble("travel_time", 0.0), o.optDouble("prepare_time", 0.0),
+                c?.optInt("count") ?: 0, c?.optDouble("time", 0.0) ?: 0.0)
+        }
+    }
+}
+
+/** German names of OrcaSlicer's extrusion roles. */
+fun featureLabel(key: String): String = when (key) {
+    "Outer wall" -> "Außenwand"
+    "Inner wall" -> "Innenwand"
+    "Overhang wall" -> "Überhangwand"
+    "Sparse infill" -> "Füllung"
+    "Internal solid infill" -> "Massive Füllung"
+    "Top surface" -> "Deckfläche"
+    "Bottom surface" -> "Bodenfläche"
+    "Ironing" -> "Glätten"
+    "Bridge" -> "Brücke"
+    "Internal Bridge" -> "Brücke innen"
+    "Gap infill" -> "Lückenfüllung"
+    "Skirt" -> "Skirt"
+    "Brim" -> "Brim"
+    "Support" -> "Stützen"
+    "Support interface" -> "Stützen-Kontaktschicht"
+    "Support transition" -> "Stützen-Übergang"
+    "Prime tower" -> "Reinigungsturm"
+    "Custom" -> "Sonstiges"
+    else -> key
+}
 
 fun JSONArray.objects(): List<JSONObject> = (0 until length()).map { getJSONObject(it) }

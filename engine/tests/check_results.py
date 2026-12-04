@@ -183,6 +183,19 @@ def check_jobs(results):
         print(f"     {name}: {s.get('time', 0) / 60:.0f} min, {s.get('weight', 0):.1f} g, {s.get('layer_count')} layers, "
               f"{s.get('filament_changes')} filament changes, warnings {r.get('warnings')}")
         objects = r.get("objects", [])
+        # Breakdown for the result screen: per filament and element, and the filament changes
+        u = r.get("usage") or {}
+        fils = u.get("filaments", [])
+        feats = u.get("features", {})
+        good = bool(fils) and "Outer wall" in feats and all(f.get("features") for f in fils)
+        summed = sum(f.get("weight", 0) for f in fils)
+        (ok if good and abs(summed - s.get("weight", 0)) < 0.05 * max(1.0, s.get("weight", 0)) else fail)(
+            f"{name}: usage {len(fils)} filaments, {len(feats)} elements, {summed:.1f} g")
+        changes = (u.get("changes") or {})
+        if (s.get("filament_changes") or 0) != (changes.get("count") or 0):
+            fail(f"{name}: usage counts {changes.get('count')} filament changes, summary {s.get('filament_changes')}")
+        if name.startswith("s1-") and (changes.get("count") or 0) > 0:
+            (ok if (changes.get("time") or 0) > 0 else fail)(f"{name}: {changes.get('count')} changes take {changes.get('time')} s")
         if "layers_min" in expect:
             (ok if (s.get("layer_count") or 0) >= expect["layers_min"] else fail)(f"{name}: {s.get('layer_count')} layers (expected >= {expect['layers_min']})")
         if expect.get("prime_tower"):
