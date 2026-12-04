@@ -332,11 +332,13 @@ class AppTest {
                 rule.onNode(hasTestTag("plate3d")).performTouchInput { click(Offset(at[0], at[1])) }
                 idle()
                 check("3D: Würfel per Antippen ausgewählt", vm.selectedId == cube.id, vm.selected?.name)
+                line("     Antippen bei (%.0f, %.0f): ${PlateCamera.lastGesture}".format(at[0], at[1]))
                 val x0 = obj("OrcaCube_v2").x
                 val to = PlateCamera.project(cube.x.toFloat() + 40f, cube.y.toFloat(), zMid)!!
                 rule.onNode(hasTestTag("plate3d")).performTouchInput { swipe(Offset(at[0], at[1]), Offset(to[0], to[1]), 800) }
                 idle()
                 val moved = obj("OrcaCube_v2").x - x0
+                line("     Ziehen nach (%.0f, %.0f): ${PlateCamera.lastGesture.take(400)}".format(to[0], to[1]))
                 check("3D: Würfel nach rechts gezogen", moved > 20.0, "%.1f mm".format(moved))
                 check("3D: Ziehen am Objekt dreht die Ansicht nicht", vm.selectedId == cube.id)
                 shot("platte_3d_verschoben")
