@@ -212,9 +212,10 @@ class AppTest {
     private fun sliceFromPlate() {
         area("Platte")
         idle(800)
-        val fab = rule.onAllNodes(hasText("Slicen") and hasClickAction())
+        val fab = rule.onAllNodes(hasTestTag("slice"))
         check("Slicen-Knopf auf der Platte vorhanden", fab.fetchSemanticsNodes().size == 1, fab.fetchSemanticsNodes().size)
         doing = "Slicen-Knopf"
+        line("     Slicen-Knopf: ${fab.onFirst().fetchSemanticsNode().config.toString().take(200)}")
         fab.onFirst().performTouchInput { click(center) }
         Thread.sleep(400)
         rule.waitForIdle()

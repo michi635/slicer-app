@@ -61,6 +61,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.michi635.slicer.MainViewModel
@@ -157,6 +158,7 @@ private fun PlateScreen(vm: MainViewModel) {
                 if (vm.objects.isNotEmpty() && area == Area.PLATE) {
                     ExtendedFloatingActionButton(
                         onClick = { if (vm.catalog != null) vm.slice() },
+                        modifier = Modifier.testTag("slice"),
                         icon = { Icon(Icons.Filled.Layers, contentDescription = null) },
                         text = { Text("Slicen") },
                         containerColor = MaterialTheme.colorScheme.primary,
