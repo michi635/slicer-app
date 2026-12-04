@@ -184,6 +184,9 @@ class AppTest {
     }
 
     private fun tapPaint(dx: Float = 0f, dy: Float = 0f) {
+        doing = "Tippen ins 3D-Modell"
+        runCatching { rule.onNode(hasTestTag("paint3d")).performScrollTo() }
+        idle(300)
         rule.onNode(hasTestTag("paint3d")).performTouchInput { click(center + Offset(dx, dy)) }
         Thread.sleep(700) // single tap is confirmed after the double-tap timeout
         idle()

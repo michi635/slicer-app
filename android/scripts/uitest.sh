@@ -9,6 +9,9 @@ adb install -r -g "$APP" && adb install -r -g "$TEST" || exit 1
 adb shell settings put global window_animation_scale 0
 adb shell settings put global transition_animation_scale 0
 adb shell settings put global animator_duration_scale 0
+# The emulator's own launcher sometimes stops responding under load; its dialog would block every tap
+adb shell settings put global hide_error_dialogs 1
+adb shell settings put global anr_show_background 0
 status=0
 for layout in phone tablet; do
   if [ "$layout" = tablet ]; then adb shell wm size 2560x1600; adb shell wm density 320; else adb shell wm size reset; adb shell wm density reset; fi
