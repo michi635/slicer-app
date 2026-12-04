@@ -71,7 +71,7 @@ fun ObjectPanel(vm: MainViewModel, modifier: Modifier = Modifier) {
                     Text("Filament", style = MaterialTheme.typography.bodyMedium)
                     Spacer(Modifier.width(12.dp))
                     vm.slots.forEachIndexed { i, slot ->
-                        ColorDot(parseColor(slot.color), size = if (o.slot == i + 1) 36 else 26) { vm.setObjectSlot(o.id, i + 1) }
+                        ColorDot(parseColor(slot.color), size = if (o.slot == i + 1) 36 else 26, description = "Slot ${i + 1}") { vm.setObjectSlot(o.id, i + 1) }
                         Spacer(Modifier.width(8.dp))
                     }
                 }

@@ -2,6 +2,9 @@
 
 package com.michi635.slicer.ui
 
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -57,7 +60,7 @@ fun SettingRow(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
-    Row(modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("row:$label"), verticalAlignment = Alignment.CenterVertically) {
         Text(
             label,
             Modifier.weight(1f),
@@ -107,9 +110,10 @@ fun Stepper(value: Int, range: IntRange, onChange: (Int) -> Unit) {
 }
 
 @Composable
-fun ColorDot(color: Color, size: Int = 28, onClick: (() -> Unit)? = null) {
+fun ColorDot(color: Color, size: Int = 28, description: String? = null, onClick: (() -> Unit)? = null) {
     Box(
         Modifier
+            .let { m -> if (description != null) m.semantics { contentDescription = description } else m }
             .size(size.dp)
             .clip(CircleShape)
             .background(color)
@@ -153,6 +157,7 @@ fun ColorPickerDialog(current: String, onDismiss: () -> Unit, onPick: (String) -
                             .background(parseColor(hex))
                             .border(if (hex.equals(current, true)) 3.dp else 1.dp,
                                 if (hex.equals(current, true)) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline, CircleShape)
+                            .semantics { contentDescription = "Farbe $hex" }
                             .clickable { onPick(hex) }
                     )
                 }

@@ -1,0 +1,602 @@
+package com.michi635.slicer
+
+import android.app.Activity
+import android.app.Instrumentation
+import android.content.ClipData
+import android.content.Intent
+import android.graphics.Bitmap
+import android.net.Uri
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isPopup
+import androidx.compose.ui.test.isToggleable
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
+import androidx.lifecycle.ViewModelProvider
+import androidx.test.espresso.intent.Intents
+import androidx.test.espresso.intent.Intents.intending
+import androidx.test.espresso.intent.matcher.IntentMatchers.hasAction
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import java.io.File
+import kotlin.math.abs
+import kotlin.math.min
+
+/**
+ * Drives the whole app like a user, with the 3DBenchy and the Orca calibration cube: every area, button and dialog,
+ * three slices (multi-colour painting + pause + per-object settings, colour change by height, Kobra X) and the result
+ * screen with share, open and save. Each check goes to uitest/<layout>/report.txt, each step to a screenshot.
+ * A failing check does not stop the test: all steps run, and the test fails at the end if any check failed.
+ */
+@RunWith(AndroidJUnit4::class)
+class AppTest {
+    @get:Rule val rule = createAndroidComposeRule<MainActivity>()
+
+    private val instrumentation get() = InstrumentationRegistry.getInstrumentation()
+    private val target get() = instrumentation.targetContext
+    private val layout = InstrumentationRegistry.getArguments().getString("layout") ?: "phone"
+    private lateinit var vm: MainViewModel
+    private lateinit var out: File
+    private var failures = 0
+    private var shots = 0
+    private val savedFile by lazy { File(target.cacheDir, "saved.gcode") }
+
+    // ---------------------------------------------------------------------------------------------------------------
+    // Reporting
+
+    private fun line(text: String) {
+        android.util.Log.i("AppTest", text)
+        File(out, "report.txt").appendText(text + "\n")
+    }
+
+    private fun check(name: String, ok: Boolean, detail: Any? = null) {
+        if (!ok) failures++
+        line((if (ok) "ok   " else "FAIL ") + name + (detail?.let { " ($it)" } ?: ""))
+    }
+
+    private fun step(name: String, block: () -> Unit) {
+        line("== $name")
+        try {
+            block()
+        } catch (t: Throwable) {
+            failures++
+            line("FAIL $name: ${t::class.simpleName}: ${t.message?.lineSequence()?.firstOrNull()}")
+            shot("fehler_" + name.take(30).replace(Regex("[^A-Za-z0-9]+"), "_"))
+            // Close any open dialog or menu so the next step starts clean
+            runCatching { instrumentation.uiAutomation.performGlobalAction(android.accessibilityservice.AccessibilityService.GLOBAL_ACTION_BACK) }
+            idle(500)
+        }
+    }
+
+    private fun shot(name: String) {
+        idle(900)
+        val bmp = instrumentation.uiAutomation.takeScreenshot() ?: return
+        File(out, "%02d_%s.png".format(++shots, name)).outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    private fun idle(ms: Long = 300) {
+        rule.waitForIdle()
+        Thread.sleep(ms)
+        rule.waitForIdle()
+    }
+
+    private fun waitFor(what: String, timeout: Long = 120_000, cond: () -> Boolean) {
+        val start = System.currentTimeMillis()
+        while (!cond()) {
+            if (System.currentTimeMillis() - start > timeout) throw AssertionError("Zeitüberschreitung: $what")
+            Thread.sleep(200)
+            rule.waitForIdle()
+        }
+    }
+
+    private fun busyDone(timeout: Long = 300_000) = waitFor("App beschäftigt", timeout) { vm.busy == null }
+
+    // ---------------------------------------------------------------------------------------------------------------
+    // Finding and pressing things
+
+    private fun SemanticsNodeInteraction.go(): SemanticsNodeInteraction {
+        runCatching { performScrollTo() }
+        performClick()
+        idle()
+        return this
+    }
+
+    private fun button(text: String, substring: Boolean = false) =
+        rule.onAllNodes(hasText(text, substring = substring) and hasClickAction()).onFirst()
+
+    private fun described(text: String) = rule.onAllNodes(hasContentDescription(text) and hasClickAction()).onFirst()
+
+    private fun inRow(label: String) = hasAnyAncestor(hasTestTag("row:$label"))
+
+    private fun area(name: String) {
+        button(name).go()
+        idle(600)
+    }
+
+    private fun plus(label: String) = rule.onAllNodes(hasText("+") and inRow(label)).onFirst().go()
+    private fun minus(label: String) = rule.onAllNodes(hasText("−") and inRow(label)).onFirst().go()
+    private fun resetRow(label: String) = rule.onAllNodes(hasContentDescription("Auf Profilwert zurücksetzen") and inRow(label)).onFirst().go()
+    private fun toggle(label: String) = rule.onAllNodes(isToggleable() and inRow(label)).onFirst().go()
+
+    /** Opens the drop-down of a setting row and picks an entry. */
+    private fun choose(label: String, entry: String, substring: Boolean = false) {
+        rule.onAllNodes(hasClickAction() and inRow(label) and !hasContentDescription("Auf Profilwert zurücksetzen")).onFirst().go()
+        menuItem(entry, substring)
+    }
+
+    private fun menuItem(entry: String, substring: Boolean = false) {
+        rule.onAllNodes(hasText(entry, substring = substring) and hasClickAction() and hasAnyAncestor(isPopup())).onFirst().performClick()
+        idle()
+    }
+
+    private fun slider(value: Float, index: Int = 0) {
+        val sliders = rule.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsActions.SetProgress))
+        sliders[index].also { runCatching { it.performScrollTo() } }.performSemanticsAction(SemanticsActions.SetProgress) { it(value) }
+        idle()
+    }
+
+    private fun tapPaint(dx: Float = 0f, dy: Float = 0f) {
+        rule.onNode(hasTestTag("paint3d")).performTouchInput { click(center + Offset(dx, dy)) }
+        Thread.sleep(700) // single tap is confirmed after the double-tap timeout
+        idle()
+    }
+
+    private fun obj(name: String) = vm.objects.first { it.name == name }
+
+    // ---------------------------------------------------------------------------------------------------------------
+
+    @Before
+    fun setUp() {
+        out = File(target.getExternalFilesDir(null), "uitest/$layout").apply { deleteRecursively(); mkdirs() }
+        vm = ViewModelProvider(rule.activity)[MainViewModel::class.java]
+        Intents.init()
+    }
+
+    @After
+    fun tearDown() {
+        Intents.release()
+    }
+
+    /** Copies a test model from the test APK into a file the stubbed file picker can hand to the app. */
+    private fun model(name: String): Uri {
+        val f = File(target.cacheDir, name)
+        instrumentation.context.assets.open("models/$name").use { input -> f.outputStream().use { input.copyTo(it) } }
+        return Uri.fromFile(f)
+    }
+
+    /** Lets the next "open file" return these files, as the system file picker would. */
+    private fun pickerReturns(vararg uris: Uri) {
+        val data = Intent()
+        val clip = ClipData.newRawUri(null, uris.first())
+        uris.drop(1).forEach { clip.addItem(ClipData.Item(it)) }
+        data.clipData = clip
+        intending(hasAction(Intent.ACTION_OPEN_DOCUMENT)).respondWith(Instrumentation.ActivityResult(Activity.RESULT_OK, data))
+    }
+
+    private fun gcode(): String = vm.result?.gcode?.readText() ?: ""
+    private fun toolChanges(g: String) = g.lineSequence().count { Regex("^T\\d+\\s*(;.*)?$").matches(it.trim()) }
+    private fun lineCount(g: String, line: String) = g.lineSequence().count { it.substringBefore(';').trim() == line }
+
+    @Test
+    fun everyFunction() {
+        line("Layout: $layout, Bildschirm ${target.resources.displayMetrics.widthPixels}x${target.resources.displayMetrics.heightPixels}, " +
+            "${target.resources.configuration.screenWidthDp} dp breit")
+
+        step("Start: Profile laden") {
+            waitFor("Profile", 180_000) { vm.catalog != null && vm.busy == null }
+            // A clean start, also for the second run (tablet) after the first (phone)
+            vm.resetAll()
+            while (vm.slots.size > 1) vm.removeSlot(vm.slots.size - 1)
+            idle()
+            check("Profile geladen", vm.catalog != null, vm.catalog?.printer)
+            check("Drei Drucker", vm.printers.map { it.model }.containsAll(listOf("Anycubic Kobra S1", "Anycubic Kobra 3 Max", "Anycubic Kobra X")), vm.printers.map { it.label })
+            shot("start")
+        }
+
+        // --- Settings: printers ---------------------------------------------------------------------------------------
+        step("Einstellungen: Drucker wechseln") {
+            area("Einstellungen")
+            choose("Drucker", "Kobra X", substring = true)
+            busyDone()
+            check("Kobra X gewählt", vm.printer?.model == "Anycubic Kobra X", vm.printer?.name)
+            check("Kobra X Platte 260 mm", vm.printer?.bedMaxX == 260.0, vm.printer?.bedMaxX)
+            check("Kobra X Qualität 0,20 Standard", vm.catalog?.process == "0.20mm Standard @Anycubic Kobra X", vm.catalog?.process)
+            check("Kobra X hat 16 Qualitäten", (vm.catalog?.processes?.size ?: 0) >= 16, vm.catalog?.processes?.size)
+            shot("einstellungen_kobra_x")
+            choose("Drucker", "Kobra 3 Max", substring = true)
+            busyDone()
+            check("Kobra 3 Max gewählt", vm.printer?.model == "Anycubic Kobra 3 Max", vm.printer?.name)
+            choose("Drucker", "Kobra S1", substring = true)
+            busyDone()
+            check("Kobra S1 gewählt", vm.printer?.model == "Anycubic Kobra S1", vm.printer?.name)
+            check("S1 hat 15 Qualitäten", (vm.catalog?.processes?.size ?: 0) >= 15, vm.catalog?.processes?.size)
+        }
+
+        // --- Plate: load the two models through the "+" button ---------------------------------------------------------
+        step("Platte: Benchy und Orca-Würfel laden") {
+            area("Platte")
+            pickerReturns(model("3DBenchy.stl"), model("OrcaCube_v2.stl"))
+            described("Modell hinzufügen").go()
+            busyDone()
+            waitFor("zwei Objekte") { vm.objects.size == 2 && vm.busy == null }
+            val names = vm.objects.map { it.name }
+            check("Zwei Objekte geladen", names == listOf("3DBenchy", "OrcaCube_v2"), names)
+            val b = obj("3DBenchy").mesh
+            check("Benchy-Maße 60 × 31 × 48 mm", abs(b.sizeX - 60f) < 0.5f && abs(b.sizeY - 31f) < 0.5f && abs(b.sizeZ - 48f) < 0.5f, "${b.sizeX} × ${b.sizeY} × ${b.sizeZ}")
+            check("Benchy 225154 Dreiecke", b.triangles == 225154, b.triangles)
+            shot("platte_zwei_modelle")
+        }
+
+        step("Platte: 3D-Ansicht und Draufsicht") {
+            button("3D").go()
+            check("3D-Ansicht da", rule.onAllNodes(hasTestTag("plate3d")).fetchSemanticsNodes().isNotEmpty())
+            shot("platte_3d")
+            button("Draufsicht").go()
+            check("Draufsicht da", rule.onAllNodes(hasTestTag("plate")).fetchSemanticsNodes().isNotEmpty())
+        }
+
+        step("Platte: Objekt antippen und verschieben") {
+            vm.selectedId = null
+            idle()
+            val node = rule.onNode(hasTestTag("plate")).fetchSemanticsNode()
+            val p = vm.printer!!
+            val pad = 12f * target.resources.displayMetrics.density
+            val w = node.size.width.toFloat(); val h = node.size.height.toFloat()
+            val scale = min((w - 2 * pad) / p.bedWidth.toFloat(), (h - 2 * pad) / p.bedDepth.toFloat())
+            val ox = (w - p.bedWidth.toFloat() * scale) / 2; val oy = (h - p.bedDepth.toFloat() * scale) / 2
+            fun screen(x: Double, y: Double) = Offset(ox + ((x - p.bedMinX) * scale).toFloat(), oy + ((p.bedMaxY - y) * scale).toFloat())
+            val cube = obj("OrcaCube_v2")
+            rule.onNode(hasTestTag("plate")).performTouchInput { click(screen(cube.x, cube.y)) }
+            idle()
+            check("Würfel ausgewählt", vm.selectedId == cube.id, vm.selected?.name)
+            val x0 = cube.x
+            rule.onNode(hasTestTag("plate")).performTouchInput {
+                val s = screen(cube.x, cube.y)
+                swipe(s, s + Offset(30 * scale, 0f), 800)
+            }
+            idle()
+            // The first few pixels of a drag are the touch slop
+            val moved = obj("OrcaCube_v2").x - x0
+            check("Würfel nach rechts gezogen (~30 mm)", moved in 20.0..31.0, "%.1f mm".format(moved))
+            shot("platte_auswahl")
+        }
+
+        step("Objekt-Werkzeuge: drehen, kippen, skalieren, Mitte, kopieren, löschen") {
+            val id = obj("OrcaCube_v2").id
+            vm.selectedId = id; idle()
+            button("↺ 90°").go(); check("↺ 90°", obj("OrcaCube_v2").rotation.z == 90.0, obj("OrcaCube_v2").rotation)
+            button("↻ 90°").go(); check("↻ 90°", obj("OrcaCube_v2").rotation.z == 0.0, obj("OrcaCube_v2").rotation)
+            button("↺ 15°").go(); check("↺ 15°", obj("OrcaCube_v2").rotation.z == 15.0, obj("OrcaCube_v2").rotation)
+            button("Kippen X").go(); check("Kippen X", obj("OrcaCube_v2").rotation.x == 90.0, obj("OrcaCube_v2").rotation)
+            button("Kippen Y").go(); check("Kippen Y", obj("OrcaCube_v2").rotation.y == 90.0, obj("OrcaCube_v2").rotation)
+            shot("objekt_gedreht")
+            button("Drehung zurück").go(); val r = obj("OrcaCube_v2").rotation
+            check("Drehung zurück", r.x == 0.0 && r.y == 0.0 && r.z == 0.0, r)
+            button("+ 10 %").go(); check("+ 10 %", abs(obj("OrcaCube_v2").scale - 1.1) < 1e-6, obj("OrcaCube_v2").scale)
+            button("− 10 %").go(); check("− 10 %", abs(obj("OrcaCube_v2").scale - 1.0) < 1e-6, obj("OrcaCube_v2").scale)
+            button("+ 10 %").go(); button("100 %").go(); check("100 %", obj("OrcaCube_v2").scale == 1.0, obj("OrcaCube_v2").scale)
+            button("Mitte").go(); check("Mitte", obj("OrcaCube_v2").x == vm.printer!!.centerX && obj("OrcaCube_v2").y == vm.printer!!.centerY)
+            described("Kopieren").go(); busyDone()
+            check("Kopieren: drei Objekte", vm.objects.size == 3, vm.objects.size)
+            val copy = vm.selected
+            check("Kopie ausgewählt", copy != null && copy.id != id)
+            described("Entfernen").go()
+            check("Entfernen: zwei Objekte", vm.objects.size == 2 && vm.objects.none { it.id == copy?.id }, vm.objects.map { it.name })
+            vm.selectedId = id; idle()
+            described("Schließen").go()
+            check("Schließen hebt Auswahl auf", vm.selectedId == null)
+        }
+
+        step("Anordnen") {
+            described("Anordnen").go(); busyDone()
+            val a = vm.objects[0].bounds(); val b = vm.objects[1].bounds()
+            val gap = maxOf(b[0] - a[2], a[0] - b[2], b[1] - a[3], a[1] - b[3])
+            check("Abstand ≥ 12 mm", gap >= 11.5, "%.1f mm".format(gap))
+            val p = vm.printer!!
+            val inside = vm.objects.all { o -> o.bounds().let { it[0] >= p.bedMinX && it[1] >= p.bedMinY && it[2] <= p.bedMaxX && it[3] <= p.bedMaxY } }
+            check("Beide auf der Platte", inside)
+            val cx = (minOf(a[0], b[0]) + maxOf(a[2], b[2])) / 2; val cy = (minOf(a[1], b[1]) + maxOf(a[3], b[3])) / 2
+            check("Gruppe mittig", abs(cx - p.centerX) < 2 && abs(cy - p.centerY) < 2, "%.1f / %.1f".format(cx, cy))
+            shot("angeordnet")
+        }
+
+        // --- Settings: every control ----------------------------------------------------------------------------------
+        step("Einstellungen: Qualität") {
+            area("Einstellungen")
+            choose("Qualität", "Schöne Oberfläche", substring = true); busyDone()
+            check("Qualität Schöne Oberfläche", vm.catalog?.process?.startsWith("0.16mm Schöne Oberfläche") == true, vm.catalog?.process)
+            check("Schichthöhe folgt Profil (0,16)", vm.valueOf("layer_height") == "0.16", vm.valueOf("layer_height"))
+            choose("Qualität", "0,20 mm Standard"); busyDone()
+            check("Qualität 0,20 Standard", vm.catalog?.process?.startsWith("0.20mm Standard") == true, vm.catalog?.process)
+        }
+
+        step("Einstellungen: Schichthöhe und erste Schicht") {
+            plus("Schichthöhe (mm)"); check("Schichthöhe +", vm.valueOf("layer_height") == "0.22", vm.valueOf("layer_height"))
+            minus("Schichthöhe (mm)"); minus("Schichthöhe (mm)"); check("Schichthöhe −", vm.valueOf("layer_height") == "0.18", vm.valueOf("layer_height"))
+            resetRow("Schichthöhe (mm)"); check("Schichthöhe zurück", !vm.isOverridden("layer_height"))
+            plus("Erste Schicht (mm)"); check("Erste Schicht +", vm.valueOf("initial_layer_print_height") == "0.22", vm.valueOf("initial_layer_print_height"))
+            resetRow("Erste Schicht (mm)"); check("Erste Schicht zurück", !vm.isOverridden("initial_layer_print_height"))
+            shot("einstellungen_qualitaet")
+        }
+
+        step("Einstellungen: Filamente und ACE-Slots") {
+            button("Slot hinzufügen (Mehrfarbe mit ACE)").go()
+            button("Slot hinzufügen (Mehrfarbe mit ACE)").go()
+            check("Drei Slots", vm.slots.size == 3, vm.slots.size)
+            described("Farbe Slot 2").go(); described("Farbe #D32F2F").go()
+            check("Slot 2 rot", vm.slots[1].color.equals("#D32F2F", true), vm.slots[1].color)
+            described("Farbe Slot 3").go(); described("Farbe #1976D2").go()
+            check("Slot 3 blau", vm.slots[2].color.equals("#1976D2", true), vm.slots[2].color)
+            rule.onNode(hasTestTag("filament:3")).go()
+            button("Bambu Lab").go()
+            shot("filament_auswahl_bambu")
+            rule.onAllNodes(hasText("PLA Basic", substring = true) and hasClickAction()).onFirst().go()
+            check("Slot 3 Bambu PLA Basic", vm.slots[2].preset.contains("Bambu PLA Basic"), vm.slots[2].preset)
+            rule.onNode(hasTestTag("filament:2")).go()
+            button("Extrudr").go()
+            rule.onAllNodes(hasText("PLA NX2", substring = true) and hasClickAction()).onFirst().go()
+            check("Slot 2 Extrudr PLA NX2", vm.slots[1].preset.contains("Extrudr PLA NX2"), vm.slots[1].preset)
+            rule.onNode(hasTestTag("filament:2")).go()
+            button("Anycubic").go()
+            rule.onAllNodes(hasText("PLA", substring = false) and hasClickAction()).onFirst().go()
+            check("Slot 2 Anycubic PLA", vm.slots[1].preset.startsWith("Anycubic PLA @"), vm.slots[1].preset)
+            shot("einstellungen_slots")
+        }
+
+        step("Einstellungen: Füllung, Wände, Stützen, Haftung, Spezial") {
+            slider(40f); check("Fülldichte 40 %", vm.valueOf("sparse_infill_density") == "40%", vm.valueOf("sparse_infill_density"))
+            choose("Füllmuster", "Gyroid"); check("Füllmuster Gyroid", vm.valueOf("sparse_infill_pattern") == "gyroid", vm.valueOf("sparse_infill_pattern"))
+            val combine = vm.valueOf("infill_combination")
+            toggle("Füllung kombinieren"); check("Füllung kombinieren umgeschaltet", vm.valueOf("infill_combination") != combine, vm.valueOf("infill_combination"))
+            val walls = vm.valueOf("wall_loops").toInt()
+            plus("Wandlinien"); check("Wandlinien +1", vm.valueOf("wall_loops") == "${walls + 1}", vm.valueOf("wall_loops"))
+            plus("Deckschichten"); check("Deckschichten +1", vm.isOverridden("top_shell_layers"), vm.valueOf("top_shell_layers"))
+            plus("Bodenschichten"); check("Bodenschichten +1", vm.isOverridden("bottom_shell_layers"), vm.valueOf("bottom_shell_layers"))
+            toggle("Stützen erzeugen"); check("Stützen an", vm.valueOf("enable_support") == "1")
+            choose("Art", "Normal (automatisch)"); check("Stützart normal", vm.valueOf("support_type") == "normal(auto)", vm.valueOf("support_type"))
+            choose("Stützmaterial", "Slot 2", substring = true); check("Stützmaterial Slot 2", vm.valueOf("support_filament") == "2", vm.valueOf("support_filament"))
+            shot("einstellungen_stuetzen")
+            toggle("Stützen erzeugen"); check("Stützen aus", vm.valueOf("enable_support") == "0")
+            choose("Brim", "Kein Brim"); check("Brim aus", vm.valueOf("brim_type") == "no_brim", vm.valueOf("brim_type"))
+            plus("Skirt-Linien"); check("Skirt +1", vm.isOverridden("skirt_loops"), vm.valueOf("skirt_loops"))
+            toggle("Vasenmodus"); check("Vasenmodus an", vm.valueOf("spiral_mode") == "1")
+            check("Vasenmodus-Hinweis", rule.onAllNodes(hasText("Lampenschirme", substring = true)).fetchSemanticsNodes().isNotEmpty())
+            toggle("Vasenmodus"); check("Vasenmodus aus", vm.valueOf("spiral_mode") == "0")
+            toggle("Dicke Brücken"); check("Dicke Brücken umgeschaltet", vm.isOverridden("thick_bridges"))
+            choose("Zusätzliche Brückenschicht", "Alle Brücken"); check("Brückenschicht alle", vm.valueOf("enable_extra_bridge_layer") == "apply_to_all", vm.valueOf("enable_extra_bridge_layer"))
+            choose("Fuzzy Skin", "Nur außen", substring = true); check("Fuzzy Skin außen", vm.valueOf("fuzzy_skin") == "external", vm.valueOf("fuzzy_skin"))
+            plus("Stärke (mm)"); check("Fuzzy-Stärke +", vm.isOverridden("fuzzy_skin_thickness"), vm.valueOf("fuzzy_skin_thickness"))
+            plus("Punktabstand (mm)"); check("Fuzzy-Punktabstand +", vm.isOverridden("fuzzy_skin_point_distance"), vm.valueOf("fuzzy_skin_point_distance"))
+            shot("einstellungen_fuzzy")
+            button("Alle Einstellungen zurücksetzen").go()
+            check("Alle Einstellungen zurückgesetzt", vm.overrides.isEmpty(), vm.overrides.keys)
+        }
+
+        // --- Multicolour ----------------------------------------------------------------------------------------------
+        step("Mehrfarbe: Orca-Würfel bemalen") {
+            area("Mehrfarbe")
+            button("OrcaCube_v2", substring = true).go()
+            button("Fläche").go()
+            button("2 ·", substring = true).go()
+            shot("mehrfarbe_start")
+            tapPaint()
+            val painted1 = obj("OrcaCube_v2").paint?.count { it.toInt() == 2 } ?: 0
+            check("Antippen färbt eine Fläche (Slot 2)", painted1 > 0, "$painted1 Dreiecke")
+            rule.onNode(hasTestTag("paint3d")).performTouchInput { swipe(center, center + Offset(250f, 0f), 500) }
+            idle()
+            button("3 ·", substring = true).go()
+            tapPaint()
+            val painted3 = obj("OrcaCube_v2").paint?.count { it.toInt() == 3 } ?: 0
+            check("Nach Drehen zweite Fläche (Slot 3)", painted3 > 0, "$painted3 Dreiecke")
+            shot("mehrfarbe_bemalt")
+            button("Einzelnes Dreieck").go()
+            button("Radierer").go()
+            val before = obj("OrcaCube_v2").paint?.count { it.toInt() != 0 } ?: 0
+            tapPaint()
+            val after = obj("OrcaCube_v2").paint?.count { it.toInt() != 0 } ?: 0
+            check("Radierer + Dreieck entfernt genau eins", before - after == 1, "$before → $after")
+            button("Ganzes Objekt").go()
+            button("3 ·", substring = true).go()
+            tapPaint()
+            check("Ganzes Objekt: Würfel Slot 3, Bemalung weg", obj("OrcaCube_v2").slot == 3 && !obj("OrcaCube_v2").painted, obj("OrcaCube_v2").slot)
+            button("1 ·", substring = true).go(); tapPaint()
+            check("Ganzes Objekt: zurück auf Slot 1", obj("OrcaCube_v2").slot == 1)
+            // Final painting for the print: two faces in red, one in blue
+            button("Fläche").go()
+            button("2 ·", substring = true).go(); tapPaint()
+            rule.onNode(hasTestTag("paint3d")).performTouchInput { swipe(center, center + Offset(-250f, 0f), 500) }; idle()
+            tapPaint()
+            button("3 ·", substring = true).go()
+            rule.onNode(hasTestTag("paint3d")).performTouchInput { swipe(center, center + Offset(0f, 250f), 500) }; idle()
+            tapPaint()
+            val o = obj("OrcaCube_v2")
+            check("Würfel bemalt in Rot und Blau", o.paint?.any { it.toInt() == 2 } == true && o.paint?.any { it.toInt() == 3 } == true,
+                "Rot ${o.paint?.count { it.toInt() == 2 }}, Blau ${o.paint?.count { it.toInt() == 3 }}")
+            shot("mehrfarbe_wuerfel_fertig")
+        }
+
+        step("Mehrfarbe: Bemalung löschen und wiederholen") {
+            button("Bemalung von", substring = true).go()
+            check("Bemalung gelöscht", !obj("OrcaCube_v2").painted)
+            button("Fläche").go(); button("2 ·", substring = true).go(); tapPaint()
+            check("Neu bemalt", obj("OrcaCube_v2").painted)
+        }
+
+        step("Mehrfarbe: Farbwechsel nach Höhe (Dialog) und Hinweis") {
+            button("Farbwechsel hinzufügen").go()
+            rule.onNode(hasSetTextAction()).performTextInput("24")
+            idle()
+            shot("farbwechsel_dialog")
+            button("Hinzufügen").go()
+            check("Farbwechsel bei 24 mm", vm.colorChanges.size == 1 && vm.colorChanges[0].z == 24.0, vm.colorChanges)
+            check("Hinweis: nicht mit Bemalung kombinierbar", rule.onAllNodes(hasText("nicht kombinieren", substring = true)).fetchSemanticsNodes().isNotEmpty())
+            described("Farbwechsel entfernen").go()
+            check("Farbwechsel entfernt", vm.colorChanges.isEmpty())
+        }
+
+        // --- Profi ----------------------------------------------------------------------------------------------------
+        step("Profi: Pause und Einstellungen pro Objekt") {
+            area("Profi")
+            button("Pause hinzufügen").go()
+            rule.onNode(hasSetTextAction()).performTextInput("12,5")
+            button("Hinzufügen").go()
+            check("Pause bei 12,5 mm", vm.pauses == listOf(12.5), vm.pauses)
+            button("3DBenchy", substring = true).go()
+            val walls = vm.valueOf("wall_loops").toInt()
+            plus("Wandlinien"); check("Benchy: eigene Wandlinien", obj("3DBenchy").overrides["wall_loops"] == "${walls + 1}", obj("3DBenchy").overrides)
+            slider(25f); check("Benchy: eigene Fülldichte 25 %", obj("3DBenchy").overrides["sparse_infill_density"] == "25%", obj("3DBenchy").overrides)
+            choose("Füllmuster", "Gyroid"); check("Benchy: eigenes Füllmuster", obj("3DBenchy").overrides["sparse_infill_pattern"] == "gyroid")
+            check("Platte unverändert", !vm.isOverridden("wall_loops") && !vm.isOverridden("sparse_infill_density"))
+            shot("profi")
+            button("Alle Werte von", substring = true).go()
+            check("Benchy-Werte zurückgesetzt", obj("3DBenchy").overrides.isEmpty())
+            plus("Wandlinien"); slider(25f)
+            check("Benchy: Werte für den Druck gesetzt", obj("3DBenchy").overrides.size == 2, obj("3DBenchy").overrides)
+        }
+
+        // --- Slice 1: painted cube + Benchy, pause, per-object settings --------------------------------------------------
+        step("Slicen 1: bemalter Würfel + Benchy, Pause, eigene Werte") {
+            button("Slicen").go()
+            busyDone(600_000)
+            check("Keine Fehlermeldung", vm.message == null, vm.message)
+            val r = vm.result
+            check("Ergebnis da", r != null)
+            r ?: return@step
+            val g = gcode()
+            check("Farbwechsel im G-code", toolChanges(g) > 10, toolChanges(g))
+            check("Pause (M601) genau einmal", lineCount(g, "M601") == 1, lineCount(g, "M601"))
+            check("Filamentliste für Anycubic-App: 2 Filamente", Regex("; paint_info = \\[.*\\]").find(g)?.value?.split("paint_index")?.size == 3,
+                Regex("; paint_info = \\[.*\\]").find(g)?.value)
+            check("Vorschaubild", g.contains("; thumbnail begin"))
+            check("Zeit und Gewicht plausibel", r.timeSeconds > 600 && r.weightGrams > 10, "${(r.timeSeconds / 60).toInt()} min, ${r.weightGrams} g")
+            line("     Ergebnis: ${(r.timeSeconds / 60).toInt()} min, %.1f g, ${r.layers} Schichten, ${r.filamentChanges} Farbwechsel".format(r.weightGrams))
+            shot("ergebnis_1")
+        }
+
+        step("Ergebnis: Vorschau-Schalter") {
+            button("Nur aktuelle Schicht").go(); shot("vorschau_schicht")
+            button("Ganzes Teil").go()
+            button("Nach Filament").go(); shot("vorschau_nach_filament")
+            button("Nach Art").go()
+            button("Draufsicht").go(); shot("vorschau_draufsicht")
+            check("Draufsicht ohne 3D", rule.onAllNodes(hasTestTag("gcode3d")).fetchSemanticsNodes().isEmpty())
+            button("3D").go()
+            check("3D-Vorschau da", rule.onAllNodes(hasTestTag("gcode3d")).fetchSemanticsNodes().isNotEmpty())
+        }
+
+        step("Ergebnis: Teilen, Öffnen mit, Speichern") {
+            intending(hasAction(Intent.ACTION_CHOOSER)).respondWith(Instrumentation.ActivityResult(Activity.RESULT_OK, null))
+            button("Teilen (z. B. an Anycubic-App)").go()
+            val chooser = Intents.getIntents().lastOrNull { it.action == Intent.ACTION_CHOOSER }
+            @Suppress("DEPRECATION") val inner = chooser?.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)
+            @Suppress("DEPRECATION") val stream = inner?.getParcelableExtra<Uri>(Intent.EXTRA_STREAM)
+            check("Teilen: G-code als Datei", inner?.action == Intent.ACTION_SEND && stream != null, stream)
+            val head = stream?.let { u -> target.contentResolver.openInputStream(u)?.use { it.readBytes().size } } ?: 0
+            check("Geteilte Datei lesbar", head > 1000, "$head Bytes")
+            button("Öffnen mit …").go()
+            @Suppress("DEPRECATION") val view = Intents.getIntents().lastOrNull { it.action == Intent.ACTION_CHOOSER }?.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)
+            check("Öffnen mit: Ansehen-Anfrage", view?.action == Intent.ACTION_VIEW && view.data != null, view?.data)
+            savedFile.delete()
+            intending(hasAction(Intent.ACTION_CREATE_DOCUMENT)).respondWith(
+                Instrumentation.ActivityResult(Activity.RESULT_OK, Intent().setData(Uri.fromFile(savedFile))))
+            button("Speichern unter …").go()
+            waitFor("gespeichert", 30_000) { savedFile.length() > 0 }
+            check("Speichern unter: Datei geschrieben", savedFile.length() == vm.result?.gcode?.length(), "${savedFile.length()} Bytes")
+            described("Zurück").go()
+            check("Zurück zur Platte", vm.result == null)
+        }
+
+        // --- Slice 2: Benchy alone, colour change by height --------------------------------------------------------------
+        step("Slicen 2: Benchy mit Farbwechsel nach Höhe") {
+            area("Platte")
+            vm.selectedId = obj("OrcaCube_v2").id; idle()
+            described("Entfernen").go()
+            check("Nur noch Benchy", vm.objects.map { it.name } == listOf("3DBenchy"))
+            area("Profi")
+            described("Pause entfernen").go()
+            check("Pause entfernt", vm.pauses.isEmpty())
+            area("Mehrfarbe")
+            button("Farbwechsel hinzufügen").go()
+            rule.onNode(hasSetTextAction()).performTextInput("8")
+            button("Hinzufügen").go()
+            button("Farbwechsel hinzufügen").go()
+            rule.onNode(hasSetTextAction()).performTextInput("27")
+            // Slot choice in the dialog: open its menu and take slot 3
+            button("Slot 2", substring = true).go()
+            menuItem("Slot 3", substring = true)
+            button("Hinzufügen").go()
+            check("Zwei Farbwechsel (8 mm → Slot 2, 27 mm → Slot 3)",
+                vm.colorChanges.map { it.z to it.slot } == listOf(8.0 to 2, 27.0 to 3), vm.colorChanges)
+            shot("farbwechsel_benchy")
+            button("Slicen").go()
+            busyDone(600_000)
+            check("Keine Fehlermeldung", vm.message == null, vm.message)
+            val g = gcode()
+            val tools = g.lineSequence().filter { Regex("^T\\d+\\s*(;.*)?$").matches(it.trim()) }.map { it.trim().take(2) }.toList()
+            check("Werkzeugfolge T0 → T1 → T2", tools.distinct() == listOf("T0", "T1", "T2"), tools)
+            check("Genau zwei Farbwechsel", tools.size in 3..4, tools.size)
+            vm.result?.let { line("     Ergebnis: ${(it.timeSeconds / 60).toInt()} min, %.1f g, ${it.layers} Schichten".format(it.weightGrams)) }
+            button("Nach Filament").go()
+            shot("ergebnis_2_benchy_dreifarbig")
+            described("Zurück").go()
+        }
+
+        // --- Slice 3: Kobra X, quality profile, Benchy + cube again -----------------------------------------------------
+        step("Slicen 3: Kobra X, Extra stabil, zwei Farben") {
+            area("Mehrfarbe")
+            while (vm.colorChanges.isNotEmpty()) described("Farbwechsel entfernen").go()
+            area("Einstellungen")
+            choose("Drucker", "Kobra X", substring = true); busyDone()
+            choose("Qualität", "Extra stabil", substring = true); busyDone()
+            check("Kobra X + Extra stabil", vm.catalog?.process == "0.20mm Extra stabil @Anycubic Kobra X", vm.catalog?.process)
+            area("Platte")
+            pickerReturns(model("OrcaCube_v2.stl"))
+            described("Modell hinzufügen").go(); busyDone()
+            check("Benchy + Würfel", vm.objects.size == 2, vm.objects.map { it.name })
+            vm.selectedId = obj("OrcaCube_v2").id; idle()
+            described("Slot 2").go()
+            check("Würfel auf Slot 2", obj("OrcaCube_v2").slot == 2)
+            described("Anordnen").go(); busyDone()
+            check("Reinigungsturm geplant", vm.primeTower != null, vm.primeTower)
+            shot("kobra_x_platte")
+            button("Slicen").go()
+            busyDone(600_000)
+            check("Keine Fehlermeldung", vm.message == null, vm.message)
+            val g = gcode()
+            check("Kobra-X-Start (G9111)", g.contains("G9111"))
+            check("Wandlinien 5 (Extra stabil)", g.contains("; wall_loops = 5"))
+            check("Zwei Farben", toolChanges(g) > 10, toolChanges(g))
+            vm.result?.let { line("     Ergebnis: ${(it.timeSeconds / 60).toInt()} min, %.1f g, ${it.layers} Schichten, ${it.filamentChanges} Farbwechsel".format(it.weightGrams)) }
+            shot("ergebnis_3_kobra_x")
+            described("Zurück").go()
+        }
+
+        step("Platte leeren") {
+            described("Platte leeren").go()
+            check("Platte leer", vm.objects.isEmpty() && vm.colorChanges.isEmpty() && vm.pauses.isEmpty())
+            shot("ende")
+        }
+
+        line("== $failures Fehler")
+        assertEquals("Fehlgeschlagene Prüfungen, siehe report.txt", 0, failures)
+    }
+}

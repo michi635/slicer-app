@@ -1,5 +1,6 @@
 package com.michi635.slicer.ui
 
+import androidx.compose.ui.platform.testTag
 import android.annotation.SuppressLint
 import android.content.Context
 import android.opengl.GLES30
@@ -44,7 +45,7 @@ fun Plate3D(vm: MainViewModel, modifier: Modifier = Modifier) {
     val tower = vm.primeTower
     AndroidView(
         factory = { PlateGLView(it) },
-        modifier = modifier,
+        modifier = modifier.testTag("plate3d"),
         update = { view ->
             val colors = slots.map { parseColor(it.color) }
             view.setScene(

@@ -1,5 +1,6 @@
 package com.michi635.slicer.ui
 
+import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -57,6 +58,7 @@ fun PlateView(vm: MainViewModel, modifier: Modifier = Modifier) {
 
     Canvas(
         modifier
+            .testTag("plate")
             .pointerInput(Unit) {
                 detectTapGestures { pos ->
                     val t = PlateTransform(Size(size.width.toFloat(), size.height.toFloat()), currentPrinter, padding)

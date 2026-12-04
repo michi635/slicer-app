@@ -2,6 +2,7 @@
 
 package com.michi635.slicer.ui
 
+import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -343,9 +344,9 @@ private fun FilamentSection(vm: MainViewModel) {
     vm.slots.forEachIndexed { i, slot ->
         Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Text("${i + 1}", Modifier.width(20.dp), style = MaterialTheme.typography.labelLarge)
-            ColorDot(parseColor(slot.color)) { pickColor = i }
+            ColorDot(parseColor(slot.color), description = "Farbe Slot ${i + 1}") { pickColor = i }
             Spacer(Modifier.width(12.dp))
-            OutlinedButton(onClick = { pickFilament = i }, modifier = Modifier.weight(1f)) {
+            OutlinedButton(onClick = { pickFilament = i }, modifier = Modifier.weight(1f).testTag("filament:${i + 1}")) {
                 val f = vm.filamentOf(slot)
                 Text(
                     f?.let { "${com.michi635.slicer.model.Filament.brandOf(it)} ${it.label}" } ?: slot.preset,

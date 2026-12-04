@@ -1,5 +1,6 @@
 package com.michi635.slicer.ui
 
+import androidx.compose.ui.platform.testTag
 import android.annotation.SuppressLint
 import android.content.Context
 import android.opengl.GLES30
@@ -90,7 +91,7 @@ class ToolpathView(
 fun Gcode3D(view: ToolpathView, modifier: Modifier = Modifier) {
     AndroidView(
         factory = { ToolpathGLView(it) },
-        modifier = modifier,
+        modifier = modifier.testTag("gcode3d"),
         update = { it.show(view) },
     )
 }

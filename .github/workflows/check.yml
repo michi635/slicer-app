@@ -31,4 +31,4 @@ jobs:
           gradle-version: '8.11.1'
       - name: Compile
         working-directory: android
-        run: gradle --no-daemon assembleRelease
+        run: gradle --no-daemon assembleRelease compileDebugAndroidTestKotlin

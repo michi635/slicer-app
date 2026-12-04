@@ -1,5 +1,6 @@
 package com.michi635.slicer.ui
 
+import androidx.compose.ui.platform.testTag
 import android.annotation.SuppressLint
 import android.content.Context
 import android.opengl.GLES30
@@ -130,7 +131,7 @@ class PaintScene(
 fun PaintView(scene: PaintScene, onTap: (triangle: Int) -> Unit, modifier: Modifier = Modifier) {
     AndroidView(
         factory = { PaintGLView(it) },
-        modifier = modifier,
+        modifier = modifier.testTag("paint3d"),
         update = { v -> v.onTap = onTap; v.show(scene) },
     )
 }
