@@ -104,7 +104,7 @@ class Mesh(
                 for (raw in lines) {
                     val line = raw.trim()
                     if (!line.startsWith("vertex")) continue
-                    val parts = line.split(Regex("\\s+"))
+                    val parts = line.trim().split(' ', '\t').filter { it.isNotEmpty() }
                     if (parts.size < 4) continue
                     collector.add(parts[1].toFloat(), parts[2].toFloat(), parts[3].toFloat())
                     if (++vertices % 3 == 0) collector.endTriangle()

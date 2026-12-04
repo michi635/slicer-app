@@ -86,7 +86,7 @@ class AppTest {
     /** Memory of the app process: number of mappings and the largest kinds, resident and virtual size. */
     private fun memory(): String {
         val maps = runCatching { File("/proc/self/maps").readLines() }.getOrDefault(emptyList())
-        val kinds = maps.groupingBy { l -> l.split(Regex("\\s+")).getOrNull(5)?.substringBefore(" (")?.substringAfterLast('/')?.take(40) ?: "anon" }
+        val kinds = maps.groupingBy { l -> l.split(' ').filter { it.isNotEmpty() }.getOrNull(5)?.substringBefore(" (")?.substringAfterLast('/')?.take(40) ?: "anon" }
             .eachCount().entries.sortedByDescending { it.value }.take(4).joinToString { "${it.key.ifEmpty { "anon" }}=${it.value}" }
         val status = runCatching { File("/proc/self/status").readLines() }.getOrDefault(emptyList())
         fun kb(k: String) = status.firstOrNull { it.startsWith(k) }?.filter { it.isDigit() }?.toLongOrNull()?.div(1024) ?: -1
@@ -274,7 +274,13 @@ class AppTest {
     }
 
     private fun gcode(): String = vm.result?.gcode?.readText() ?: ""
-    private fun toolChanges(g: String) = g.lineSequence().count { Regex("^T\\d+\\s*(;.*)?$").matches(it.trim()) }
+    /** "T1" or "T1 ; comment" (no regex per line: Android's regex lives in native memory until GC). */
+    private fun isTool(line: String): Boolean {
+        val t = line.substringBefore(';').trim()
+        return t.length >= 2 && t[0] == 'T' && t.substring(1).all { it.isDigit() }
+    }
+    private fun toolChanges(g: String) = g.lineSequence().count { isTool(it) }
+    private fun paintInfo(g: String) = g.lineSequence().firstOrNull { it.startsWith("; paint_info = [") }
     private fun lineCount(g: String, line: String) = g.lineSequence().count { it.substringBefore(';').trim() == line }
 
     @Test
@@ -606,8 +612,7 @@ class AppTest {
             val g = gcode()
             check("Farbwechsel im G-code", toolChanges(g) >= 2, toolChanges(g))
             check("Pause (M601) genau einmal", lineCount(g, "M601") == 1, lineCount(g, "M601"))
-            check("Filamentliste für Anycubic-App: 2 Filamente", Regex("; paint_info = \\[.*\\]").find(g)?.value?.split("paint_index")?.size == 3,
-                Regex("; paint_info = \\[.*\\]").find(g)?.value)
+            check("Filamentliste für Anycubic-App: 2 Filamente", paintInfo(g)?.split("paint_index")?.size == 3, paintInfo(g))
             check("Vorschaubild", g.contains("; thumbnail begin"))
             check("Zeit und Gewicht plausibel", r.timeSeconds > 600 && r.weightGrams > 10, "${(r.timeSeconds / 60).toInt()} min, ${r.weightGrams} g")
             line("     Ergebnis: ${(r.timeSeconds / 60).toInt()} min, %.1f g, ${r.layers} Schichten, ${r.filamentChanges} Farbwechsel".format(r.weightGrams))
@@ -615,16 +620,6 @@ class AppTest {
         }
 
         step("Ergebnis: Aufteilung nach Element, Filament und Farbwechsel") {
-            // Where does the memory go while the preview loads?
-            line("     Speicher direkt: ${memory()}")
-            for (i in 1..6) { Thread.sleep(1500); line("     Speicher +${i * 1.5}s: ${memory()}") }
-            vm.result?.gcode?.let { f ->
-                val l = com.michi635.slicer.model.GcodePreview.read(f)
-                line("     Vorschau: ${l.size} Schichten, ${l.sumOf { it.count }} Bahnen")
-            }
-            line("     Speicher nach Einlesen: ${memory()}")
-            Runtime.getRuntime().gc(); Thread.sleep(1000)
-            line("     Speicher nach GC: ${memory()}")
             val u = vm.result?.usage
             check("Aufteilung von der Engine", u != null)
             u ?: return@step
@@ -654,10 +649,6 @@ class AppTest {
         }
 
         step("Ergebnis: Vorschau-Schalter") {
-            button("Draufsicht").go(); idle(1500)
-            line("     Speicher Draufsicht: ${memory()}")
-            button("3D").go(); idle(1500)
-            line("     Speicher wieder 3D: ${memory()}")
             button("Nur aktuelle Schicht").go(); shot("vorschau_schicht")
             button("Ganzes Teil").go()
             button("Nach Filament").go(); shot("vorschau_nach_filament")
@@ -736,7 +727,7 @@ class AppTest {
             busyDone(600_000)
             check("Keine Fehlermeldung", vm.message == null, vm.message)
             val g = gcode()
-            val tools = g.lineSequence().filter { Regex("^T\\d+\\s*(;.*)?$").matches(it.trim()) }.map { it.trim().take(2) }.toList()
+            val tools = g.lineSequence().filter { isTool(it) }.map { it.trim().take(2) }.toList()
             check("Werkzeugfolge T0 → T1 → T2", tools.distinct() == listOf("T0", "T1", "T2"), tools)
             check("Genau zwei Farbwechsel", tools.size in 3..4, tools.size)
             vm.result?.let { line("     Ergebnis: ${(it.timeSeconds / 60).toInt()} min, %.1f g, ${it.layers} Schichten".format(it.weightGrams)) }
