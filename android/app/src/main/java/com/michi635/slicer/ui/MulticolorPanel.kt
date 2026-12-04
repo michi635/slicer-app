@@ -50,7 +50,7 @@ import com.michi635.slicer.MAX_SLOTS
 import com.michi635.slicer.MainViewModel
 import kotlin.math.roundToInt
 
-private enum class Brush(val label: String) { SURFACE("Fläche"), TRIANGLE("Einzelnes Dreieck"), OBJECT("Ganzes Objekt") }
+private enum class Brush(val label: String) { SURFACE("Fläche"), TRIANGLE("Dreieck"), OBJECT("Objekt") }
 
 /**
  * Mehrfarbe: give objects or single surfaces the colour of an ACE slot by tapping the model, and change colour by height.

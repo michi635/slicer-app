@@ -439,13 +439,13 @@ class AppTest {
             val painted3 = obj("OrcaCube_v2").paint?.count { it.toInt() == 3 } ?: 0
             check("Nach Drehen zweite Fläche (Slot 3)", painted3 > 0, "$painted3 Dreiecke")
             shot("mehrfarbe_bemalt")
-            button("Einzelnes Dreieck").go()
+            button("Dreieck").go()
             button("Radierer").go()
             val before = obj("OrcaCube_v2").paint?.count { it.toInt() != 0 } ?: 0
             tapPaint()
             val after = obj("OrcaCube_v2").paint?.count { it.toInt() != 0 } ?: 0
             check("Radierer + Dreieck entfernt genau eins", before - after == 1, "$before → $after")
-            button("Ganzes Objekt").go()
+            button("Objekt").go()
             button("3 ·", substring = true).go()
             tapPaint()
             check("Ganzes Objekt: Würfel Slot 3, Bemalung weg", obj("OrcaCube_v2").slot == 3 && !obj("OrcaCube_v2").painted, obj("OrcaCube_v2").slot)
@@ -505,7 +505,7 @@ class AppTest {
 
         // --- Slice 1: painted cube + Benchy, pause, per-object settings --------------------------------------------------
         step("Slicen 1: bemalter Würfel + Benchy, Pause, eigene Werte") {
-            button("Slicen").go()
+            area("Platte"); button("Slicen").go()
             busyDone(600_000)
             check("Keine Fehlermeldung", vm.message == null, vm.message)
             val r = vm.result
@@ -577,7 +577,7 @@ class AppTest {
             check("Zwei Farbwechsel (8 mm → Slot 2, 27 mm → Slot 3)",
                 vm.colorChanges.map { it.z to it.slot } == listOf(8.0 to 2, 27.0 to 3), vm.colorChanges)
             shot("farbwechsel_benchy")
-            button("Slicen").go()
+            area("Platte"); button("Slicen").go()
             busyDone(600_000)
             check("Keine Fehlermeldung", vm.message == null, vm.message)
             val g = gcode()
@@ -608,7 +608,7 @@ class AppTest {
             described("Anordnen").go(); busyDone()
             check("Reinigungsturm geplant", vm.primeTower != null, vm.primeTower)
             shot("kobra_x_platte")
-            button("Slicen").go()
+            area("Platte"); button("Slicen").go()
             busyDone(600_000)
             check("Keine Fehlermeldung", vm.message == null, vm.message)
             val g = gcode()
@@ -618,6 +618,23 @@ class AppTest {
             vm.result?.let { line("     Ergebnis: ${(it.timeSeconds / 60).toInt()} min, %.1f g, ${it.layers} Schichten, ${it.filamentChanges} Farbwechsel".format(it.weightGrams)) }
             shot("ergebnis_3_kobra_x")
             described("Zurück").go()
+        }
+
+        step("Slicen über das Symbol oben (ausserhalb der Platte)") {
+            area("Profi")
+            described("Slicen").go()
+            busyDone(600_000)
+            check("Slicen vom Symbol oben", vm.result != null && vm.message == null, vm.message)
+            if (vm.result != null) described("Zurück").go()
+        }
+
+        step("Doppeltes Antippen von Slicen startet nur einen Vorgang") {
+            area("Platte")
+            // Two taps within one frame, before the busy dialog can appear
+            rule.runOnUiThread { vm.slice(); vm.slice() }
+            busyDone(600_000)
+            check("Kein Fehler nach doppeltem Antippen", vm.message == null && vm.result?.gcode?.exists() == true, vm.message)
+            if (vm.result != null) described("Zurück").go()
         }
 
         step("Platte leeren") {

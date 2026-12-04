@@ -432,6 +432,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private fun tower(t: JSONObject?) = t?.let { PrimeTower(it.getDouble("x"), it.getDouble("y"), it.getDouble("width"), it.getDouble("depth")) }
 
     fun slice() {
+        // A second tap while slicing would start a second engine run on the same file
+        if (busy != null) return
         val j = job() ?: return
         if (objects.isEmpty()) {
             message = "Zuerst ein Modell hinzufügen."
@@ -440,8 +442,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         val base = objects.first().name.replace(Regex("[^A-Za-z0-9äöüÄÖÜß_.-]+"), "_").take(40)
         val out = File(gcodeDir, "$base.gcode")
         gcodeDir.listFiles()?.forEach { it.delete() }
+        busy = Busy("Slicen …", 0, "", cancellable = true)
         viewModelScope.launch {
-            busy = Busy("Slicen …", 0, "", cancellable = true)
             val r = core.slice(j, out) { percent, text -> busy = Busy("Slicen …", percent, text, cancellable = true) }
             busy = null
             if (!r.optBoolean("ok")) {

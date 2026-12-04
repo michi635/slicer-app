@@ -129,6 +129,12 @@ private fun PlateScreen(vm: MainViewModel) {
                         IconButton(onClick = { picker.launch(arrayOf("*/*")) }) {
                             Icon(Icons.Filled.Add, contentDescription = "Modell hinzufügen")
                         }
+                        // Outside the plate the big button would cover controls: slicing sits up here instead
+                        if (area != Area.PLATE) {
+                            IconButton(onClick = { if (vm.catalog != null) vm.slice() }, enabled = vm.objects.isNotEmpty()) {
+                                Icon(Icons.Filled.Layers, contentDescription = "Slicen", tint = MaterialTheme.colorScheme.primary)
+                            }
+                        }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
                 )
@@ -148,7 +154,7 @@ private fun PlateScreen(vm: MainViewModel) {
                 }
             },
             floatingActionButton = {
-                if (vm.objects.isNotEmpty()) {
+                if (vm.objects.isNotEmpty() && area == Area.PLATE) {
                     ExtendedFloatingActionButton(
                         onClick = { if (vm.catalog != null) vm.slice() },
                         icon = { Icon(Icons.Filled.Layers, contentDescription = null) },

@@ -260,7 +260,7 @@ private class PaintRenderer : GLSurfaceView.Renderer {
         Matrix.rotateM(model, 0, s.rotation.x.toFloat(), 1f, 0f, 0f)
         Matrix.scaleM(model, 0, s.scale.toFloat(), s.scale.toFloat(), s.scale.toFloat())
         val size = (max(s.mesh.sizeX, max(s.mesh.sizeY, s.mesh.sizeZ)) * s.scale).toFloat().coerceAtLeast(1f)
-        val d = size * 2.2f * distanceFactor
+        val d = size * 3.4f * distanceFactor
         val az = Math.toRadians(azimuth.toDouble()); val el = Math.toRadians(elevation.toDouble())
         val view = FloatArray(16); val proj = FloatArray(16); val vp = FloatArray(16); val all = FloatArray(16)
         Matrix.setLookAtM(view, 0, (d * cos(el) * sin(az)).toFloat(), (-d * cos(el) * cos(az)).toFloat(), (d * sin(el)).toFloat(), 0f, 0f, 0f, 0f, 0f, 1f)
