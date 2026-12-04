@@ -726,19 +726,23 @@ void apply_paint(ModelObject &obj, const JobObject &o, int filament_count)
         return;
     ModelVolume                 *volume = obj.volumes.front();
     const indexed_triangle_set &its    = volume->mesh().its;
+    // OrcaSlicer centres a volume's mesh when it creates it and keeps the shift in the volume's transformation:
+    // apply it to get back to the file's coordinates.
+    const Transform3d           toFile = volume->get_matrix();
     TriangleSelector             selector(volume->mesh());
     size_t                       found = 0;
     for (size_t f = 0; f < its.indices.size(); ++f) {
         const auto &t = its.indices[f];
-        const Vec3d c = (its.vertices[t[0]].cast<double>() + its.vertices[t[1]].cast<double>() + its.vertices[t[2]].cast<double>()) / 3.;
+        const Vec3d c = toFile * ((its.vertices[t[0]].cast<double>() + its.vertices[t[1]].cast<double>() + its.vertices[t[2]].cast<double>()) / 3.);
         auto it = painted.find(centre_key(c));
         if (it != painted.end()) {
             selector.set_facet(int(f), EnforcerBlockerType(it->second));
             ++found;
         }
     }
-    if (found > 0)
-        volume->mmu_segmentation_facets.set(selector);
+    if (found == 0)
+        throw UserError("Die Bemalung von „" + obj.name + "“ passt nicht zum Modell. Bitte neu bemalen.");
+    volume->mmu_segmentation_facets.set(selector);
 }
 
 // Settings the app offers per object. Anything else would not apply to a single object.
