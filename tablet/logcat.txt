@@ -1,0 +1,225 @@
+--------- beginning of system
+12-04 20:52:44.471   518  1090 I ActivityManager: Force stopping com.michi635.slicer appid=10192 user=0: start instr
+12-04 20:52:44.478   518   548 I ActivityManager: Start proc 6820:com.michi635.slicer/u0a192 for added application com.michi635.slicer
+12-04 20:52:44.754   518  1090 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10192. pid: 6820
+--------- beginning of main
+12-04 20:52:45.844  6820  6838 I AppTest : Layout: tablet, Bildschirm 2560x1515, 1280 dp breit
+12-04 20:52:45.844  6820  6838 I AppTest : == Start: Profile laden
+12-04 20:52:46.036  6820  6838 I AppTest :      Speicher: maps 2177 (anon=202, [anon:dalvik-thread=58, [anon:.bss]=57, [anon:scudo:primary]=40) · RSS 267 MB · virt 14514 MB · Java 28 MB
+12-04 20:52:47.434  6820  6838 I AppTest : ok   Profile geladen (Anycubic Kobra S1 0.4 nozzle)
+12-04 20:52:47.435  6820  6838 I AppTest : ok   Drei Drucker ([Kobra S1 · 0,4 mm, Kobra 3 Max · 0,4 mm, Kobra 3 Max · 0,6 mm, Kobra 3 Max · 0,8 mm, Kobra X · 0,4 mm])
+12-04 20:52:48.562  6820  6838 I AppTest : == Einstellungen: Drucker wechseln
+12-04 20:52:48.647  6820  6838 I AppTest :      Speicher: maps 2206 (anon=210, [anon:dalvik-thread=58, [anon:.bss]=57, [anon:scudo:primary]=41) · RSS 289 MB · virt 14533 MB · Java 35 MB
+12-04 20:52:51.190  6820  6838 I AppTest : ok   Kobra X gewählt (Anycubic Kobra X 0.4 nozzle)
+12-04 20:52:51.191  6820  6838 I AppTest : ok   Kobra X Platte 260 mm (260.0)
+12-04 20:52:51.191  6820  6838 I AppTest : ok   Kobra X Qualität 0,20 Standard (0.20mm Standard @Anycubic Kobra X)
+12-04 20:52:51.191  6820  6838 I AppTest : ok   Kobra X hat 16 Qualitäten (16)
+12-04 20:52:53.517  6820  6838 I AppTest : ok   Kobra 3 Max gewählt (Anycubic Kobra 3 Max 0.4 nozzle)
+12-04 20:52:54.784  6820  6838 I AppTest : ok   Kobra S1 gewählt (Anycubic Kobra S1 0.4 nozzle)
+12-04 20:52:54.784  6820  6838 I AppTest : ok   S1 hat 15 Qualitäten (15)
+12-04 20:52:54.787  6820  6838 I AppTest : == Platte: Benchy und Orca-Würfel laden
+12-04 20:52:54.876  6820  6838 I AppTest :      Speicher: maps 2221 (anon=209, [anon:dalvik-thread=58, [anon:.bss]=57, [anon:scudo:primary]=47) · RSS 261 MB · virt 14522 MB · Java 12 MB
+12-04 20:52:57.961  6820  6838 I AppTest : ok   Zwei Objekte geladen ([3DBenchy, OrcaCube_v2])
+12-04 20:52:57.961  6820  6838 I AppTest : ok   Benchy-Maße 60 × 31 × 48 mm (60.001007 × 31.003998 × 48.0)
+12-04 20:52:57.961  6820  6838 I AppTest : ok   Benchy 225154 Dreiecke (225154)
+12-04 20:52:58.990  6820  6838 I AppTest : == Platte: 3D-Ansicht und Draufsicht
+12-04 20:52:59.040  6820  6838 I AppTest :      Speicher: maps 2228 (anon=212, [anon:dalvik-thread=58, [anon:.bss]=57, [anon:scudo:primary]=47) · RSS 289 MB · virt 14546 MB · Java 24 MB
+12-04 20:52:59.470  6820  6838 I AppTest : ok   3D-Ansicht da
+12-04 20:53:01.702  6820  6838 I AppTest : ok   3D-Kamera bereit
+12-04 20:53:02.141  6820  6838 I AppTest : ok   3D: Würfel per Antippen ausgewählt (OrcaCube_v2)
+12-04 20:53:03.324  6820  6838 I AppTest : ok   3D: Würfel nach rechts gezogen (38.5 mm)
+12-04 20:53:03.325  6820  6838 I AppTest : ok   3D: Ziehen am Objekt dreht die Ansicht nicht
+12-04 20:53:04.741  6820  6838 I AppTest : ok   3D: Tippen daneben hebt Auswahl auf
+12-04 20:53:05.069  6820  6838 I AppTest : ok   3D: Drehen verschiebt nichts
+12-04 20:53:05.905  6820  6838 I AppTest : ok   Draufsicht da
+12-04 20:53:05.906  6820  6838 I AppTest : == Platte: Objekt antippen und verschieben
+12-04 20:53:05.949  6820  6838 I AppTest :      Speicher: maps 2248 (anon=223, [anon:dalvik-thread=58, [anon:.bss]=57, [anon:scudo:primary]=47) · RSS 276 MB · virt 14534 MB · Java 21 MB
+12-04 20:53:06.614  6820  6838 I AppTest : ok   Würfel ausgewählt (OrcaCube_v2)
+12-04 20:53:07.035  6820  6838 I AppTest : ok   Würfel nach rechts gezogen (39.2 mm)
+12-04 20:53:08.061  6820  6838 I AppTest : == Objekt-Werkzeuge: drehen, kippen, skalieren, Mitte, kopieren, löschen
+12-04 20:53:08.094  6820  6838 I AppTest :      Speicher: maps 2246 (anon=223, [anon:dalvik-thread=58, [anon:.bss]=57, [anon:scudo:primary]=47) · RSS 296 MB · virt 14550 MB · Java 25 MB
+12-04 20:53:08.906  6820  6838 I AppTest : ok   ↺ 90° (Rotation(x=0.0, y=0.0, z=90.0))
+12-04 20:53:09.436  6820  6838 I AppTest : ok   ↻ 90° (Rotation(x=0.0, y=0.0, z=0.0))
+12-04 20:53:09.913  6820  6838 I AppTest : ok   ↺ 15° (Rotation(x=0.0, y=0.0, z=15.0))
+12-04 20:53:10.330  6820  6838 I AppTest : ok   Kippen X (Rotation(x=90.0, y=0.0, z=15.0))
+12-04 20:53:10.744  6820  6838 I AppTest : ok   Kippen Y (Rotation(x=90.0, y=90.0, z=15.0))
+12-04 20:53:12.168  6820  6838 I AppTest : ok   Drehung zurück (Rotation(x=0.0, y=0.0, z=0.0))
+12-04 20:53:12.568  6820  6838 I AppTest : ok   + 10 % (1.1)
+12-04 20:53:13.011  6820  6838 I AppTest : ok   − 10 % (1.0)
+12-04 20:53:13.976  6820  6838 I AppTest : ok   100 % (1.0)
+12-04 20:53:14.432  6820  6838 I AppTest : ok   Mitte
+12-04 20:53:15.465  6820  6838 I AppTest : ok   Kopieren: drei Objekte (3)
+12-04 20:53:15.466  6820  6838 I AppTest : ok   Kopie ausgewählt
+12-04 20:53:15.842  6820  6838 I AppTest : ok   Entfernen: zwei Objekte ([3DBenchy, OrcaCube_v2])
+12-04 20:53:16.555  6820  6838 I AppTest : ok   Schließen hebt Auswahl auf
+12-04 20:53:16.555  6820  6838 I AppTest : == Anordnen
+12-04 20:53:16.584  6820  6838 I AppTest :      Speicher: maps 2263 (anon=223, [anon:dalvik-thread=58, [anon:.bss]=57, [anon:scudo:primary]=48) · RSS 277 MB · virt 14535 MB · Java 22 MB
+12-04 20:53:17.452  6820  6838 I AppTest : ok   Abstand ≥ 12 mm (22.0 mm)
+12-04 20:53:17.453  6820  6838 I AppTest : ok   Beide auf der Platte
+12-04 20:53:17.453  6820  6838 I AppTest : ok   Gruppe mittig (125.0 / 125.0)
+12-04 20:53:18.486  6820  6838 I AppTest : == Einstellungen: Qualität
+12-04 20:53:18.513  6820  6838 I AppTest :      Speicher: maps 2264 (anon=223, [anon:dalvik-thread=58, [anon:.bss]=57, [anon:scudo:primary]=48) · RSS 305 MB · virt 14553 MB · Java 35 MB
+12-04 20:53:21.001  6820  6838 I AppTest : ok   Qualität Schöne Oberfläche (0.16mm Schöne Oberfläche @Anycubic Kobra S1 0.4 nozzle)
+12-04 20:53:21.004  6820  6838 I AppTest : ok   Schichthöhe folgt Profil (0,16) (0.16)
+12-04 20:53:22.277  6820  6838 I AppTest : ok   Qualität 0,20 Standard (0.20mm Standard @Anycubic Kobra S1 0.4 nozzle)
+12-04 20:53:22.278  6820  6838 I AppTest : == Einstellungen: Schichthöhe und erste Schicht
+12-04 20:53:22.306  6820  6838 I AppTest :      Speicher: maps 2268 (anon=223, [anon:dalvik-thread=58, [anon:.bss]=57, [anon:scudo:primary]=48) · RSS 288 MB · virt 14538 MB · Java 30 MB
+12-04 20:53:22.709  6820  6838 I AppTest : ok   Schichthöhe + (0.22)
+12-04 20:53:23.513  6820  6838 I AppTest : ok   Schichthöhe − (0.18)
+12-04 20:53:23.884  6820  6838 I AppTest : ok   Schichthöhe zurück
+12-04 20:53:24.292  6820  6838 I AppTest : ok   Erste Schicht + (0.22)
+12-04 20:53:24.657  6820  6838 I AppTest : ok   Erste Schicht zurück
+12-04 20:53:25.675  6820  6838 I AppTest : == Einstellungen: Filamente und ACE-Slots
+12-04 20:53:25.702  6820  6838 I AppTest :      Speicher: maps 2273 (anon=223, [anon:dalvik-thread=58, [anon:.bss]=57, [anon:scudo:primary]=48) · RSS 307 MB · virt 14554 MB · Java 35 MB
+12-04 20:53:26.498  6820  6838 I AppTest : ok   Drei Slots (3)
+12-04 20:53:27.395  6820  6838 I AppTest : ok   Slot 2 rot (#D32F2F)
+12-04 20:53:28.308  6820  6838 I AppTest : ok   Slot 3 blau (#1976D2)
+12-04 20:53:31.269  6820  6838 I AppTest : ok   Slot 3 Bambu PLA Basic (Bambu PLA Basic @System)
+12-04 20:53:33.035  6820  6838 I AppTest : ok   Slot 2 Extrudr PLA NX2 (Extrudr PLA NX2 Matt @System)
+12-04 20:53:34.239  3113  3127 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-04 20:53:34.239  3113  3127 W libc    : Access denied finding property "service.adb.tls.port"
+12-04 20:53:34.396   133   133 I lowmemorykiller: lmkd data connection established
+12-04 20:53:34.406  6820  6838 I AppTest : ok   Slot 2 Anycubic PLA (Anycubic PLA @Anycubic Kobra S1 0.4 nozzle)
+12-04 20:53:34.428   133   133 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-04 20:53:34.428   133   133 I lowmemorykiller: Properties reinitilized
+12-04 20:53:34.428  6930  6930 I lowmemorykiller: lmkd updated properties successfully
+12-04 20:53:34.428   133   133 I lowmemorykiller: lmkd data connection dropped
+12-04 20:53:34.428   133   133 I lowmemorykiller: closing lmkd data connection
+12-04 20:53:35.431  6820  6838 I AppTest : == Einstellungen: Füllung, Wände, Stützen, Haftung, Spezial
+12-04 20:53:35.461  6820  6838 I AppTest :      Speicher: maps 2284 (anon=230, [anon:dalvik-thread=58, [anon:.bss]=57, [anon:scudo:primary]=49) · RSS 316 MB · virt 14567 MB · Java 24 MB
+12-04 20:53:35.808  6820  6838 I AppTest : ok   Fülldichte 40 % (40%)
+12-04 20:53:36.803  6820  6838 I AppTest : ok   Füllmuster Gyroid (gyroid)
+12-04 20:53:37.223  6820  6838 I AppTest : ok   Füllung kombinieren umgeschaltet (1)
+12-04 20:53:37.664  6820  6838 I AppTest : ok   Wandlinien +1 (3)
+12-04 20:53:38.106  6820  6838 I AppTest : ok   Deckschichten +1 (6)
+12-04 20:53:38.551  6820  6838 I AppTest : ok   Bodenschichten +1 (4)
+12-04 20:53:39.007  6820  6838 I AppTest : ok   Stützen an
+12-04 20:53:39.953  6820  6838 I AppTest : ok   Stützart normal (normal(auto))
+12-04 20:53:40.823  6820  6838 I AppTest : ok   Stützmaterial Slot 2 (2)
+12-04 20:53:42.253  6820  6838 I AppTest : ok   Stützen aus
+12-04 20:53:43.119  6820  6838 I AppTest : ok   Brim aus (no_brim)
+12-04 20:53:43.559  6820  6838 I AppTest : ok   Skirt +1 (1)
+12-04 20:53:43.994  6820  6838 I AppTest : ok   Vasenmodus an
+12-04 20:53:43.997  6820  6838 I AppTest : ok   Vasenmodus-Hinweis
+12-04 20:53:44.399  6820  6838 I AppTest : ok   Vasenmodus aus
+12-04 20:53:44.824  6820  6838 I AppTest : ok   Dicke Brücken umgeschaltet
+12-04 20:53:45.717  6820  6838 I AppTest : ok   Brückenschicht alle (apply_to_all)
+12-04 20:53:46.620  6820  6838 I AppTest : ok   Fuzzy Skin außen (external)
+12-04 20:53:47.081  6820  6838 I AppTest : ok   Fuzzy-Stärke + (0.35)
+12-04 20:53:47.523  6820  6838 I AppTest : ok   Fuzzy-Punktabstand + (0.9)
+12-04 20:53:48.987  6820  6838 I AppTest : ok   Alle Einstellungen zurückgesetzt ([])
+12-04 20:53:48.987  6820  6838 I AppTest : == Mehrfarbe: Orca-Würfel bemalen
+12-04 20:53:49.014  6820  6838 I AppTest :      Speicher: maps 2286 (anon=230, [anon:dalvik-thread=58, [anon:.bss]=57, [anon:scudo:primary]=49) · RSS 297 MB · virt 14552 MB · Java 23 MB
+12-04 20:53:55.528  6820  6838 I AppTest : ok   Antippen färbt eine Fläche (Slot 2) (46 Dreiecke)
+12-04 20:53:57.512  6820  6838 I AppTest : ok   Nach Drehen zweite Fläche (Slot 3) (1241 Dreiecke)
+12-04 20:54:00.746  6820  6838 I AppTest : ok   Radierer + Dreieck entfernt genau eins (1287 → 1286)
+12-04 20:54:02.915  6820  6838 I AppTest : ok   Ganzes Objekt: Würfel Slot 3, Bemalung weg (3)
+12-04 20:54:04.672  6820  6838 I AppTest : ok   Ganzes Objekt: zurück auf Slot 1
+12-04 20:54:10.480  6820  6838 I AppTest : ok   Würfel bemalt in Rot und Blau (Rot 1287, Blau 34)
+12-04 20:54:11.523  6820  6838 I AppTest : == Mehrfarbe: Bemalung löschen und wiederholen
+12-04 20:54:11.550  6820  6838 I AppTest :      Speicher: maps 2302 (anon=241, [anon:dalvik-thread=58, [anon:.bss]=57, [anon:scudo:primary]=50) · RSS 311 MB · virt 14568 MB · Java 27 MB
+12-04 20:54:11.928  6820  6838 I AppTest : ok   Bemalung gelöscht
+12-04 20:54:13.948  6820  6838 I AppTest : ok   Neu bemalt
+12-04 20:54:13.949  6820  6838 I AppTest : == Mehrfarbe: Farbwechsel nach Höhe (Dialog) und Hinweis
+12-04 20:54:13.976  6820  6838 I AppTest :      Speicher: maps 2299 (anon=241, [anon:dalvik-thread=58, [anon:.bss]=57, [anon:scudo:primary]=50) · RSS 286 MB · virt 14549 MB · Java 18 MB
+12-04 20:54:17.271  6820  6838 I AppTest : ok   Farbwechsel bei 24 mm ([ColorChange(z=24.0, slot=2)])
+12-04 20:54:17.273  6820  6838 I AppTest : ok   Hinweis: nicht mit Bemalung kombinierbar
+12-04 20:54:17.695  6820  6838 I AppTest : ok   Farbwechsel entfernt
+12-04 20:54:17.695  6820  6838 I AppTest : == Profi: Pause und Einstellungen pro Objekt
+12-04 20:54:17.723  6820  6838 I AppTest :      Speicher: maps 2312 (anon=245, [anon:dalvik-thread=58, [anon:.bss]=57, [anon:scudo:primary]=50) · RSS 308 MB · virt 14567 MB · Java 24 MB
+12-04 20:54:20.898  6820  6838 I AppTest : ok   Pause bei 12,5 mm ([12.5])
+12-04 20:54:21.715  6820  6838 I AppTest : ok   Benchy: eigene Wandlinien ({wall_loops=3})
+12-04 20:54:22.051  6820  6838 I AppTest : ok   Benchy: eigene Fülldichte 25 % ({wall_loops=3, sparse_infill_density=25%})
+12-04 20:54:23.015  6820  6838 I AppTest : ok   Benchy: eigenes Füllmuster
+12-04 20:54:23.016  6820  6838 I AppTest : ok   Platte unverändert
+12-04 20:54:24.452  6820  6838 I AppTest : ok   Benchy-Werte zurückgesetzt
+12-04 20:54:25.155  6820  6838 I AppTest : ok   Benchy: Werte für den Druck gesetzt ({wall_loops=3, sparse_infill_density=25%})
+12-04 20:54:25.155  6820  6838 I AppTest : == Slicen 1: bemalter Würfel + Benchy, Pause, eigene Werte
+12-04 20:54:25.184  6820  6838 I AppTest :      Speicher: maps 2309 (anon=240, [anon:dalvik-thread=58, [anon:.bss]=57, [anon:scudo:primary]=50) · RSS 301 MB · virt 14557 MB · Java 22 MB
+12-04 20:54:27.191  6820  6838 I AppTest : ok   Slicen-Knopf auf der Platte vorhanden (1)
+12-04 20:54:27.193  6820  6838 I AppTest :      Slicen-Knopf: SemanticsConfiguration@65f1840{ mergeDescendants=true, OnClick : AccessibilityAction(label=null, action=Function0<java.lang.Boolean>), Focused : false, RequestFocus : AccessibilityAction(label=null, a
+12-04 20:54:27.761  6820  6838 I AppTest : ok   Tipp auf Slicen startet das Slicen (busy=Slicen …, result=false)
+12-04 20:54:33.175  6820  6838 I AppTest : ok   Keine Fehlermeldung
+12-04 20:54:33.175  6820  6838 I AppTest : ok   Ergebnis da
+12-04 20:54:33.738  6820  6838 I AppTest : ok   Farbwechsel im G-code (7)
+12-04 20:54:34.021  6820  6838 I AppTest : ok   Pause (M601) genau einmal (1)
+12-04 20:54:34.021  6820  6838 I AppTest : ok   Filamentliste für Anycubic-App: 2 Filamente (; paint_info = [{"material_type":"PLA","paint_color":[255,255,255],"paint_index":0},{"material_type":"PLA","paint_color":[211,47,47],"paint_index":1}])
+12-04 20:54:34.021  6820  6838 I AppTest : ok   Vorschaubild
+12-04 20:54:34.021  6820  6838 I AppTest : ok   Zeit und Gewicht plausibel (82 min, 25.8099 g)
+12-04 20:54:34.022  6820  6838 I AppTest :      Ergebnis: 82 min, 25.8 g, 240 Schichten, 6 Farbwechsel
+12-04 20:54:35.062  6820  6838 I AppTest : == Ergebnis: Aufteilung nach Element, Filament und Farbwechsel
+12-04 20:54:35.092  6820  6838 I AppTest :      Speicher: maps 2336 (anon=244, [anon:dalvik-thread=58, [anon:.bss]=57, [anon:scudo:primary]=55) · RSS 478 MB · virt 14567 MB · Java 37 MB
+12-04 20:54:35.093  6820  6838 I AppTest : ok   Aufteilung von der Engine
+12-04 20:54:35.093  6820  6838 I AppTest : ok   Elemente: Außenwand, Innenwand, Füllung (Innenwand, Außenwand, Füllung, Massive Füllung, Reinigungsturm, Brücke innen, Lückenfüllung, Deckfläche, Brücke, Bodenfläche, Überhangwand)
+12-04 20:54:35.093  6820  6838 I AppTest : ok   Zwei Filamente aufgeteilt (2)
+12-04 20:54:35.093  6820  6838 I AppTest : ok   Summe je Filament = Gesamtgewicht (25.8 g / 25.8 g)
+12-04 20:54:35.093  6820  6838 I AppTest : ok   Farbwechsel mit Zeit (6× · 885 s)
+12-04 20:54:35.094  6820  6838 I AppTest :      Innenwand                 864 s    7.15 g
+12-04 20:54:35.096  6820  6838 I AppTest :      Außenwand                 812 s    5.56 g
+12-04 20:54:35.100  6820  6838 I AppTest :      Füllung                   586 s    5.37 g
+12-04 20:54:35.100  6820  6838 I AppTest :      Massive Füllung           352 s    3.20 g
+12-04 20:54:35.101  6820  6838 I AppTest :      Reinigungsturm            226 s    2.09 g
+12-04 20:54:35.101  6820  6838 I AppTest :      Brücke innen              137 s    0.75 g
+12-04 20:54:35.101  6820  6838 I AppTest :      Farbwechsel: 6×, 885 s, gespült 0.00 g
+12-04 20:54:35.143  6820  6838 I AppTest : ok   Tabelle Elemente sichtbar
+12-04 20:54:37.720  6820  6838 I AppTest : ok   Filament zugeklappt
+12-04 20:54:38.283  6820  6838 I AppTest : ok   Farbwechsel-Block
+12-04 20:54:39.372  6820  6838 I AppTest : == Ergebnis: Vorschau-Schalter
+12-04 20:54:39.399  6820  6838 I AppTest :      Speicher: maps 2375 (anon=244, [anon:dalvik-large=90, [anon:dalvik-thread=58, [anon:.bss]=57) · RSS 519 MB · virt 14568 MB · Java 35 MB
+12-04 20:54:57.418  6820  6838 I AppTest : ok   Farbskala Geschwindigkeit
+12-04 20:55:01.813  6820  6838 I AppTest : ok   Farbskala Schichthöhe
+12-04 20:55:01.816  6820  6838 I AppTest : ok   Schichthöhe und Geschwindigkeit angezeigt (Schichthöhe 0,20 mm · Geschwindigkeit 20 mm/s)
+12-04 20:55:07.318  6820  6838 I AppTest : ok   Vorschau liest Schichthöhen (0.20–0.20 mm)
+12-04 20:55:07.318  6820  6838 I AppTest : ok   Vorschau liest Geschwindigkeiten (max 250 mm/s)
+12-04 20:55:07.319  6820  6838 I AppTest :      Vorschau: Schichthöhe 0.20–0.20 mm, Geschwindigkeit bis 250 mm/s
+12-04 20:55:08.345  6820  6838 I AppTest : ok   Draufsicht ohne 3D
+12-04 20:55:08.879  6820  6838 I AppTest : ok   3D-Vorschau da
+12-04 20:55:08.880  6820  6838 I AppTest : == Ergebnis: Teilen, Öffnen mit, Speichern
+12-04 20:55:08.933  6820  6838 I AppTest :      Speicher: maps 2414 (anon=251, [anon:dalvik-large=115, [anon:dalvik-thread=58, [anon:.bss]=57) · RSS 361 MB · virt 14591 MB · Java 35 MB
+12-04 20:55:15.008  6820  6838 I AppTest : ok   Teilen: G-code als Datei (content://com.michi635.slicer.files/gcode/3DBenchy.gcode)
+12-04 20:55:15.018  6820  6838 I AppTest : ok   Geteilte Datei lesbar (7661135 Bytes)
+12-04 20:55:15.365  6820  6838 I AppTest : ok   Öffnen mit: Ansehen-Anfrage (content://com.michi635.slicer.files/gcode/3DBenchy.gcode)
+12-04 20:55:15.871  6820  6838 I AppTest : ok   Speichern unter: Datei geschrieben (7661135 Bytes)
+12-04 20:55:15.872  6820  6838 I AppTest : ok   Meldung „G-code gespeichert.“ (G-code gespeichert.)
+12-04 20:55:16.217  6820  6838 I AppTest : ok   Meldung mit OK geschlossen
+12-04 20:55:16.667  6820  6838 I AppTest : ok   Zurück zur Platte
+12-04 20:55:16.668  6820  6838 I AppTest : == Slicen 2: Benchy mit Farbwechsel nach Höhe
+12-04 20:55:16.696  6820  6838 I AppTest :      Speicher: maps 2412 (anon=251, [anon:dalvik-large=114, [anon:dalvik-thread=58, [anon:.bss]=57) · RSS 320 MB · virt 14569 MB · Java 35 MB
+12-04 20:55:18.367  6820  6838 I AppTest : ok   Nur noch Benchy
+12-04 20:55:19.805  6820  6838 I AppTest : ok   Pause entfernt
+12-04 20:55:26.177  6820  6838 I AppTest : ok   Zwei Farbwechsel (8 mm → Slot 2, 27 mm → Slot 3) ([ColorChange(z=8.0, slot=2), ColorChange(z=27.0, slot=3)])
+12-04 20:55:29.128  6820  6838 I AppTest : ok   Slicen-Knopf auf der Platte vorhanden (1)
+12-04 20:55:29.130  6820  6838 I AppTest :      Slicen-Knopf: SemanticsConfiguration@61f2ec1{ mergeDescendants=true, OnClick : AccessibilityAction(label=null, action=Function0<java.lang.Boolean>), Focused : false, RequestFocus : AccessibilityAction(label=null, a
+12-04 20:55:29.613  6820  6838 I AppTest : ok   Tipp auf Slicen startet das Slicen (busy=Slicen …, result=false)
+12-04 20:55:32.275  6820  6838 I AppTest : ok   Keine Fehlermeldung
+12-04 20:55:32.448  6820  6838 I AppTest : ok   Werkzeugfolge T0 → T1 → T2 ([T0, T1, T2])
+12-04 20:55:32.448  6820  6838 I AppTest : ok   Genau zwei Farbwechsel (3)
+12-04 20:55:32.448  6820  6838 I AppTest :      Ergebnis: 50 min, 15.0 g, 240 Schichten
+12-04 20:55:34.423  6820  6838 I AppTest : == Slicen 3: Kobra X, Extra stabil, zwei Farben
+12-04 20:55:34.446  6820  6838 I AppTest :      Speicher: maps 2396 (anon=257, [anon:dalvik-large=86, [anon:dalvik-thread=58, [anon:.bss]=57) · RSS 572 MB · virt 14577 MB · Java 30 MB
+12-04 20:55:39.889  6820  6838 I AppTest : ok   Kobra X + Extra stabil (0.20mm Extra stabil @Anycubic Kobra X)
+12-04 20:55:42.163  6820  6838 I AppTest : ok   Benchy + Würfel ([3DBenchy, OrcaCube_v2])
+12-04 20:55:42.964  6820  6838 I AppTest : ok   Würfel auf Slot 2
+12-04 20:55:44.148  6820  6838 I AppTest : ok   Reinigungsturm geplant (PrimeTower(x=20.027875900268555, y=221.81229972839355, width=18.15982437133789, depth=18.15982437133789))
+12-04 20:55:47.094  6820  6838 I AppTest : ok   Slicen-Knopf auf der Platte vorhanden (1)
+12-04 20:55:47.096  6820  6838 I AppTest :      Slicen-Knopf: SemanticsConfiguration@99d6e9e{ mergeDescendants=true, OnClick : AccessibilityAction(label=null, action=Function0<java.lang.Boolean>), Focused : false, RequestFocus : AccessibilityAction(label=null, a
+12-04 20:55:47.592  6820  6838 I AppTest : ok   Tipp auf Slicen startet das Slicen (busy=Slicen …, result=false)
+12-04 20:55:52.960  6820  6838 I AppTest : ok   Keine Fehlermeldung
+12-04 20:55:53.144  6820  6838 I AppTest : ok   Kobra-X-Start (G9111)
+12-04 20:55:53.202  6820  6838 I AppTest : ok   Wandlinien 5 (Extra stabil)
+12-04 20:55:53.714  6820  6838 I AppTest : ok   Zwei Farben (152)
+12-04 20:55:53.714  6820  6838 I AppTest :      Ergebnis: 114 min, 37.1 g, 240 Schichten, 151 Farbwechsel
+12-04 20:55:55.256  6820  6838 I AppTest : == Slicen über das Symbol oben (ausserhalb der Platte)
+12-04 20:55:55.285  6820  6838 I AppTest :      Speicher: maps 2379 (anon=259, [anon:dalvik-large=65, [anon:dalvik-thread=58, [anon:.bss]=57) · RSS 607 MB · virt 14610 MB · Java 59 MB
+12-04 20:56:04.820  6820  6838 I AppTest : ok   Slicen vom Symbol oben
+12-04 20:56:05.334  6820  6838 I AppTest : == Doppeltes Antippen von Slicen startet nur einen Vorgang
+12-04 20:56:05.363  6820  6838 I AppTest :      Speicher: maps 2374 (anon=262, [anon:dalvik-thread=58, [anon:.bss]=57, [anon:scudo:primary]=57) · RSS 524 MB · virt 14586 MB · Java 32 MB
+12-04 20:56:15.350  6820  6838 I AppTest : ok   Kein Fehler nach doppeltem Antippen
+12-04 20:56:15.839  6820  6838 I AppTest : == Platte leeren
+12-04 20:56:15.865  6820  6838 I AppTest :      Speicher: maps 2384 (anon=262, [anon:dalvik-thread=58, [anon:.bss]=57, [anon:scudo:primary]=57) · RSS 563 MB · virt 14588 MB · Java 34 MB
+12-04 20:56:16.298  6820  6838 I AppTest : ok   Platte leer
+12-04 20:56:17.359  6820  6838 I AppTest : == 0 Fehler
+12-04 20:56:18.012   518   589 I ActivityManager: Force stopping com.michi635.slicer appid=10192 user=0: finished inst
+12-04 20:56:18.015   518   589 E ActivityManager: Unable to freeze binder for 6820: -11
+12-04 20:56:18.016   518   589 I ActivityManager: Killing 6820:com.michi635.slicer/u0a192 (adj 0): stop com.michi635.slicer due to finished inst
+12-04 20:56:18.054   518   539 W ActivityManager: setHasOverlayUi called on unknown pid: 6820
