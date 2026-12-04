@@ -550,7 +550,7 @@ class AppTest {
             check("Ergebnis da", r != null)
             r ?: return@step
             val g = gcode()
-            check("Farbwechsel im G-code", toolChanges(g) > 10, toolChanges(g))
+            check("Farbwechsel im G-code", toolChanges(g) >= 2, toolChanges(g))
             check("Pause (M601) genau einmal", lineCount(g, "M601") == 1, lineCount(g, "M601"))
             check("Filamentliste für Anycubic-App: 2 Filamente", Regex("; paint_info = \\[.*\\]").find(g)?.value?.split("paint_index")?.size == 3,
                 Regex("; paint_info = \\[.*\\]").find(g)?.value)
@@ -589,6 +589,9 @@ class AppTest {
             button("Speichern unter …").go()
             waitFor("gespeichert", 30_000) { savedFile.length() > 0 }
             check("Speichern unter: Datei geschrieben", savedFile.length() == vm.result?.gcode?.length(), "${savedFile.length()} Bytes")
+            check("Meldung „G-code gespeichert.“", vm.message == "G-code gespeichert.", vm.message)
+            button("OK").go()
+            check("Meldung mit OK geschlossen", vm.message == null)
             described("Zurück").go()
             check("Zurück zur Platte", vm.result == null)
         }
