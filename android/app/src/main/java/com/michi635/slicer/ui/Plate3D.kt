@@ -149,6 +149,9 @@ class PlateGLView(context: Context) : GLSurfaceView(context) {
     private var dragPoint: FloatArray? = null
     private val slop = ViewConfiguration.get(context).scaledTouchSlop.toFloat()
 
+    // Tap then drag would otherwise zoom ("quick scale") instead of moving the object just tapped
+    init { scaleDetector.isQuickScaleEnabled = false }
+
     var onSelect: (Long?) -> Unit = {}
     var onMove: (Double, Double) -> Unit = { _, _ -> }
 

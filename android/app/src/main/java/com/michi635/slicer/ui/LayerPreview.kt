@@ -206,6 +206,10 @@ private fun mm(v: Float) = "%.2f".format(v).replace('.', ',')
 @Composable
 private fun ScaleLegend(low: String, high: String, title: String) {
     Column(Modifier.fillMaxWidth().padding(top = 6.dp).testTag("scaleLegend")) {
+        if (low == high) {
+            Text("$title: überall $low", style = MaterialTheme.typography.bodySmall)
+            return@Column
+        }
         Text(title, style = MaterialTheme.typography.labelMedium)
         Canvas(Modifier.fillMaxWidth().height(12.dp).padding(vertical = 2.dp)) {
             drawRoundRect(Brush.horizontalGradient(SCALE_COLORS), cornerRadius = CornerRadius(6f, 6f))
