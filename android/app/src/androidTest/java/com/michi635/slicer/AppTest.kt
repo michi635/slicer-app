@@ -133,8 +133,10 @@ class AppTest {
             // The emulator sometimes refuses injected touches for a moment (window focus); then press the button
             // the way accessibility services do: it still runs that very button's action
             if (e.message?.contains("inject") != true) throw e
-            line("     (Tipp abgewiesen, Knopf über die Bedienungshilfe ausgelöst)")
             idle(500)
+            // Gone from the screen: the tap did land and the app moved on (e.g. a new area was built)
+            if (runCatching { fetchSemanticsNode() }.isFailure) return this
+            line("     (Tipp abgewiesen, Knopf über die Bedienungshilfe ausgelöst)")
             performSemanticsAction(SemanticsActions.OnClick)
         }
         idle()
@@ -151,6 +153,9 @@ class AppTest {
     private fun area(name: String) {
         button(name).go()
         idle(600)
+        val selected = rule.onAllNodes(hasText(name) and SemanticsMatcher.expectValue(androidx.compose.ui.semantics.SemanticsProperties.Selected, true))
+            .fetchSemanticsNodes().isNotEmpty()
+        if (!selected) throw AssertionError("Bereich $name nicht geöffnet")
     }
 
     private fun plus(label: String) = rule.onAllNodes(hasText("+") and inRow(label)).onFirst().go()
