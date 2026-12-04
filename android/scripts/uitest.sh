@@ -26,7 +26,8 @@ for layout in phone tablet; do
   timeout 2400 adb shell am instrument -w -r -e layout "$layout" -e class com.michi635.slicer.AppTest \
     com.michi635.slicer.test/androidx.test.runner.AndroidJUnitRunner > "$OUT/$layout/instrument.txt" 2>&1
   adb pull "/sdcard/Android/data/com.michi635.slicer/files/uitest/$layout/." "$OUT/$layout/" >/dev/null 2>&1
-  adb logcat -d -s AppTest:I slicercore:* AndroidRuntime:E > "$OUT/$layout/logcat.txt" 2>&1
+  adb logcat -d -s AppTest:I slicercore:* AndroidRuntime:E DEBUG:* libc:* lowmemorykiller:* ActivityManager:I > "$OUT/$layout/logcat.txt" 2>&1
+  adb logcat -d -b crash > "$OUT/$layout/crash.txt" 2>&1 || true
   echo "=============== $layout"
   cat "$OUT/$layout/report.txt" 2>/dev/null || tail -40 "$OUT/$layout/instrument.txt"
   grep -q "^OK (1 test)" "$OUT/$layout/instrument.txt" || { status=1; grep -E "INSTRUMENTATION_|Exception|Error" "$OUT/$layout/instrument.txt" | head -20; }

@@ -25,9 +25,9 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 /**
- * The extrusion moves of all layers, ready for the GPU: one 28-byte record per segment
- * (x0, y0, x1, y1, top z, layer height as floats; feature and filament index as bytes; speed in mm/s as an
- * unsigned short), in layer order,
+ * The extrusion moves of all layers, ready for the GPU: one 32-byte record per segment
+ * (x0, y0, x1, y1, top z, layer height as floats; feature and filament index and 2 spare bytes; speed in mm/s
+ * as a float, 4-byte aligned), in layer order,
  * so a range of layers is a contiguous range of records.
  */
 class Toolpaths(
@@ -44,7 +44,7 @@ class Toolpaths(
     val layerCount get() = layerStart.size - 1
 
     companion object {
-        const val STRIDE = 28
+        const val STRIDE = 32
 
         fun of(layers: List<PreviewLayer>): Toolpaths {
             val total = layers.sumOf { it.count }
@@ -67,7 +67,7 @@ class Toolpaths(
                     buf.putFloat(x0).putFloat(y0).putFloat(x1).putFloat(y1).putFloat(layer.z).putFloat(h)
                     val v = layer.speeds[i]
                     if (v > 0f) { if (v < speed[0]) speed[0] = v; if (v > speed[1]) speed[1] = v }
-                    buf.put(layer.features[i]).put(layer.tools[i]).putShort(v.toInt().coerceIn(0, 65535).toShort())
+                    buf.put(layer.features[i]).put(layer.tools[i]).put(0).put(0).putFloat(v)
                     if (x0 < b[0]) b[0] = x0; if (x1 < b[0]) b[0] = x1
                     if (y0 < b[1]) b[1] = y0; if (y1 < b[1]) b[1] = y1
                     if (x0 > b[3]) b[3] = x0; if (x1 > b[3]) b[3] = x1
@@ -330,7 +330,7 @@ private class ToolpathRenderer : GLSurfaceView.Renderer {
         GLES30.glVertexAttribPointer(3, 2, GLES30.GL_UNSIGNED_BYTE, false, Toolpaths.STRIDE, offset + 24)
         GLES30.glVertexAttribDivisor(3, 1)
         GLES30.glEnableVertexAttribArray(4)
-        GLES30.glVertexAttribPointer(4, 1, GLES30.GL_UNSIGNED_SHORT, false, Toolpaths.STRIDE, offset + 26)
+        GLES30.glVertexAttribPointer(4, 1, GLES30.GL_FLOAT, false, Toolpaths.STRIDE, offset + 28)
         GLES30.glVertexAttribDivisor(4, 1)
         GLES30.glDrawArraysInstanced(GLES30.GL_TRIANGLES, 0, CORNERS.size / 4, to - from)
     }
