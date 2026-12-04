@@ -22,7 +22,11 @@ class Mesh(
     val sizeX: Float,
     val sizeY: Float,
     val sizeZ: Float,
+    /** For each triangle in [indices]: its position in the STL file (painting refers to the file's triangles). */
+    val sourceIndex: IntArray = IntArray(indices.size / 3) { it },
 ) {
+    val triangleCount get() = indices.size / 3
+
     val pointCount get() = points.size / 3
 
     /** Footprint on the plate (convex hull, x/y pairs relative to the object's position) for a rotation and scale. */
@@ -117,6 +121,7 @@ private class PointCollector {
     private var values = IntArray(1 shl 16)
     private var tri = IntArray(3 * 4096)
     private var triSize = 0
+    private var source = IntArray(4096)
     private val pending = IntArray(3)
     private var pendingCount = 0
     private var size = 0
@@ -139,9 +144,12 @@ private class PointCollector {
     }
 
     fun endTriangle() {
+        val fileIndex = triangles
         triangles++
         if (pendingCount == 3 && pending[0] != pending[1] && pending[1] != pending[2] && pending[0] != pending[2]) {
             if (triSize + 3 > tri.size) tri = tri.copyOf(tri.size * 2)
+            if (triSize / 3 + 1 > source.size) source = source.copyOf(source.size * 2)
+            source[triSize / 3] = fileIndex
             tri[triSize] = pending[0]; tri[triSize + 1] = pending[1]; tri[triSize + 2] = pending[2]
             triSize += 3
         }
@@ -191,7 +199,7 @@ private class PointCollector {
             out[3 * i + 1] = coords[3 * i + 1] - cy
             out[3 * i + 2] = coords[3 * i + 2] - cz
         }
-        return Mesh(out, tri.copyOf(triSize), triangles, maxX - minX, maxY - minY, maxZ - minZ)
+        return Mesh(out, tri.copyOf(triSize), triangles, maxX - minX, maxY - minY, maxZ - minZ, source.copyOf(triSize / 3))
     }
 
     companion object { const val EMPTY = Long.MIN_VALUE }

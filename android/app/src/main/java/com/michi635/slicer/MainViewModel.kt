@@ -51,6 +51,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     var objects by mutableStateOf<List<PlateObject>>(emptyList()); private set
     var selectedId by mutableStateOf<Long?>(null)
     var colorChanges by mutableStateOf<List<ColorChange>>(emptyList()); private set
+    var pauses by mutableStateOf<List<Double>>(emptyList()); private set
     var primeTower by mutableStateOf<PrimeTower?>(null); private set
     var busy by mutableStateOf<Busy?>(null); private set
     var message by mutableStateOf<String?>(null)
@@ -210,7 +211,47 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             }
         }
         colorChanges = colorChanges.filter { it.slot != index + 1 }.map { if (it.slot > index + 1) it.copy(slot = it.slot - 1) else it }
+        // Painted triangles of the removed slot go back to the object's colour; later slots shift down.
+        objects = objects.map { o ->
+            val p = o.paint ?: return@map o
+            val removed = index + 1
+            o.copy(paint = ByteArray(p.size) { i ->
+                val v = p[i].toInt()
+                when {
+                    v == removed -> 0
+                    v > removed -> (v - 1).toByte()
+                    else -> p[i]
+                }
+            })
+        }
     }
+
+    // -----------------------------------------------------------------------------------------------------------------
+    // Painting (Mehrfarbe)
+
+    /** Gives these triangles of the object the colour of an ACE slot (0 = back to the object's colour). */
+    fun paintTriangles(id: Long, triangles: IntArray, slot: Int) = update(id) { o ->
+        val p = (o.paint ?: ByteArray(o.mesh.triangleCount)).copyOf()
+        for (t in triangles) if (t in p.indices) p[t] = slot.toByte()
+        o.copy(paint = if (p.any { it.toInt() != 0 }) p else null)
+    }
+
+    fun clearPaint(id: Long) = update(id) { it.copy(paint = null) }
+
+    // -----------------------------------------------------------------------------------------------------------------
+    // Profi: pauses and settings per object
+
+    fun addPause(z: Double) {
+        pauses = (pauses.filter { kotlin.math.abs(it - z) > 0.01 } + z).sorted()
+    }
+
+    fun removePause(index: Int) {
+        pauses = pauses.filterIndexed { i, _ -> i != index }
+    }
+
+    fun setObjectValue(id: Long, key: String, value: String) = update(id) { it.copy(overrides = it.overrides + (key to value)) }
+    fun resetObjectValue(id: Long, key: String) = update(id) { it.copy(overrides = it.overrides - key) }
+    fun resetObjectValues(id: Long) = update(id) { it.copy(overrides = emptyMap()) }
 
     // -----------------------------------------------------------------------------------------------------------------
     // Colour changes by height
@@ -321,6 +362,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         selectedId = null
         primeTower = null
         colorChanges = emptyList()
+        pauses = emptyList()
     }
 
     private fun norm(d: Double): Double = ((d % 360) + 360) % 360
@@ -344,8 +386,28 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     .put("rotation", JSONArray(listOf(o.rotation.x, o.rotation.y, o.rotation.z)))
                     .put("scale", o.scale)
                     .put("filament", o.slot.coerceIn(1, slots.size))
+                    .put("overrides", JSONObject(o.overrides as Map<*, *>))
+                    .put("paint", paintRuns(o))
             }))
+            .put("pauses", JSONArray(pauses))
             .put("color_changes", JSONArray(colorChanges.filter { it.slot in 1..slots.size }.map { JSONObject().put("z", it.z).put("filament", it.slot) }))
+    }
+
+    /** Painted triangles as runs over the file's triangles: [first, count, slot]. */
+    private fun paintRuns(o: PlateObject): JSONArray {
+        val runs = JSONArray()
+        val p = o.paint ?: return runs
+        val src = o.mesh.sourceIndex
+        var i = 0
+        while (i < p.size) {
+            val v = p[i].toInt()
+            if (v == 0 || v > slots.size) { i++; continue }
+            var j = i + 1
+            while (j < p.size && p[j].toInt() == v && src[j] == src[j - 1] + 1) j++
+            runs.put(JSONArray(listOf(src[i], j - i, v)))
+            i = j
+        }
+        return runs
     }
 
     fun arrange() {

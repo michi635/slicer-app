@@ -120,9 +120,14 @@ fun ColorDot(color: Color, size: Int = 28, onClick: (() -> Unit)? = null) {
 
 @Composable
 fun SectionTitle(text: String) {
-    Column(Modifier.padding(top = 16.dp, bottom = 4.dp)) {
-        Text(text, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
-        HorizontalDivider(Modifier.padding(top = 4.dp))
+    Column(Modifier.padding(top = 20.dp, bottom = 2.dp)) {
+        Text(
+            text.uppercase(),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.primary,
+            letterSpacing = androidx.compose.ui.unit.TextUnit(1.2f, androidx.compose.ui.unit.TextUnitType.Sp),
+        )
+        HorizontalDivider(Modifier.padding(top = 6.dp), color = MaterialTheme.colorScheme.outlineVariant)
     }
 }
 
@@ -204,4 +209,20 @@ fun FilamentPickerDialog(
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text("Schließen") } },
     )
+}
+
+
+/** A titled card that groups related controls. */
+@Composable
+fun PanelCard(title: String, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
+    androidx.compose.material3.ElevatedCard(
+        Modifier.fillMaxWidth().padding(vertical = 6.dp),
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp),
+    ) {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 14.dp)) {
+            Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+            androidx.compose.foundation.layout.Spacer(Modifier.padding(top = 6.dp))
+            content()
+        }
+    }
 }

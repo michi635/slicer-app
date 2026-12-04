@@ -108,7 +108,13 @@ data class PlateObject(
     val rotation: Rotation = Rotation(),
     val scale: Double = 1.0,
     val slot: Int = 1,
+    /** Painted colour per triangle of [mesh] (0 = the object's slot, else an ACE slot); null when nothing is painted. */
+    val paint: ByteArray? = null,
+    /** Settings for this object only (Profi), by OrcaSlicer key. */
+    val overrides: Map<String, String> = emptyMap(),
 ) {
+    val painted: Boolean get() = paint?.any { it.toInt() != 0 } == true
+
     /** Cached footprint, recomputed only when rotation or scale change. */
     val footprint: FloatArray by lazy { mesh.footprint(rotation, scale) }
     val height: Double by lazy { mesh.height(rotation, scale) }

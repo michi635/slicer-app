@@ -5,6 +5,22 @@ package com.michi635.slicer.ui
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material.icons.filled.Engineering
+import androidx.compose.material.icons.filled.Layers
+import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.ViewInAr
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
+import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationRail
+import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -61,75 +77,127 @@ fun SlicerApp(vm: MainViewModel) {
     MessageDialog(vm)
 }
 
+/** The four areas of the app. */
+private enum class Area(val label: String, val icon: ImageVector) {
+    PLATE("Platte", Icons.Filled.ViewInAr),
+    COLORS("Mehrfarbe", Icons.Filled.Palette),
+    SETTINGS("Einstellungen", Icons.Filled.Tune),
+    PRO("Profi", Icons.Filled.Engineering),
+}
+
+/** How many things are set in an area, shown as a small badge on its tab. */
+private fun badge(vm: MainViewModel, area: Area): Int = when (area) {
+    Area.COLORS -> vm.objects.count { it.painted } + vm.colorChanges.size
+    Area.PRO -> vm.pauses.size + vm.objects.count { it.overrides.isNotEmpty() }
+    else -> 0
+}
+
+@Composable
+private fun AreaIcon(vm: MainViewModel, area: Area) {
+    val n = badge(vm, area)
+    BadgedBox(badge = { if (n > 0) Badge { Text("$n") } }) { Icon(area.icon, contentDescription = null) }
+}
+
 @Composable
 private fun PlateScreen(vm: MainViewModel) {
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris -> vm.addFiles(uris) }
-    var tab by remember { mutableIntStateOf(0) }
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = {
-                    Column {
-                        Text("Slicer")
-                        vm.printer?.let {
-                            Text(it.label, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    var area by rememberSaveable { mutableStateOf(Area.PLATE) }
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val wide = maxWidth >= 720.dp
+        Scaffold(
+            topBar = {
+                TopAppBar(
+                    title = {
+                        Column {
+                            Text("Slicer", style = MaterialTheme.typography.titleLarge)
+                            vm.printer?.let {
+                                Text(
+                                    it.label + (vm.catalog?.processes?.firstOrNull { p -> p.name == vm.catalog?.process }?.label?.let { q -> " · $q" } ?: ""),
+                                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1,
+                                )
+                            }
+                        }
+                    },
+                    actions = {
+                        IconButton(onClick = { vm.arrange() }, enabled = vm.objects.isNotEmpty()) {
+                            Icon(Icons.Filled.GridView, contentDescription = "Anordnen")
+                        }
+                        IconButton(onClick = { vm.clearPlate() }, enabled = vm.objects.isNotEmpty()) {
+                            Icon(Icons.Filled.DeleteSweep, contentDescription = "Platte leeren")
+                        }
+                        IconButton(onClick = { picker.launch(arrayOf("*/*")) }) {
+                            Icon(Icons.Filled.Add, contentDescription = "Modell hinzufügen")
+                        }
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+                )
+            },
+            bottomBar = {
+                if (!wide) {
+                    NavigationBar {
+                        Area.entries.forEach { a ->
+                            NavigationBarItem(
+                                selected = area == a,
+                                onClick = { area = a },
+                                icon = { AreaIcon(vm, a) },
+                                label = { Text(a.label, maxLines = 1) },
+                            )
                         }
                     }
-                },
-                actions = {
-                    IconButton(onClick = { vm.arrange() }, enabled = vm.objects.isNotEmpty()) {
-                        Icon(Icons.Filled.GridView, contentDescription = "Anordnen")
-                    }
-                    IconButton(onClick = { vm.clearPlate() }, enabled = vm.objects.isNotEmpty()) {
-                        Icon(Icons.Filled.DeleteSweep, contentDescription = "Platte leeren")
-                    }
-                    IconButton(onClick = { picker.launch(arrayOf("*/*")) }) {
-                        Icon(Icons.Filled.Add, contentDescription = "Modell hinzufügen")
-                    }
-                },
-            )
-        },
-        bottomBar = {
-            Surface(tonalElevation = 3.dp) {
-                Row(
-                    Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    OutlinedButton(onClick = { picker.launch(arrayOf("*/*")) }) { Text("STL öffnen") }
-                    Button(
-                        onClick = { vm.slice() },
-                        enabled = vm.objects.isNotEmpty() && vm.catalog != null,
-                        modifier = Modifier.weight(1f),
-                    ) { Text("Slicen") }
                 }
-            }
-        },
-    ) { padding ->
-        BoxWithConstraints(Modifier.padding(padding).fillMaxSize()) {
-            if (maxWidth >= 720.dp) {
-                // Tablet: plate on the left, settings on the right
-                Row(Modifier.fillMaxSize()) {
-                    PlatePane(vm, Modifier.weight(1f).fillMaxHeight()) { picker.launch(arrayOf("*/*")) }
-                    VerticalDivider()
-                    SettingsPanel(vm, Modifier.width(400.dp).fillMaxHeight())
+            },
+            floatingActionButton = {
+                if (vm.objects.isNotEmpty()) {
+                    ExtendedFloatingActionButton(
+                        onClick = { if (vm.catalog != null) vm.slice() },
+                        icon = { Icon(Icons.Filled.Layers, contentDescription = null) },
+                        text = { Text("Slicen") },
+                        containerColor = MaterialTheme.colorScheme.primary,
+                        contentColor = MaterialTheme.colorScheme.onPrimary,
+                    )
                 }
-            } else {
-                // Phone: two tabs
-                Column(Modifier.fillMaxSize()) {
-                    TabRow(selectedTabIndex = tab) {
-                        Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text("Platte") })
-                        Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text("Einstellungen") })
+            },
+        ) { padding ->
+            Row(Modifier.padding(padding).fillMaxSize()) {
+                if (wide) {
+                    NavigationRail(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
+                        Spacer(Modifier.padding(top = 8.dp))
+                        Area.entries.forEach { a ->
+                            NavigationRailItem(
+                                selected = area == a,
+                                onClick = { area = a },
+                                icon = { AreaIcon(vm, a) },
+                                label = { Text(a.label) },
+                            )
+                        }
                     }
-                    if (tab == 0) {
-                        PlatePane(vm, Modifier.weight(1f).fillMaxWidth()) { picker.launch(arrayOf("*/*")) }
-                    } else {
-                        SettingsPanel(vm, Modifier.weight(1f).fillMaxWidth())
+                }
+                Box(Modifier.weight(1f).fillMaxHeight()) {
+                    when (area) {
+                        Area.PLATE -> if (wide) {
+                            // Tablet: plate on the left, settings on the right, as before
+                            Row(Modifier.fillMaxSize()) {
+                                PlatePane(vm, Modifier.weight(1f).fillMaxHeight()) { picker.launch(arrayOf("*/*")) }
+                                VerticalDivider()
+                                SettingsPanel(vm, Modifier.width(400.dp).fillMaxHeight())
+                            }
+                        } else {
+                            PlatePane(vm, Modifier.fillMaxSize()) { picker.launch(arrayOf("*/*")) }
+                        }
+                        Area.COLORS -> MulticolorPanel(vm, wide, Modifier.fillMaxSize())
+                        Area.SETTINGS -> Centered { SettingsPanel(vm, Modifier.fillMaxHeight().widthIn(max = 680.dp)) }
+                        Area.PRO -> Centered { ProPanel(vm, Modifier.fillMaxHeight().widthIn(max = 680.dp)) }
                     }
                 }
             }
         }
     }
+}
+
+@Composable
+private fun Centered(content: @Composable () -> Unit) {
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) { content() }
 }
 
 @Composable
@@ -164,6 +232,8 @@ private fun PlatePane(vm: MainViewModel, modifier: Modifier, onOpen: () -> Unit)
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             ObjectPanel(vm)
+            // Room for the "Slicen" button
+            Spacer(Modifier.padding(top = 64.dp))
         }
     }
 }

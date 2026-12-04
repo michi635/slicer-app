@@ -45,6 +45,30 @@ import com.michi635.slicer.MainViewModel
 import com.michi635.slicer.SUPPORTED_BRANDS
 import kotlin.math.roundToInt
 
+/** Where a setting row reads and writes its value: the plate's settings or one object's own settings (Profi). */
+interface Values {
+    fun value(key: String): String
+    fun overridden(key: String): Boolean
+    fun set(key: String, value: String)
+    fun reset(key: String)
+}
+
+class GlobalValues(private val vm: MainViewModel) : Values {
+    override fun value(key: String) = vm.valueOf(key)
+    override fun overridden(key: String) = vm.isOverridden(key)
+    override fun set(key: String, value: String) = vm.setValue(key, value)
+    override fun reset(key: String) = vm.reset(key)
+}
+
+/** One object's settings: its own value where set, otherwise the plate's. */
+class ObjectValues(private val vm: MainViewModel, private val id: Long) : Values {
+    private fun obj() = vm.objects.firstOrNull { it.id == id }
+    override fun value(key: String) = obj()?.overrides?.get(key) ?: vm.valueOf(key)
+    override fun overridden(key: String) = obj()?.overrides?.containsKey(key) == true
+    override fun set(key: String, value: String) = vm.setObjectValue(id, key, value)
+    override fun reset(key: String) = vm.resetObjectValue(id, key)
+}
+
 /** German names for OrcaSlicer's choice values; anything missing shows OrcaSlicer's own label. */
 private val GERMAN = mapOf(
     // infill patterns
@@ -82,9 +106,10 @@ fun SettingsPanel(vm: MainViewModel, modifier: Modifier = Modifier) {
             val current = catalog.processes.firstOrNull { it.name == catalog.process }
             Choice(current?.label ?: catalog.process, catalog.processes, { it.label }, { vm.selectProcess(it.name) })
         }
+        FloatRow(vm, "layer_height", "Schichthöhe (mm)", 0.06, 0.32, 0.02)
+        FloatRow(vm, "initial_layer_print_height", "Erste Schicht (mm)", 0.1, 0.4, 0.02)
 
         FilamentSection(vm)
-        ColorChangeSection(vm)
 
         SectionTitle("Füllung")
         PercentSlider(vm, "sparse_infill_density", "Fülldichte")
@@ -93,6 +118,8 @@ fun SettingsPanel(vm: MainViewModel, modifier: Modifier = Modifier) {
 
         SectionTitle("Wände")
         IntRow(vm, "wall_loops", "Wandlinien", 1..10)
+        IntRow(vm, "top_shell_layers", "Deckschichten", 0..15)
+        IntRow(vm, "bottom_shell_layers", "Bodenschichten", 0..15)
 
         SectionTitle("Stützen")
         BoolRow(vm, "enable_support", "Stützen erzeugen")
@@ -139,42 +166,42 @@ private fun choiceLabel(vm: MainViewModel, key: String, value: String): String {
 }
 
 @Composable
-private fun EnumRow(vm: MainViewModel, key: String, label: String) {
+internal fun EnumRow(vm: MainViewModel, key: String, label: String, v: Values = GlobalValues(vm)) {
     val choices = vm.catalog?.options?.get(key)?.choices ?: return
     if (choices.isEmpty()) return
-    val value = vm.valueOf(key)
-    SettingRow(label, vm.isOverridden(key), { vm.reset(key) }) {
-        Choice(choiceLabel(vm, key, value), choices, { choiceLabel(vm, key, it.first) }, { vm.setValue(key, it.first) })
+    val value = v.value(key)
+    SettingRow(label, v.overridden(key), { v.reset(key) }) {
+        Choice(choiceLabel(vm, key, value), choices, { choiceLabel(vm, key, it.first) }, { v.set(key, it.first) })
     }
 }
 
 @Composable
-private fun BoolRow(vm: MainViewModel, key: String, label: String) {
-    SettingRow(label, vm.isOverridden(key), { vm.reset(key) }) {
-        Switch(checked = vm.valueOf(key) == "1", onCheckedChange = { vm.setValue(key, if (it) "1" else "0") })
+internal fun BoolRow(vm: MainViewModel, key: String, label: String, v: Values = GlobalValues(vm)) {
+    SettingRow(label, v.overridden(key), { v.reset(key) }) {
+        Switch(checked = v.value(key) == "1", onCheckedChange = { v.set(key, if (it) "1" else "0") })
     }
 }
 
 @Composable
-private fun IntRow(vm: MainViewModel, key: String, label: String, range: IntRange) {
-    val value = vm.valueOf(key).toIntOrNull() ?: range.first
-    SettingRow(label, vm.isOverridden(key), { vm.reset(key) }) {
-        Stepper(value, range) { vm.setValue(key, it.toString()) }
+internal fun IntRow(vm: MainViewModel, key: String, label: String, range: IntRange, v: Values = GlobalValues(vm)) {
+    val value = v.value(key).toIntOrNull() ?: range.first
+    SettingRow(label, v.overridden(key), { v.reset(key) }) {
+        Stepper(value, range) { v.set(key, it.toString()) }
     }
 }
 
 @Composable
-private fun PercentSlider(vm: MainViewModel, key: String, label: String) {
-    val value = vm.valueOf(key).removeSuffix("%").toFloatOrNull() ?: 15f
+internal fun PercentSlider(vm: MainViewModel, key: String, label: String, v: Values = GlobalValues(vm)) {
+    val value = v.value(key).removeSuffix("%").toFloatOrNull() ?: 15f
     var dragging by remember { mutableStateOf(false) }
     var live by remember { mutableFloatStateOf(value) }
     val shown = if (dragging) live else value
     Column {
-        SettingRow("$label: ${shown.roundToInt()} %", vm.isOverridden(key), { vm.reset(key) }) {}
+        SettingRow("$label: ${shown.roundToInt()} %", v.overridden(key), { v.reset(key) }) {}
         Slider(
             value = shown,
             onValueChange = { dragging = true; live = it },
-            onValueChangeFinished = { dragging = false; vm.setValue(key, "${(live / 5).roundToInt() * 5}%") },
+            onValueChangeFinished = { dragging = false; v.set(key, "${(live / 5).roundToInt() * 5}%") },
             valueRange = 0f..100f,
             steps = 19,
         )
@@ -191,14 +218,14 @@ private val FUZZY = listOf(
 )
 
 @Composable
-private fun FuzzySkinRows(vm: MainViewModel) {
+internal fun FuzzySkinRows(vm: MainViewModel, v: Values = GlobalValues(vm), details: Boolean = true) {
     if (vm.catalog?.options?.containsKey("fuzzy_skin") != true) return
-    val value = vm.valueOf("fuzzy_skin").let { if (it == "none" || it.isEmpty()) "disabled_fuzzy" else it }
-    fun label(v: String) = FUZZY.firstOrNull { it.first == v }?.second ?: v
-    SettingRow("Bereich", vm.isOverridden("fuzzy_skin"), { vm.reset("fuzzy_skin") }) {
-        Choice(label(value), FUZZY, { it.second }, { vm.setValue("fuzzy_skin", it.first) })
+    val value = v.value("fuzzy_skin").let { if (it == "none" || it.isEmpty()) "disabled_fuzzy" else it }
+    fun label(x: String) = FUZZY.firstOrNull { it.first == x }?.second ?: x
+    SettingRow("Fuzzy Skin", v.overridden("fuzzy_skin"), { v.reset("fuzzy_skin") }) {
+        Choice(label(value), FUZZY, { it.second }, { v.set("fuzzy_skin", it.first) })
     }
-    if (value != "disabled_fuzzy") {
+    if (details && value != "disabled_fuzzy") {
         FloatRow(vm, "fuzzy_skin_thickness", "Stärke (mm)", 0.05, 1.0, 0.05)
         FloatRow(vm, "fuzzy_skin_point_distance", "Punktabstand (mm)", 0.2, 3.0, 0.1)
         Text(
@@ -209,13 +236,13 @@ private fun FuzzySkinRows(vm: MainViewModel) {
     }
 }
 
-private fun fmt(v: Double): String = String.format(java.util.Locale.US, "%.2f", v).trimEnd('0').trimEnd('.')
+internal fun fmt(v: Double): String = String.format(java.util.Locale.US, "%.2f", v).trimEnd('0').trimEnd('.')
 
 @Composable
-private fun FloatRow(vm: MainViewModel, key: String, label: String, min: Double, max: Double, step: Double) {
-    val value = vm.valueOf(key).toDoubleOrNull() ?: min
-    fun set(v: Double) = vm.setValue(key, fmt((v / step).roundToInt() * step))
-    SettingRow(label, vm.isOverridden(key), { vm.reset(key) }) {
+internal fun FloatRow(vm: MainViewModel, key: String, label: String, min: Double, max: Double, step: Double, v: Values = GlobalValues(vm)) {
+    val value = v.value(key).toDoubleOrNull() ?: min
+    fun set(x: Double) = v.set(key, fmt(((x.coerceIn(min, max)) / step).roundToInt() * step))
+    SettingRow(label, v.overridden(key), { v.reset(key) }) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = { set(value - step) }, enabled = value > min + 1e-6) { Text("−") }
             Text(fmt(value).replace('.', ','), Modifier.width(44.dp), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
@@ -226,12 +253,11 @@ private fun FloatRow(vm: MainViewModel, key: String, label: String, min: Double,
 
 /** Colour changes by height: from a height on, the whole plate continues with another ACE slot. */
 @Composable
-private fun ColorChangeSection(vm: MainViewModel) {
+internal fun ColorChangeSection(vm: MainViewModel) {
     var adding by remember { mutableStateOf(false) }
-    SectionTitle("Farbwechsel nach Höhe")
     if (vm.slots.size < 2) {
         Text(
-            "Ab einer Höhe mit einer anderen Farbe weiterdrucken. Dafür oben mindestens zwei Slots anlegen.",
+            "Ab einer Höhe mit einer anderen Farbe weiterdrucken. Dafür mindestens zwei Slots anlegen.",
             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         return
