@@ -9,6 +9,7 @@ import android.opengl.Matrix
 import android.view.GestureDetector
 import android.view.MotionEvent
 import android.view.ScaleGestureDetector
+import android.view.ViewConfiguration
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -22,7 +23,9 @@ import java.nio.ByteOrder
 import java.util.IdentityHashMap
 import javax.microedition.khronos.egl.EGLConfig
 import javax.microedition.khronos.opengles.GL10
+import kotlin.math.abs
 import kotlin.math.cos
+import kotlin.math.hypot
 import kotlin.math.sin
 import kotlin.math.sqrt
 
@@ -33,9 +36,43 @@ class Scene(
     val tower: DoubleArray?,       // x, y, width, depth
 )
 
-class SceneObject(val mesh: Mesh, val model: FloatArray, val color: FloatArray)
+class SceneObject(val id: Long, val mesh: Mesh, val model: FloatArray, val color: FloatArray)
 
-/** 3D view of the plate: one finger orbits, two fingers zoom, double tap resets the view. */
+/** The camera of the last drawn frame, for picking (and for tests, to find where an object is on screen). */
+object PlateCamera {
+    @Volatile var viewProjection: FloatArray? = null
+    @Volatile var width = 1
+    @Volatile var height = 1
+
+    /** Screen position (pixels in the view) of a point on the plate, or null before the first frame. */
+    fun project(x: Float, y: Float, z: Float): FloatArray? {
+        val vp = viewProjection ?: return null
+        val out = FloatArray(4)
+        Matrix.multiplyMV(out, 0, vp, 0, floatArrayOf(x, y, z, 1f), 0)
+        if (out[3] <= 0f) return null
+        return floatArrayOf((out[0] / out[3] + 1f) / 2f * width, (1f - out[1] / out[3]) / 2f * height)
+    }
+
+    /** Ray through a screen position: origin xyz and direction xyz in plate coordinates. */
+    fun ray(sx: Float, sy: Float): FloatArray? {
+        val vp = viewProjection ?: return null
+        val inv = FloatArray(16)
+        if (!Matrix.invertM(inv, 0, vp, 0)) return null
+        val nx = 2f * sx / width - 1f
+        val ny = 1f - 2f * sy / height
+        val near = FloatArray(4); val far = FloatArray(4)
+        Matrix.multiplyMV(near, 0, inv, 0, floatArrayOf(nx, ny, -1f, 1f), 0)
+        Matrix.multiplyMV(far, 0, inv, 0, floatArrayOf(nx, ny, 1f, 1f), 0)
+        val o = floatArrayOf(near[0] / near[3], near[1] / near[3], near[2] / near[3])
+        val f = floatArrayOf(far[0] / far[3], far[1] / far[3], far[2] / far[3])
+        return floatArrayOf(o[0], o[1], o[2], f[0] - o[0], f[1] - o[1], f[2] - o[2])
+    }
+}
+
+/**
+ * 3D view of the plate. Tapping an object selects it, dragging an object moves it on the plate, dragging elsewhere
+ * orbits the view; two fingers zoom, double tap resets the view.
+ */
 @Composable
 fun Plate3D(vm: MainViewModel, modifier: Modifier = Modifier) {
     val printer = vm.printer
@@ -47,6 +84,8 @@ fun Plate3D(vm: MainViewModel, modifier: Modifier = Modifier) {
         factory = { PlateGLView(it) },
         modifier = modifier.testTag("plate3d"),
         update = { view ->
+            view.onSelect = { id -> vm.selectedId = id }
+            view.onMove = { dx, dy -> vm.moveSelected(dx, dy) }
             val colors = slots.map { parseColor(it.color) }
             view.setScene(
                 Scene(
@@ -56,7 +95,7 @@ fun Plate3D(vm: MainViewModel, modifier: Modifier = Modifier) {
                         val c = if (o.id == selectedId) floatArrayOf(
                             base.red * 0.6f + 0.4f, base.green * 0.6f + 0.25f, base.blue * 0.6f
                         ) else floatArrayOf(base.red, base.green, base.blue)
-                        SceneObject(o.mesh, modelMatrix(o.mesh, o.x, o.y, o.rotation, o.scale), c)
+                        SceneObject(o.id, o.mesh, modelMatrix(o.mesh, o.x, o.y, o.rotation, o.scale), c)
                     },
                     tower = tower?.let { doubleArrayOf(it.x, it.y, it.width, it.depth) },
                 )
@@ -100,6 +139,18 @@ class PlateGLView(context: Context) : GLSurfaceView(context) {
     })
     private var lastX = 0f
     private var lastY = 0f
+    private var downX = 0f
+    private var downY = 0f
+    private var moved = false
+    private var multiTouch = false
+    /** The object being dragged, and the height of the horizontal plane it is dragged in. */
+    private var dragId: Long? = null
+    private var dragZ = 0f
+    private var dragPoint: FloatArray? = null
+    private val slop = ViewConfiguration.get(context).scaledTouchSlop.toFloat()
+
+    var onSelect: (Long?) -> Unit = {}
+    var onMove: (Double, Double) -> Unit = { _, _ -> }
 
     init {
         setEGLContextClientVersion(3)
@@ -118,17 +169,99 @@ class PlateGLView(context: Context) : GLSurfaceView(context) {
         scaleDetector.onTouchEvent(event)
         gestureDetector.onTouchEvent(event)
         when (event.actionMasked) {
-            MotionEvent.ACTION_DOWN -> { lastX = event.x; lastY = event.y }
+            MotionEvent.ACTION_DOWN -> {
+                lastX = event.x; lastY = event.y; downX = event.x; downY = event.y
+                moved = false; multiTouch = false
+                val hit = renderer.scene?.let { pick(it, event.x, event.y) }
+                dragId = hit?.first
+                dragZ = hit?.second ?: 0f
+                dragPoint = if (hit != null) planePoint(event.x, event.y, dragZ) else null
+            }
+            MotionEvent.ACTION_POINTER_DOWN -> { multiTouch = true; dragId = null }
             MotionEvent.ACTION_MOVE -> {
-                if (event.pointerCount == 1 && !scaleDetector.isInProgress) {
-                    renderer.orbit(event.x - lastX, event.y - lastY)
-                    requestRender()
+                if (!moved && hypot(event.x - downX, event.y - downY) > slop) {
+                    moved = true
+                    // Dragging an object selects it first, as in the top view
+                    dragId?.let { onSelect(it) }
+                }
+                if (moved && event.pointerCount == 1 && !scaleDetector.isInProgress && !multiTouch) {
+                    val id = dragId
+                    if (id != null) {
+                        val from = dragPoint
+                        val to = planePoint(event.x, event.y, dragZ)
+                        if (from != null && to != null) {
+                            onMove((to[0] - from[0]).toDouble(), (to[1] - from[1]).toDouble())
+                            dragPoint = to
+                        }
+                    } else {
+                        renderer.orbit(event.x - lastX, event.y - lastY)
+                        requestRender()
+                    }
                 }
                 lastX = event.x; lastY = event.y
             }
+            MotionEvent.ACTION_UP -> {
+                if (!moved && !multiTouch) onSelect(dragId)
+                dragId = null; dragPoint = null
+            }
+            MotionEvent.ACTION_CANCEL -> { dragId = null; dragPoint = null }
         }
         parent?.requestDisallowInterceptTouchEvent(true)
         return true
+    }
+
+    /** Where the ray through a screen position meets the horizontal plane at height z. */
+    private fun planePoint(sx: Float, sy: Float, z: Float): FloatArray? {
+        val r = PlateCamera.ray(sx, sy) ?: return null
+        if (abs(r[5]) < 1e-6f) return null
+        val t = (z - r[2]) / r[5]
+        if (t <= 0f) return null
+        return floatArrayOf(r[0] + r[3] * t, r[1] + r[4] * t)
+    }
+
+    /** The object under a screen position (front-most), and the height where the ray hits it. */
+    private fun pick(scene: Scene, sx: Float, sy: Float): Pair<Long, Float>? {
+        val r = PlateCamera.ray(sx, sy) ?: return null
+        var best = Float.MAX_VALUE
+        var bestId: Long? = null
+        val inv = FloatArray(16)
+        val o = FloatArray(4); val d = FloatArray(4)
+        for (obj in scene.objects) {
+            if (!Matrix.invertM(inv, 0, obj.model, 0)) continue
+            // The ray in the mesh's own coordinates; the ray parameter t stays the same
+            Matrix.multiplyMV(o, 0, inv, 0, floatArrayOf(r[0], r[1], r[2], 1f), 0)
+            Matrix.multiplyMV(d, 0, inv, 0, floatArrayOf(r[3], r[4], r[5], 0f), 0)
+            val t = intersect(obj.mesh, o, d, best)
+            if (t < best) { best = t; bestId = obj.id }
+        }
+        val id = bestId ?: return null
+        return id to (r[2] + r[5] * best)
+    }
+
+    /** Nearest hit (ray parameter) of a ray with a mesh, below [limit]; [limit] if none (Möller–Trumbore). */
+    private fun intersect(mesh: Mesh, o: FloatArray, d: FloatArray, limit: Float): Float {
+        val p = mesh.points; val idx = mesh.indices
+        var best = limit
+        var i = 0
+        while (i + 2 < idx.size) {
+            val a = 3 * idx[i]; val b = 3 * idx[i + 1]; val c = 3 * idx[i + 2]
+            i += 3
+            val e1x = p[b] - p[a]; val e1y = p[b + 1] - p[a + 1]; val e1z = p[b + 2] - p[a + 2]
+            val e2x = p[c] - p[a]; val e2y = p[c + 1] - p[a + 1]; val e2z = p[c + 2] - p[a + 2]
+            val px = d[1] * e2z - d[2] * e2y; val py = d[2] * e2x - d[0] * e2z; val pz = d[0] * e2y - d[1] * e2x
+            val det = e1x * px + e1y * py + e1z * pz
+            if (abs(det) < 1e-12f) continue
+            val inv = 1f / det
+            val tx = o[0] - p[a]; val ty = o[1] - p[a + 1]; val tz = o[2] - p[a + 2]
+            val u = (tx * px + ty * py + tz * pz) * inv
+            if (u < 0f || u > 1f) continue
+            val qx = ty * e1z - tz * e1y; val qy = tz * e1x - tx * e1z; val qz = tx * e1y - ty * e1x
+            val v = (d[0] * qx + d[1] * qy + d[2] * qz) * inv
+            if (v < 0f || u + v > 1f) continue
+            val t = (e2x * qx + e2y * qy + e2z * qz) * inv
+            if (t > 0f && t < best) best = t
+        }
+        return best
     }
 }
 
@@ -201,6 +334,9 @@ private class PlateRenderer : GLSurfaceView.Renderer {
         Matrix.setLookAtM(view, 0, ex, ey, ez, cx, cy, diag * 0.05f, 0f, 0f, 1f)
         Matrix.perspectiveM(proj, 0, 35f, width.toFloat() / height, 1f, d * 4f)
         Matrix.multiplyMM(vp, 0, proj, 0, view, 0)
+        PlateCamera.width = width
+        PlateCamera.height = height
+        PlateCamera.viewProjection = vp.copyOf()
 
         GLES30.glUseProgram(program)
         GLES30.glUniformMatrix4fv(uMvp, 1, false, vp, 0)

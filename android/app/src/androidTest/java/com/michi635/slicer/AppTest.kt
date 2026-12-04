@@ -43,6 +43,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import com.michi635.slicer.ui.PlateCamera
 import java.io.File
 import kotlin.math.abs
 import kotlin.math.min
@@ -314,9 +315,46 @@ class AppTest {
         }
 
         step("Platte: 3D-Ansicht und Draufsicht") {
+            PlateCamera.viewProjection = null
             button("3D").go()
             check("3D-Ansicht da", rule.onAllNodes(hasTestTag("plate3d")).fetchSemanticsNodes().isNotEmpty())
+            idle(800)
             shot("platte_3d")
+
+            // Same functions as in the top view: tap selects, dragging an object moves it
+            vm.selectedId = null; idle()
+            val cube = obj("OrcaCube_v2")
+            val zMid = (cube.height / 2).toFloat()
+            val at = PlateCamera.project(cube.x.toFloat(), cube.y.toFloat(), zMid)
+            check("3D-Kamera bereit", at != null)
+            if (at != null) {
+                rule.onNode(hasTestTag("plate3d")).performTouchInput { click(Offset(at[0], at[1])) }
+                idle()
+                check("3D: Würfel per Antippen ausgewählt", vm.selectedId == cube.id, vm.selected?.name)
+                val x0 = obj("OrcaCube_v2").x
+                val to = PlateCamera.project(cube.x.toFloat() + 40f, cube.y.toFloat(), zMid)!!
+                rule.onNode(hasTestTag("plate3d")).performTouchInput { swipe(Offset(at[0], at[1]), Offset(to[0], to[1]), 800) }
+                idle()
+                val moved = obj("OrcaCube_v2").x - x0
+                check("3D: Würfel nach rechts gezogen", moved > 20.0, "%.1f mm".format(moved))
+                check("3D: Ziehen am Objekt dreht die Ansicht nicht", vm.selectedId == cube.id)
+                shot("platte_3d_verschoben")
+                // Tap on the empty plate corner: deselect, as in the top view
+                val p = vm.printer!!
+                PlateCamera.project((p.bedMinX + 5).toFloat(), (p.bedMinY + 5).toFloat(), 0f)?.let { corner ->
+                    rule.onNode(hasTestTag("plate3d")).performTouchInput { click(Offset(corner[0], corner[1])) }
+                    idle()
+                    check("3D: Tippen daneben hebt Auswahl auf", vm.selectedId == null, vm.selected?.name)
+                }
+                // Dragging next to the objects orbits the view (the objects stay)
+                val before = vm.objects.map { it.x to it.y }
+                rule.onNode(hasTestTag("plate3d")).performTouchInput {
+                    swipe(Offset(width * 0.1f, height * 0.9f), Offset(width * 0.4f, height * 0.9f), 500)
+                }
+                idle()
+                check("3D: Drehen verschiebt nichts", vm.objects.map { it.x to it.y } == before)
+                vm.setPosition(cube.id, x0, cube.y); idle()
+            }
             button("Draufsicht").go()
             check("Draufsicht da", rule.onAllNodes(hasTestTag("plate")).fetchSemanticsNodes().isNotEmpty())
         }
@@ -564,8 +602,25 @@ class AppTest {
             button("Nur aktuelle Schicht").go(); shot("vorschau_schicht")
             button("Ganzes Teil").go()
             button("Nach Filament").go(); shot("vorschau_nach_filament")
+            button("Nach Geschwindigkeit").go(); idle(500); shot("vorschau_geschwindigkeit")
+            check("Farbskala Geschwindigkeit", rule.onAllNodes(hasText("Geschwindigkeit")).fetchSemanticsNodes().isNotEmpty() &&
+                rule.onAllNodes(hasTestTag("scaleLegend")).fetchSemanticsNodes().isNotEmpty())
+            button("Nach Schichthöhe").go(); idle(500); shot("vorschau_schichthoehe")
+            check("Farbskala Schichthöhe", rule.onAllNodes(hasTestTag("scaleLegend")).fetchSemanticsNodes().isNotEmpty())
+            val info = rule.onNode(hasTestTag("layerInfo")).fetchSemanticsNode()
+                .config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text)?.joinToString { it.text } ?: ""
+            check("Schichthöhe und Geschwindigkeit angezeigt", info.contains("Schichthöhe") && info.contains("mm/s"), info)
+            button("Draufsicht").go(); shot("vorschau_draufsicht_geschwindigkeit")
             button("Nach Art").go()
-            button("Draufsicht").go(); shot("vorschau_draufsicht")
+            vm.result?.gcode?.let { f ->
+                val layers = com.michi635.slicer.model.GcodePreview.read(f)
+                val hs = layers.map { it.height }
+                val vmax = layers.maxOf { it.speedRange[1] }
+                check("Vorschau liest Schichthöhen", hs.all { it in 0.04f..0.45f }, "%.2f–%.2f mm".format(hs.min(), hs.max()))
+                check("Vorschau liest Geschwindigkeiten", vmax in 20f..1000f, "max %.0f mm/s".format(vmax))
+                line("     Vorschau: Schichthöhe %.2f–%.2f mm, Geschwindigkeit bis %.0f mm/s".format(hs.min(), hs.max(), vmax))
+            }
+            shot("vorschau_draufsicht")
             check("Draufsicht ohne 3D", rule.onAllNodes(hasTestTag("gcode3d")).fetchSemanticsNodes().isEmpty())
             button("3D").go()
             check("3D-Vorschau da", rule.onAllNodes(hasTestTag("gcode3d")).fetchSemanticsNodes().isNotEmpty())

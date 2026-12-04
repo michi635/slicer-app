@@ -26,7 +26,8 @@ import kotlin.math.sqrt
 
 /**
  * The extrusion moves of all layers, ready for the GPU: one 28-byte record per segment
- * (x0, y0, x1, y1, top z, layer height as floats; feature and filament index as bytes), in layer order,
+ * (x0, y0, x1, y1, top z, layer height as floats; feature and filament index as bytes; speed in mm/s as an
+ * unsigned short), in layer order,
  * so a range of layers is a contiguous range of records.
  */
 class Toolpaths(
@@ -35,6 +36,10 @@ class Toolpaths(
     val layerStart: IntArray,
     /** minX, minY, minZ, maxX, maxY, maxZ of everything extruded. */
     val bounds: FloatArray,
+    /** Slowest and fastest extrusion speed over all layers (mm/s). */
+    val speedRange: FloatArray,
+    /** Thinnest and thickest layer (mm). */
+    val heightRange: FloatArray,
 ) {
     val layerCount get() = layerStart.size - 1
 
@@ -47,16 +52,22 @@ class Toolpaths(
             val start = IntArray(layers.size + 1)
             val b = floatArrayOf(Float.MAX_VALUE, Float.MAX_VALUE, Float.MAX_VALUE, -Float.MAX_VALUE, -Float.MAX_VALUE, -Float.MAX_VALUE)
             var n = 0
-            var prevZ = 0f
+            val speed = floatArrayOf(Float.MAX_VALUE, 0f)
+            val height = floatArrayOf(Float.MAX_VALUE, 0f)
             layers.forEachIndexed { li, layer ->
                 start[li] = n
-                val h = (layer.z - prevZ).let { if (it in 0.02f..1.0f) it else 0.2f }
-                prevZ = layer.z
+                val h = layer.height
+                if (layer.count > 0) {
+                    if (h < height[0]) height[0] = h
+                    if (h > height[1]) height[1] = h
+                }
                 val s = layer.segments
                 for (i in 0 until layer.count) {
                     val x0 = s[4 * i]; val y0 = s[4 * i + 1]; val x1 = s[4 * i + 2]; val y1 = s[4 * i + 3]
                     buf.putFloat(x0).putFloat(y0).putFloat(x1).putFloat(y1).putFloat(layer.z).putFloat(h)
-                    buf.put(layer.features[i]).put(layer.tools[i]).put(0).put(0)
+                    val v = layer.speeds[i]
+                    if (v > 0f) { if (v < speed[0]) speed[0] = v; if (v > speed[1]) speed[1] = v }
+                    buf.put(layer.features[i]).put(layer.tools[i]).putShort(v.toInt().coerceIn(0, 65535).toShort())
                     if (x0 < b[0]) b[0] = x0; if (x1 < b[0]) b[0] = x1
                     if (y0 < b[1]) b[1] = y0; if (y1 < b[1]) b[1] = y1
                     if (x0 > b[3]) b[3] = x0; if (x1 > b[3]) b[3] = x1
@@ -69,7 +80,9 @@ class Toolpaths(
             start[layers.size] = n
             buf.position(0)
             if (n == 0) { b[0] = 0f; b[1] = 0f; b[2] = 0f; b[3] = 1f; b[4] = 1f; b[5] = 1f }
-            return Toolpaths(buf, start, b)
+            if (speed[1] == 0f) { speed[0] = 0f; speed[1] = 1f }
+            if (height[1] == 0f) { height[0] = 0.2f; height[1] = 0.2f }
+            return Toolpaths(buf, start, b, speed, height)
         }
     }
 }
@@ -82,9 +95,30 @@ class ToolpathView(
     val layer: Int,
     /** true: only that layer; false: everything up to and including it. */
     val onlyLayer: Boolean,
-    val byFilament: Boolean,
+    val mode: ColorMode,
     val toolColors: List<Color>,
 )
+
+/** How the preview colours the toolpaths. */
+enum class ColorMode(val label: String) {
+    FEATURE("Nach Art"),
+    FILAMENT("Nach Filament"),
+    SPEED("Nach Geschwindigkeit"),
+    HEIGHT("Nach Schichthöhe"),
+}
+
+/** Colour scale for speed and layer height: blue (low) – cyan – green – yellow – red (high). The shader uses the same. */
+val SCALE_COLORS = listOf(
+    Color(0xFF2962FF), Color(0xFF00B8D4), Color(0xFF00C853), Color(0xFFFFD600), Color(0xFFD50000),
+)
+
+fun scaleColor(value: Float, lo: Float, hi: Float): Color {
+    val t = if (hi - lo < 1e-4f) 0.5f else ((value - lo) / (hi - lo)).coerceIn(0f, 1f)
+    val f = t * (SCALE_COLORS.size - 1)
+    val i = f.toInt().coerceAtMost(SCALE_COLORS.size - 2)
+    val a = SCALE_COLORS[i]; val b = SCALE_COLORS[i + 1]; val k = f - i
+    return Color(a.red + (b.red - a.red) * k, a.green + (b.green - a.green) * k, a.blue + (b.blue - a.blue) * k)
+}
 
 /** 3D view of the sliced toolpaths: one finger orbits, two fingers zoom, double tap resets the view. */
 @Composable
@@ -235,7 +269,16 @@ private class ToolpathRenderer : GLSurfaceView.Renderer {
         GLES30.glUniformMatrix4fv(GLES30.glGetUniformLocation(program, "uMvp"), 1, false, vp, 0)
         GLES30.glUniform1f(GLES30.glGetUniformLocation(program, "uWidth"), 0.45f)
         GLES30.glUniform3fv(GLES30.glGetUniformLocation(program, "uLight"), 1, LIGHT, 0)
-        GLES30.glUniform1i(GLES30.glGetUniformLocation(program, "uByTool"), if (v.byFilament) 1 else 0)
+        GLES30.glUniform1i(GLES30.glGetUniformLocation(program, "uMode"), v.mode.ordinal)
+        val range = when (v.mode) {
+            ColorMode.SPEED -> p.speedRange
+            ColorMode.HEIGHT -> p.heightRange
+            else -> floatArrayOf(0f, 1f)
+        }
+        GLES30.glUniform2f(GLES30.glGetUniformLocation(program, "uRange"), range[0], range[1])
+        val scale = FloatArray(5 * 3)
+        SCALE_COLORS.forEachIndexed { i, c -> scale[3 * i] = c.red; scale[3 * i + 1] = c.green; scale[3 * i + 2] = c.blue }
+        GLES30.glUniform3fv(GLES30.glGetUniformLocation(program, "uScale"), 5, scale, 0)
         val features = FloatArray(16 * 3)
         Feature.entries.forEachIndexed { i, f ->
             val c = Color(f.argb)
@@ -264,7 +307,7 @@ private class ToolpathRenderer : GLSurfaceView.Renderer {
             GLES30.glUniform1f(uShade, 1f)
             drawRange(p.layerStart[layer], p.layerStart[layer + 1])
         }
-        for (a in 1..3) {
+        for (a in 1..4) {
             GLES30.glVertexAttribDivisor(a, 0)
             GLES30.glDisableVertexAttribArray(a)
         }
@@ -286,6 +329,9 @@ private class ToolpathRenderer : GLSurfaceView.Renderer {
         GLES30.glEnableVertexAttribArray(3)
         GLES30.glVertexAttribPointer(3, 2, GLES30.GL_UNSIGNED_BYTE, false, Toolpaths.STRIDE, offset + 24)
         GLES30.glVertexAttribDivisor(3, 1)
+        GLES30.glEnableVertexAttribArray(4)
+        GLES30.glVertexAttribPointer(4, 1, GLES30.GL_UNSIGNED_SHORT, false, Toolpaths.STRIDE, offset + 26)
+        GLES30.glVertexAttribDivisor(4, 1)
         GLES30.glDrawArraysInstanced(GLES30.GL_TRIANGLES, 0, CORNERS.size / 4, to - from)
     }
 
@@ -355,11 +401,14 @@ uniform mat4 uMvp;
 uniform float uWidth;
 uniform vec3 uFeature[16];
 uniform vec3 uTool[16];
-uniform int uByTool;
+uniform int uMode;
+uniform vec2 uRange;
+uniform vec3 uScale[5];
 layout(location = 0) in vec4 aCorner;
 layout(location = 1) in vec4 aSeg;
 layout(location = 2) in vec2 aZ;
 layout(location = 3) in vec2 aInfo;
+layout(location = 4) in float aSpeed;
 out vec3 vWorld;
 out vec3 vColor;
 void main() {
@@ -372,7 +421,16 @@ void main() {
     vWorld = vec3(xy, aZ.x + aCorner.z * aZ.y * 0.95);
     int f = clamp(int(aInfo.x + 0.5), 0, 15);
     int t = clamp(int(aInfo.y + 0.5), 0, 15);
-    vColor = uByTool == 1 ? uTool[t] : uFeature[f];
+    if (uMode == 0) vColor = uFeature[f];
+    else if (uMode == 1) vColor = uTool[t];
+    else {
+        float value = uMode == 2 ? aSpeed : aZ.y;
+        float span = uRange.y - uRange.x;
+        float k = span < 1e-4 ? 0.5 : clamp((value - uRange.x) / span, 0.0, 1.0);
+        float s = k * 4.0;
+        int i = min(int(s), 3);
+        vColor = mix(uScale[i], uScale[i + 1], s - float(i));
+    }
     gl_Position = uMvp * vec4(vWorld, 1.0);
 }
 """

@@ -2,9 +2,26 @@ package com.michi635.slicer.model
 
 import java.io.File
 
-/** Extrusion moves of one layer: x0,y0,x1,y1 per segment, and a feature or filament index per segment. */
-class PreviewLayer(val z: Float, val segments: FloatArray, val features: ByteArray, val tools: ByteArray) {
+/**
+ * Extrusion moves of one layer: x0,y0,x1,y1 per segment, a feature and filament index per segment, the speed of
+ * each segment in mm/s, and the layer's height (thickness) in mm.
+ */
+class PreviewLayer(
+    val z: Float,
+    val height: Float,
+    val segments: FloatArray,
+    val features: ByteArray,
+    val tools: ByteArray,
+    val speeds: FloatArray,
+) {
     val count get() = features.size
+
+    /** Slowest and fastest extrusion speed in this layer (mm/s). */
+    val speedRange: FloatArray by lazy {
+        var lo = Float.MAX_VALUE; var hi = 0f
+        for (v in speeds) { if (v < lo) lo = v; if (v > hi) hi = v }
+        if (speeds.isEmpty()) floatArrayOf(0f, 0f) else floatArrayOf(lo, hi)
+    }
 }
 
 /** Feature types as OrcaSlicer writes them in ";TYPE:..." comments. */
@@ -52,16 +69,30 @@ object GcodePreview {
         var segs = FloatArrayBuilder()
         var feats = ByteArrayBuilder()
         var tools = ByteArrayBuilder()
+        var speeds = SpeedBuilder()
         var x = 0f; var y = 0f; var z = 0f
         var layerZ = 0f
         var relativeE = false
         var lastE = 0f
         var feature = Feature.Other
         var tool = 0
+        var feedrate = 0f          // mm/min, modal like on the printer
+        var heightComment = 0f     // ";HEIGHT:" of the current layer, 0 if the slicer wrote none
+        var prevZ = 0f
 
         fun closeLayer() {
-            if (feats.size > 0) layers += PreviewLayer(layerZ, segs.toArray(), feats.toArray(), tools.toArray())
-            segs = FloatArrayBuilder(); feats = ByteArrayBuilder(); tools = ByteArrayBuilder()
+            if (feats.size > 0) {
+                val fromZ = layerZ - prevZ
+                val h = when {
+                    heightComment in 0.01f..2f -> heightComment
+                    fromZ in 0.01f..2f -> fromZ
+                    else -> 0.2f
+                }
+                layers += PreviewLayer(layerZ, h, segs.toArray(), feats.toArray(), tools.toArray(), speeds.toArray())
+                prevZ = layerZ
+            }
+            segs = FloatArrayBuilder(); feats = ByteArrayBuilder(); tools = ByteArrayBuilder(); speeds = SpeedBuilder()
+            heightComment = 0f
         }
 
         file.bufferedReader().useLines { lines ->
@@ -76,6 +107,8 @@ object GcodePreview {
                         raw.startsWith(";LAYER_CHANGE") || raw.startsWith("; CHANGE_LAYER") -> { closeLayer(); layerZ = 0f }
                         raw.startsWith(";Z:") -> raw.substring(3).trim().toFloatOrNull()?.let { layerZ = it }
                         raw.startsWith("; Z_HEIGHT:") -> raw.substring(11).trim().toFloatOrNull()?.let { layerZ = it }
+                        raw.startsWith(";HEIGHT:") -> raw.substring(8).trim().toFloatOrNull()?.let { if (heightComment == 0f) heightComment = it }
+                        raw.startsWith("; LAYER_HEIGHT:") -> raw.substring(15).trim().toFloatOrNull()?.let { if (heightComment == 0f) heightComment = it }
                     }
                     continue
                 }
@@ -92,6 +125,7 @@ object GcodePreview {
                         val nx = param(code, 'X') ?: x
                         val ny = param(code, 'Y') ?: y
                         param(code, 'Z')?.let { z = it }
+                        param(code, 'F')?.let { if (it > 0f) feedrate = it }
                         val e = param(code, 'E')
                         val extrudes = when {
                             e == null -> false
@@ -102,6 +136,7 @@ object GcodePreview {
                             segs.add(x, y, nx, ny)
                             feats.add(feature.ordinal.toByte())
                             tools.add(tool.toByte())
+                            speeds.add(feedrate / 60f)
                         }
                         x = nx; y = ny
                         if (layerZ == 0f) layerZ = z
@@ -133,6 +168,16 @@ private class FloatArrayBuilder {
         if (size + 4 > a.size) a = a.copyOf(a.size * 2)
         a[size] = v0; a[size + 1] = v1; a[size + 2] = v2; a[size + 3] = v3
         size += 4
+    }
+    fun toArray(): FloatArray = a.copyOf(size)
+}
+
+private class SpeedBuilder {
+    private var a = FloatArray(256)
+    var size = 0; private set
+    fun add(v: Float) {
+        if (size + 1 > a.size) a = a.copyOf(a.size * 2)
+        a[size++] = v
     }
     fun toArray(): FloatArray = a.copyOf(size)
 }

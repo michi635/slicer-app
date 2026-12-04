@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.CircularProgressIndicator
@@ -31,7 +32,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
@@ -75,7 +78,7 @@ fun LayerPreview(gcode: File, printer: Printer?, slotColors: List<Color>, modifi
             return@Column
         }
         var index by remember(list) { mutableIntStateOf(list.size - 1) }
-        var byFilament by remember { mutableStateOf(false) }
+        var mode by rememberSaveable { mutableStateOf(ColorMode.FEATURE) }
         var threeD by rememberSaveable { mutableStateOf(true) }
         var onlyLayer by rememberSaveable { mutableStateOf(false) }
         val layer = list[index.coerceIn(0, list.size - 1)]
@@ -94,7 +97,7 @@ fun LayerPreview(gcode: File, printer: Printer?, slotColors: List<Color>, modifi
                     bed = doubleArrayOf(printer?.bedMinX ?: 0.0, printer?.bedMinY ?: 0.0, printer?.bedMaxX ?: 250.0, printer?.bedMaxY ?: 250.0),
                     layer = index.coerceIn(0, list.size - 1),
                     onlyLayer = onlyLayer,
-                    byFilament = byFilament,
+                    mode = mode,
                     toolColors = slotColors,
                 ),
                 Modifier.fillMaxWidth().aspectRatio(1f),
@@ -133,31 +136,56 @@ fun LayerPreview(gcode: File, printer: Printer?, slotColors: List<Color>, modifi
             val width = (0.45f * s).coerceIn(1f, 6f)
             val seg = layer.segments
             val features = Feature.entries
+            val speedRange = toolpaths?.speedRange ?: layer.speedRange
+            val heightRange = toolpaths?.heightRange ?: floatArrayOf(layer.height, layer.height)
+            val layerHeightColor = scaleColor(layer.height, heightRange[0], heightRange[1])
             for (i in 0 until layer.count) {
-                val color = if (byFilament) {
-                    slotColors.getOrElse(layer.tools[i].toInt()) { Color.Gray }
-                } else {
-                    Color(features[layer.features[i].toInt()].argb)
+                val color = when (mode) {
+                    ColorMode.FILAMENT -> slotColors.getOrElse(layer.tools[i].toInt()) { Color.Gray }
+                    ColorMode.FEATURE -> Color(features[layer.features[i].toInt()].argb)
+                    ColorMode.SPEED -> scaleColor(layer.speeds[i], speedRange[0], speedRange[1])
+                    ColorMode.HEIGHT -> layerHeightColor
                 }
                 drawLine(color, Offset(sx(seg[4 * i]), sy(seg[4 * i + 1])), Offset(sx(seg[4 * i + 2]), sy(seg[4 * i + 3])),
                     strokeWidth = width, cap = StrokeCap.Round)
             }
         }
         Text(
-            "Schicht ${index + 1} von ${list.size} · Höhe ${"%.2f".format(layer.z).replace('.', ',')} mm",
+            "Schicht ${index + 1} von ${list.size} · Höhe ${mm(layer.z)} mm",
             Modifier.padding(top = 8.dp),
             style = MaterialTheme.typography.bodyMedium,
+        )
+        val sr = layer.speedRange
+        Text(
+            "Schichthöhe ${mm(layer.height)} mm · Geschwindigkeit " +
+                if (sr[1] <= 0f) "–" else if (sr[1] - sr[0] < 1f) "${sr[1].roundToInt()} mm/s"
+                else "${sr[0].roundToInt()}–${sr[1].roundToInt()} mm/s",
+            Modifier.testTag("layerInfo"),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Slider(
             value = index.toFloat(),
             onValueChange = { index = it.roundToInt().coerceIn(0, list.size - 1) },
             valueRange = 0f..(list.size - 1).coerceAtLeast(1).toFloat(),
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(selected = !byFilament, onClick = { byFilament = false }, label = { Text("Nach Art") })
-            FilterChip(selected = byFilament, onClick = { byFilament = true }, label = { Text("Nach Filament") })
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            ColorMode.entries.forEach { m ->
+                FilterChip(selected = mode == m, onClick = { mode = m }, label = { Text(m.label) })
+            }
         }
-        if (!byFilament) {
+        when (mode) {
+            ColorMode.SPEED -> {
+                val r = toolpaths?.speedRange ?: layer.speedRange
+                ScaleLegend("${r[0].roundToInt()} mm/s", "${r[1].roundToInt()} mm/s", "Geschwindigkeit")
+            }
+            ColorMode.HEIGHT -> {
+                val r = toolpaths?.heightRange ?: floatArrayOf(layer.height, layer.height)
+                ScaleLegend("${mm(r[0])} mm", "${mm(r[1])} mm", "Schichthöhe")
+            }
+            else -> {}
+        }
+        if (mode == ColorMode.FEATURE) {
             val used = layer.features.map { it.toInt() }.toSet()
             FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.padding(top = 4.dp)) {
                 Feature.entries.filter { it.ordinal in used }.forEach { f ->
@@ -168,6 +196,23 @@ fun LayerPreview(gcode: File, printer: Printer?, slotColors: List<Color>, modifi
                     }
                 }
             }
+        }
+    }
+}
+
+private fun mm(v: Float) = "%.2f".format(v).replace('.', ',')
+
+/** A horizontal colour bar from the lowest to the highest value. */
+@Composable
+private fun ScaleLegend(low: String, high: String, title: String) {
+    Column(Modifier.fillMaxWidth().padding(top = 6.dp).testTag("scaleLegend")) {
+        Text(title, style = MaterialTheme.typography.labelMedium)
+        Canvas(Modifier.fillMaxWidth().height(12.dp).padding(vertical = 2.dp)) {
+            drawRoundRect(Brush.horizontalGradient(SCALE_COLORS), cornerRadius = CornerRadius(6f, 6f))
+        }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(low, style = MaterialTheme.typography.bodySmall)
+            Text(high, style = MaterialTheme.typography.bodySmall)
         }
     }
 }

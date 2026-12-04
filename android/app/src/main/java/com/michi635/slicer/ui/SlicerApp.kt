@@ -233,7 +233,8 @@ private fun PlatePane(vm: MainViewModel, modifier: Modifier, onOpen: () -> Unit)
                 PlateView(vm, Modifier.weight(1f).fillMaxWidth())
             }
             Text(
-                if (threeD) "Ein Finger dreht die Ansicht, zwei Finger zoomen, Doppeltippen setzt zurück."
+                if (threeD) "Tippen wählt ein Objekt, Ziehen am Objekt verschiebt es, Ziehen daneben dreht die Ansicht. " +
+                    "Zwei Finger zoomen, Doppeltippen setzt zurück."
                 else "Tippen wählt ein Objekt, Ziehen verschiebt es.",
                 Modifier.padding(vertical = 6.dp),
                 style = MaterialTheme.typography.bodySmall,
