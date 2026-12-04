@@ -45,3 +45,9 @@ Deckfläche 60 mm/s in durchgehenden Linien.
 - **0.16mm Schöne Oberfläche**: wie oben.
 - **0.20mm Glatte Deckfläche**: zusätzlich Bügeln aller Deckflächen (30 mm/s, 10 % Fluss, 0,15 mm Abstand).
 - **0.12mm Oberfläche Extra fein**: Aussenwand 45 mm/s, Bügeln nur der obersten Fläche, jede Schicht mindestens 10 s.
+
+## Kobra X
+
+OrcaSlicer bringt den Kobra X mit neun Qualitäten mit. Die eigenen Qualitäten (Grosse Platten, Feine Teile,
+Extra stabil, Überhänge, Schöne Oberfläche, Glatte Deckfläche, Oberfläche Extra fein) gibt es für ihn ebenso,
+abgeleitet von seinen eigenen Standardprofilen.

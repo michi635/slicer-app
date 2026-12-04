@@ -1,10 +1,20 @@
 # Slicer-App für Android
 
-Eine schlanke Android-App (Handy und Tablet), die STL-Dateien für Anycubic Kobra S1 und Kobra 3 Max slict –
+Eine schlanke Android-App (Handy und Tablet), die STL-Dateien für Anycubic Kobra S1, Kobra 3 Max und Kobra X slict –
 mit der Slicing-Engine von [OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer), auf der auch Anycubic Slicer Next aufbaut.
 Alles läuft offline auf dem Gerät.
 
 **Installieren:** die neueste `slicer-app.apk` unter [Releases](../../releases/latest) herunterladen und öffnen.
+
+## Funktionen
+
+- **Platte:** mehrere STL-Modelle platzieren, drehen, skalieren, automatisch anordnen; Draufsicht und 3D.
+- **Mehrfarbe (ACE):** Objekten oder einzelnen Flächen eine Farbe geben (im 3D-Modell antippen),
+  Farbwechsel ab einer Höhe.
+- **Einstellungen:** Drucker, Filamente (Anycubic, Bambu Lab, Extrudr), Qualität, Schichthöhe und erste Schicht,
+  Füllung, Wände, Stützen, Brim/Skirt, Vasenmodus, Brücken, Fuzzy Skin.
+- **Profi:** Pause bei einer Höhe, Einstellungen nur für ein Objekt.
+- Nach dem Slicen: Schichtvorschau (3D oder Draufsicht), G-code teilen (Anycubic-App) oder speichern.
 
 ## Aufbau
 
