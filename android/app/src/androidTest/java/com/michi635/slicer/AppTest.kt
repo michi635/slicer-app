@@ -44,6 +44,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import com.michi635.slicer.ui.PlateCamera
+import androidx.compose.ui.semantics.getOrNull
 import java.io.File
 import kotlin.math.abs
 import kotlin.math.min
