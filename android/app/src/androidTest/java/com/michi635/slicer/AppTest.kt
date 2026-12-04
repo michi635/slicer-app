@@ -208,6 +208,26 @@ class AppTest {
 
     private fun obj(name: String) = vm.objects.first { it.name == name }
 
+    /** The big "Slicen" button on the plate; reports whether a tap on it started slicing. */
+    private fun sliceFromPlate() {
+        area("Platte")
+        idle(800)
+        val fab = rule.onAllNodes(hasText("Slicen") and hasClickAction())
+        check("Slicen-Knopf auf der Platte vorhanden", fab.fetchSemanticsNodes().size == 1, fab.fetchSemanticsNodes().size)
+        doing = "Slicen-Knopf"
+        fab.onFirst().performTouchInput { click(center) }
+        Thread.sleep(400)
+        rule.waitForIdle()
+        val started = vm.busy != null || vm.result != null
+        check("Tipp auf Slicen startet das Slicen", started, "busy=${vm.busy?.title}, result=${vm.result != null}")
+        if (!started) {
+            shot("slicen_knopf_ohne_wirkung")
+            fab.onFirst().performSemanticsAction(SemanticsActions.OnClick)
+            idle()
+            line("     Slicen über die Bedienungshilfe: busy=${vm.busy?.title}")
+        }
+    }
+
     // ---------------------------------------------------------------------------------------------------------------
 
     @Before
@@ -522,7 +542,7 @@ class AppTest {
 
         // --- Slice 1: painted cube + Benchy, pause, per-object settings --------------------------------------------------
         step("Slicen 1: bemalter Würfel + Benchy, Pause, eigene Werte") {
-            area("Platte"); button("Slicen").go()
+            sliceFromPlate()
             busyDone(600_000)
             check("Keine Fehlermeldung", vm.message == null, vm.message)
             val r = vm.result
@@ -594,7 +614,7 @@ class AppTest {
             check("Zwei Farbwechsel (8 mm → Slot 2, 27 mm → Slot 3)",
                 vm.colorChanges.map { it.z to it.slot } == listOf(8.0 to 2, 27.0 to 3), vm.colorChanges)
             shot("farbwechsel_benchy")
-            area("Platte"); button("Slicen").go()
+            sliceFromPlate()
             busyDone(600_000)
             check("Keine Fehlermeldung", vm.message == null, vm.message)
             val g = gcode()
@@ -625,7 +645,7 @@ class AppTest {
             described("Anordnen").go(); busyDone()
             check("Reinigungsturm geplant", vm.primeTower != null, vm.primeTower)
             shot("kobra_x_platte")
-            area("Platte"); button("Slicen").go()
+            sliceFromPlate()
             busyDone(600_000)
             check("Keine Fehlermeldung", vm.message == null, vm.message)
             val g = gcode()
