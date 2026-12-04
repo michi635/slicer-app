@@ -20,6 +20,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -57,6 +58,13 @@ fun LayerPreview(gcode: File, printer: Printer?, slotColors: List<Color>, modifi
     var layers by remember(gcode) { mutableStateOf<List<PreviewLayer>?>(null) }
     var paths by remember(gcode) { mutableStateOf<Toolpaths?>(null) }
     var failed by remember(gcode) { mutableStateOf(false) }
+    DisposableEffect(gcode) {
+        onDispose {
+            // The toolpaths sit in native memory, which is only given back after a garbage collection
+            layers = null; paths = null
+            System.gc()
+        }
+    }
     LaunchedEffect(gcode) {
         val read = withContext(Dispatchers.IO) {
             runCatching { GcodePreview.read(gcode).let { it to Toolpaths.of(it) } }.getOrNull()

@@ -163,6 +163,13 @@ class ToolpathGLView(context: Context) : GLSurfaceView(context) {
         requestRender()
     }
 
+    override fun onDetachedFromWindow() {
+        // Free the toolpaths on the GPU right away instead of whenever the context goes
+        queueEvent { renderer.release() }
+        renderer.view = null
+        super.onDetachedFromWindow()
+    }
+
     override fun onTouchEvent(event: MotionEvent): Boolean {
         scaleDetector.onTouchEvent(event)
         gestureDetector.onTouchEvent(event)
@@ -207,6 +214,16 @@ private class ToolpathRenderer : GLSurfaceView.Renderer {
 
     fun resetCamera() {
         azimuth = 25f; elevation = 35f; distanceFactor = 1f
+    }
+
+    /** On the GL thread: give the toolpath buffer back to the driver. */
+    fun release() {
+        if (instances != 0) {
+            GLES30.glBindBuffer(GLES30.GL_ARRAY_BUFFER, instances)
+            GLES30.glBufferData(GLES30.GL_ARRAY_BUFFER, 0, null, GLES30.GL_STATIC_DRAW)
+            GLES30.glBindBuffer(GLES30.GL_ARRAY_BUFFER, 0)
+        }
+        uploaded = null
     }
 
     override fun onSurfaceCreated(gl: GL10?, config: EGLConfig?) {
