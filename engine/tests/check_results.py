@@ -52,7 +52,8 @@ def check_describe(results):
     # Without a process the printer's own default is selected (never OrcaSlicer's built-in "- Default Print -"),
     # and the values shown in the app are that profile's: Anycubic uses 15 % infill and tree supports.
     for name, printer, processes in (("describe-s1", "Anycubic Kobra S1 0.4 nozzle", 15),
-                                     ("describe-3max", "Anycubic Kobra 3 Max 0.4 nozzle", 13)):
+                                     ("describe-3max", "Anycubic Kobra 3 Max 0.4 nozzle", 13),
+                                     ("describe-kobrax", "Anycubic Kobra X 0.4 nozzle", 16)):
         default_process = "0.20mm Standard @" + printer
         r = reply(results, name)
         if not r:
@@ -118,6 +119,9 @@ def check_gcode(name, path, expect):
             elif outer and l.startswith("G1 ") and " E" in l:
                 n += 1
         (ok if n >= expect["outer_wall_moves_min"] else fail)(f"{name}: {n} outer wall moves (expected >= {expect['outer_wall_moves_min']})")
+    for line, want in expect.get("line_count", {}).items():
+        n = sum(1 for l in lines if l.split(";")[0].strip() == line)
+        (ok if n == want else fail)(f"{name}: {n} lines '{line}' (expected {want})")
     for needle in expect.get("contains", []):
         (ok if needle in text else fail)(f"{name}: G-code contains {needle!r}")
     if expect.get("thumbnail"):
@@ -178,6 +182,8 @@ def check_jobs(results):
         print(f"     {name}: {s.get('time', 0) / 60:.0f} min, {s.get('weight', 0):.1f} g, {s.get('layer_count')} layers, "
               f"{s.get('filament_changes')} filament changes, warnings {r.get('warnings')}")
         objects = r.get("objects", [])
+        if "layers_min" in expect:
+            (ok if (s.get("layer_count") or 0) >= expect["layers_min"] else fail)(f"{name}: {s.get('layer_count')} layers (expected >= {expect['layers_min']})")
         if expect.get("prime_tower"):
             (ok if r.get("prime_tower") else fail)(f"{name}: prime tower {r.get('prime_tower')}")
         if "min_gap" in expect:

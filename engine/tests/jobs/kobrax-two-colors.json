@@ -1,0 +1,47 @@
+{
+  "printer": "Anycubic Kobra X 0.4 nozzle",
+  "process": "0.20mm Schöne Oberfläche @Anycubic Kobra X 0.4 nozzle",
+  "filaments": [
+    {
+      "preset": "Anycubic PLA @Anycubic Kobra X 0.4 nozzle",
+      "color": "#FFFFFF"
+    },
+    {
+      "preset": "Anycubic PLA @Anycubic Kobra X 0.4 nozzle",
+      "color": "#202020"
+    }
+  ],
+  "arrange": true,
+  "objects": [
+    {
+      "path": "@MODELS@/cube20.stl",
+      "name": "Würfel",
+      "x": 125,
+      "y": 125,
+      "filament": 1
+    },
+    {
+      "path": "@MODELS@/cube20.stl",
+      "name": "Schwarz",
+      "x": 60,
+      "y": 125,
+      "filament": 2
+    }
+  ],
+  "expect": {
+    "ok": true,
+    "start": "G9111",
+    "bed": [
+      0,
+      0,
+      260,
+      260
+    ],
+    "paint": [
+      "PLA",
+      "PLA"
+    ],
+    "tool_changes_min": 20,
+    "prime_tower": true
+  }
+}

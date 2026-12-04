@@ -1,0 +1,34 @@
+{
+  "printer": "Anycubic Kobra X 0.4 nozzle",
+  "process": "0.20mm Standard @Anycubic Kobra X 0.4 nozzle",
+  "filaments": [
+    {
+      "preset": "Anycubic PLA @Anycubic Kobra X 0.4 nozzle",
+      "color": "#FFFFFF"
+    }
+  ],
+  "objects": [
+    {
+      "path": "@MODELS@/cube20.stl",
+      "name": "Würfel",
+      "x": 130,
+      "y": 130,
+      "filament": 1
+    }
+  ],
+  "expect": {
+    "ok": true,
+    "start": "G9111",
+    "bed": [
+      0,
+      0,
+      260,
+      260
+    ],
+    "tool_changes": 0,
+    "paint": [
+      "PLA"
+    ],
+    "thumbnail": true
+  }
+}

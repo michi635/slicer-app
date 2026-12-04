@@ -29,7 +29,7 @@ import org.json.JSONObject
 import java.io.File
 
 /** Printer models the app offers. */
-val SUPPORTED_MODELS = listOf("Anycubic Kobra S1", "Anycubic Kobra 3 Max")
+val SUPPORTED_MODELS = listOf("Anycubic Kobra S1", "Anycubic Kobra 3 Max", "Anycubic Kobra X")
 
 /** Filament brands the app offers. */
 val SUPPORTED_BRANDS = listOf("Anycubic", "Bambu Lab", "Extrudr")

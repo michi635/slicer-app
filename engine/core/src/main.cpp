@@ -29,6 +29,7 @@
 #include "libslic3r/Geometry.hpp"
 #include "libslic3r/LocalesUtils.hpp"
 #include "libslic3r/Model.hpp"
+#include "libslic3r/TriangleSelector.hpp"
 #include "libslic3r/ModelArrange.hpp"
 #include "libslic3r/Preset.hpp"
 #include "libslic3r/PresetBundle.hpp"
@@ -50,6 +51,8 @@
 #include <exception>
 #include <fstream>
 #include <iostream>
+#include <array>
+#include <unordered_map>
 #include <iterator>
 #include <map>
 #include <memory>
@@ -100,6 +103,8 @@ const std::vector<std::string> &ui_keys()
         "spiral_mode",
         "thick_bridges", "enable_extra_bridge_layer",
         "fuzzy_skin", "fuzzy_skin_thickness", "fuzzy_skin_point_distance",
+        "initial_layer_print_height",
+        "top_shell_layers", "bottom_shell_layers",
         "enable_prime_tower", "prime_tower_width",
     };
     return keys;
@@ -148,7 +153,9 @@ struct Engine
         // empty), so pick the printer's own default process like the desktop app's setup does.
         const Preset &current = bundle->prints.get_selected_preset();
         if (current.is_default || !current.is_compatible || !current.is_system) {
-            const std::string preferred = bundle->printers.get_selected_preset().config.opt_string("default_print_profile");
+            // Some printers list several defaults ("0.20mm Standard @…;0.08mm Standard @…"): the first one counts.
+            std::string preferred = bundle->printers.get_selected_preset().config.opt_string("default_print_profile");
+            preferred             = preferred.substr(0, preferred.find(';'));
             const Preset     *choice    = bundle->prints.find_preset(preferred, false);
             if (!usable_process(choice)) {
                 choice = nullptr;
@@ -303,7 +310,8 @@ json describe(Engine &engine, const std::string &printer, const std::string &pro
         item["bed"]     = {bed.min.x(), bed.min.y(), bed.max.x(), bed.max.y()};
         item["height"]  = p.config.opt_float("printable_height");
         item["nozzle"]  = p.config.option<ConfigOptionFloats>("nozzle_diameter")->values.front();
-        item["default_process"] = p.config.opt_string("default_print_profile");
+        const std::string default_process = p.config.opt_string("default_print_profile");
+        item["default_process"]           = default_process.substr(0, default_process.find(';'));
         if (const auto *fil = p.config.option<ConfigOptionStrings>("default_filament_profile"))
             item["default_filaments"] = fil->values;
         printers.push_back(item);
@@ -361,6 +369,10 @@ struct JobObject
     Vec3d       rotation_deg = Vec3d::Zero();
     Vec3d       scale        = Vec3d::Ones();
     int         filament     = 1;
+    // Painted surfaces: runs of <first triangle, count, filament (1-based, 0 = object's)> over the STL file's triangles
+    std::vector<std::array<int, 3>> paint;
+    // Settings for this object only (layer height, infill, walls, supports, …)
+    std::map<std::string, std::string> overrides;
 };
 
 struct Job
@@ -374,6 +386,8 @@ struct Job
     bool                               arrange = false;
     // Switch to another filament from a height on: <z in mm, 1-based filament>, for the whole plate.
     std::vector<std::pair<double, int>> color_changes;
+    // Pause the print before the layer at these heights (mm)
+    std::vector<double> pauses;
 };
 
 std::string as_setting(const json &v)
@@ -416,6 +430,9 @@ Job read_job(const std::string &path)
         job.overrides[it.key()] = as_setting(it.value());
     job.bed_type = j.value("bed_type", "");
     job.arrange  = j.value("arrange", false);
+    for (const json &z : j.value("pauses", json::array()))
+        job.pauses.push_back(z.get<double>());
+    std::sort(job.pauses.begin(), job.pauses.end());
     for (const json &c : j.value("color_changes", json::array()))
         job.color_changes.emplace_back(c.value("z", 0.), c.value("filament", 1));
     std::sort(job.color_changes.begin(), job.color_changes.end());
@@ -428,6 +445,12 @@ Job read_job(const std::string &path)
         obj.rotation_deg = as_vec3(o.value("rotation", json()), Vec3d::Zero());
         obj.scale        = as_vec3(o.value("scale", json()), Vec3d::Ones());
         obj.filament     = o.value("filament", 1);
+        for (const json &run : o.value("paint", json::array()))
+            if (run.is_array() && run.size() == 3)
+                obj.paint.push_back({run[0].get<int>(), run[1].get<int>(), run[2].get<int>()});
+        const json oo = o.value("overrides", json::object());
+        for (auto it = oo.begin(); it != oo.end(); ++it)
+            obj.overrides[it.key()] = as_setting(it.value());
         job.objects.push_back(obj);
     }
     if (job.printer.empty())
@@ -632,6 +655,96 @@ DynamicPrintConfig build_config(Engine &engine, const Job &job)
     return config;
 }
 
+// Centres of the triangles of an STL file, in file order (binary or ASCII, like the app reads it).
+std::vector<Vec3d> stl_triangle_centres(const std::string &path)
+{
+    std::ifstream in(path, std::ios::binary);
+    std::string   data((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+    std::vector<Vec3d> out;
+    auto centre = [](const float *v) {
+        return Vec3d((double(v[0]) + double(v[3]) + double(v[6])) / 3., (double(v[1]) + double(v[4]) + double(v[7])) / 3.,
+                     (double(v[2]) + double(v[5]) + double(v[8])) / 3.);
+    };
+    if (data.size() >= 84) {
+        uint32_t count = 0;
+        std::memcpy(&count, data.data() + 80, 4);
+        if (count > 0 && data.size() == 84 + 50 * size_t(count)) {
+            out.reserve(count);
+            float v[9];
+            for (uint32_t t = 0; t < count; ++t) {
+                std::memcpy(v, data.data() + 84 + 50 * size_t(t) + 12, 36);
+                out.push_back(centre(v));
+            }
+            return out;
+        }
+    }
+    std::istringstream text(data);
+    std::string        word;
+    float              v[9];
+    int                n = 0;
+    while (text >> word)
+        if (word == "vertex") {
+            text >> v[3 * n] >> v[3 * n + 1] >> v[3 * n + 2];
+            if (++n == 3) {
+                out.push_back(centre(v));
+                n = 0;
+            }
+        }
+    return out;
+}
+
+struct CentreKey
+{
+    long long x, y, z;
+    bool operator==(const CentreKey &o) const { return x == o.x && y == o.y && z == o.z; }
+};
+struct CentreKeyHash
+{
+    size_t operator()(const CentreKey &k) const { return size_t(k.x * 73856093LL ^ k.y * 19349663LL ^ k.z * 83492791LL); }
+};
+CentreKey centre_key(const Vec3d &c) { return {llround(c.x() * 1000.), llround(c.y() * 1000.), llround(c.z() * 1000.)}; }
+
+// Colours painted on surfaces in the app become OrcaSlicer's multi-material painting. The app counts triangles as they
+// stand in the file; OrcaSlicer's repair may drop or reorder some, so triangles are matched by their centres.
+void apply_paint(ModelObject &obj, const JobObject &o, int filament_count)
+{
+    if (o.paint.empty() || obj.volumes.size() != 1)
+        return;
+    const std::vector<Vec3d> centres = stl_triangle_centres(o.path);
+    std::unordered_map<CentreKey, int, CentreKeyHash> painted;
+    for (const auto &run : o.paint)
+        for (int i = run[0]; i < run[0] + run[1] && i < int(centres.size()); ++i)
+            if (run[2] > 0)
+                painted[centre_key(centres[size_t(i)])] = std::min(run[2], filament_count);
+    if (painted.empty())
+        return;
+    ModelVolume                 *volume = obj.volumes.front();
+    const indexed_triangle_set &its    = volume->mesh().its;
+    TriangleSelector             selector(volume->mesh());
+    size_t                       found = 0;
+    for (size_t f = 0; f < its.indices.size(); ++f) {
+        const auto &t = its.indices[f];
+        const Vec3d c = (its.vertices[t[0]].cast<double>() + its.vertices[t[1]].cast<double>() + its.vertices[t[2]].cast<double>()) / 3.;
+        auto it = painted.find(centre_key(c));
+        if (it != painted.end()) {
+            selector.set_facet(int(f), EnforcerBlockerType(it->second));
+            ++found;
+        }
+    }
+    if (found > 0)
+        volume->mmu_segmentation_facets.set(selector);
+}
+
+// Settings the app offers per object. Anything else would not apply to a single object.
+const std::set<std::string> &object_keys()
+{
+    static const std::set<std::string> keys = {
+        "layer_height", "sparse_infill_density", "sparse_infill_pattern", "wall_loops", "top_shell_layers",
+        "bottom_shell_layers", "enable_support", "support_type", "brim_type", "fuzzy_skin",
+    };
+    return keys;
+}
+
 Model load_model(const Job &job, int filament_count)
 {
     Model model;
@@ -647,6 +760,13 @@ Model load_model(const Job &job, int filament_count)
             throw UserError("Datei enthält kein Modell: " + (o.name.empty() ? o.path : o.name));
         for (ModelObject *src : loaded.objects) {
             ModelObject *obj = model.add_object(*src);
+            apply_paint(*obj, o, filament_count);
+            ConfigSubstitutionContext ctx(ForwardCompatibilitySubstitutionRule::Disable);
+            for (const auto &[key, value] : o.overrides) {
+                if (object_keys().count(key) == 0)
+                    throw UserError("Einstellung pro Objekt nicht möglich: " + key);
+                obj->config.set_deserialize(key, value, ctx);
+            }
             if (!o.name.empty())
                 obj->name = o.name;
             if (obj->instances.empty())
@@ -671,6 +791,15 @@ std::vector<unsigned int> used_filaments(const Model &model, const DynamicPrintC
     for (const ModelObject *obj : model.objects) {
         const ConfigOption *opt = obj->config.option("extruder");
         ids.insert(opt ? std::max(1, opt->getInt()) - 1 : 0);
+        for (const ModelVolume *v : obj->volumes)
+            for (size_t e : v->get_extruders_from_multi_material_painting())
+                ids.insert(unsigned(e));
+        if (const ConfigOption *sup = obj->config.option("enable_support"); sup != nullptr && sup->getBool()) {
+            if (int f = config.opt_int("support_filament"); f > 0)
+                ids.insert(f - 1);
+            if (int f = config.opt_int("support_interface_filament"); f > 0)
+                ids.insert(f - 1);
+        }
     }
     if (config.opt_bool("enable_support")) {
         if (int f = config.opt_int("support_filament"); f > 0)
@@ -688,16 +817,18 @@ std::vector<unsigned int> used_filaments(const Model &model, const DynamicPrintC
 // this with its per-layer tool changes, which only apply while everything on the plate uses one filament.
 void apply_color_changes(Model &model, const DynamicPrintConfig &config, const Job &job, int filament_count)
 {
-    if (job.color_changes.empty())
+    if (job.color_changes.empty() && job.pauses.empty())
         return;
-    if (config.opt_bool("spiral_mode"))
-        throw UserError("Farbwechsel nach Höhe geht nicht im Vasenmodus.");
-    if (used_filaments(model, config).size() != 1)
-        throw UserError("Farbwechsel nach Höhe geht nur, wenn alle Objekte (und die Stützen) dasselbe Filament verwenden.");
-    const double       height  = max_object_height(model);
-    const auto        *colours = config.option<ConfigOptionStrings>("filament_colour");
-    CustomGCode::Info  info;
-    info.mode = CustomGCode::MultiAsSingle;
+    const double      height  = max_object_height(model);
+    const auto       *colours = config.option<ConfigOptionStrings>("filament_colour");
+    CustomGCode::Info info;
+    info.mode = filament_count == 1 ? CustomGCode::SingleExtruder : CustomGCode::MultiAsSingle;
+    if (!job.color_changes.empty()) {
+        if (config.opt_bool("spiral_mode"))
+            throw UserError("Farbwechsel nach Höhe geht nicht im Vasenmodus.");
+        if (used_filaments(model, config).size() != 1)
+            throw UserError("Farbwechsel nach Höhe geht nur, wenn alle Objekte (und die Stützen) dasselbe Filament verwenden und nichts bemalt ist.");
+    }
     for (const auto &[z, filament] : job.color_changes) {
         if (filament < 1 || filament > filament_count)
             throw UserError("Farbwechsel: Slot " + std::to_string(filament) + " gibt es nicht.");
@@ -710,7 +841,18 @@ void apply_color_changes(Model &model, const DynamicPrintConfig &config, const J
         item.color    = colours != nullptr && size_t(filament - 1) < colours->values.size() ? colours->values[filament - 1] : "";
         info.gcodes.push_back(item);
     }
-    model.curr_plate_index       = 0;
+    for (double z : job.pauses) {
+        if (z <= 0. || z >= height)
+            throw UserError("Pause: Die Höhe muss zwischen 0 und der Objekthöhe (" + float_to_string_decimal_point(height, 1) + " mm) liegen.");
+        CustomGCode::Item item;
+        item.print_z  = z;
+        item.type     = CustomGCode::PausePrint;
+        item.extruder = 1;
+        item.extra    = "Pause bei " + float_to_string_decimal_point(z, 2) + " mm";
+        info.gcodes.push_back(item);
+    }
+    std::stable_sort(info.gcodes.begin(), info.gcodes.end());
+    model.curr_plate_index        = 0;
     model.plates_custom_gcodes[0] = info;
 }
 

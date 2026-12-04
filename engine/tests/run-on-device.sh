@@ -35,6 +35,7 @@ run version version
 run describe-all describe "$D/orca/resources" "$D/orca/data"
 run describe-s1 describe "$D/orca/resources" "$D/orca/data" "Anycubic Kobra S1 0.4 nozzle"
 run describe-3max describe "$D/orca/resources" "$D/orca/data" "Anycubic Kobra 3 Max 0.4 nozzle"
+run describe-kobrax describe "$D/orca/resources" "$D/orca/data" "Anycubic Kobra X 0.4 nozzle"
 
 for job in "$HERE"/jobs/*.json; do
   name="$(basename "$job" .json)"
