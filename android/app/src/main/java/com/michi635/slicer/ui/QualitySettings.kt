@@ -42,7 +42,7 @@ internal fun sameLength(old: String, value: String) =
 
 private fun number(x: Double, decimals: Int): String =
     if (decimals == 0) x.roundToLong().toString()
-    else String.format(java.util.Locale.US, "%.${decimals}f", x).trimEnd('0').trimEnd('.')
+    else String.format(java.util.Locale.US, "%.${decimals}f", x)
 
 /**
  * A number with − / + and its unit; tapping the number lets you type it. Lists, percentages ("12%") and "0" for
@@ -66,12 +66,14 @@ internal fun NumberRow(
     val text = firstValue(raw)
     val percent = text.endsWith("%")
     val value = text.removeSuffix("%").toDoubleOrNull() ?: return
-    // A line width given in percent of the nozzle steps in percent
-    val lo = if (percent) 50.0 else min
-    val hi = if (percent) 200.0 else max
-    val st = if (percent) 5.0 else step
-    val dec = if (percent) 0 else decimals
-    val shownUnit = if (percent) "%" else unit
+    // A width in mm that the profile gives in percent of the nozzle (e.g. "100%") steps in percent instead;
+    // settings that are percentages anyway (ironing flow) keep their own range
+    val widthInPercent = percent && unit != "%"
+    val lo = if (widthInPercent) 50.0 else min
+    val hi = if (widthInPercent) 200.0 else max
+    val st = if (widthInPercent) 5.0 else step
+    val dec = if (widthInPercent) 0 else decimals
+    val shownUnit = if (widthInPercent) "%" else unit
     fun write(x: Double) {
         val snapped = Math.round(x.coerceIn(lo, hi) / st) * st
         v.set(key, sameLength(raw, number(snapped, dec) + if (percent) "%" else ""))
@@ -84,7 +86,7 @@ internal fun NumberRow(
             else number(value, dec).replace('.', ',') + " " + shownUnit
             Text(
                 shown,
-                Modifier.width(92.dp).clickable { typing = true }.testTag("value:$key"),
+                Modifier.width(88.dp).clickable { typing = true }.testTag("value:$key"),
                 style = MaterialTheme.typography.titleMedium,
                 textAlign = TextAlign.Center,
                 maxLines = 1,
@@ -244,7 +246,7 @@ fun QualitySections(vm: MainViewModel) {
         if (firstValue(vm.valueOf("ironing_type")).let { it.isNotEmpty() && it != "no ironing" }) {
             NumberRow(vm, "ironing_flow", "Fluss beim Glätten", 1.0, 50.0, 1.0, "%")
             NumberRow(vm, "ironing_spacing", "Linienabstand", 0.05, 1.0, 0.01, "mm", decimals = 2)
-            NumberRow(vm, "ironing_speed", "Geschwindigkeit", 5.0, 200.0, 5.0, "mm/s")
+            NumberRow(vm, "ironing_speed", "Tempo beim Glätten", 5.0, 200.0, 5.0, "mm/s")
             Hint("Glätten fährt die Deckfläche ein zweites Mal mit wenig Material ab: sehr glatt, dauert aber länger.")
         }
     }
