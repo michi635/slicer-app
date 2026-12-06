@@ -29,6 +29,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.lifecycle.ViewModelProvider
@@ -519,6 +520,72 @@ class AppTest {
             check("Alle Einstellungen zurückgesetzt", vm.overrides.isEmpty(), vm.overrides.keys)
         }
 
+        step("Einstellungen: Geschwindigkeit, Beschleunigung, Fluss, Qualität") {
+            fun fold(title: String) = rule.onNode(hasTestTag("fold:$title")).go()
+            fun first(key: String) = vm.valueOf(key).substringBefore(',')
+            // Speed: + steps 5 mm/s, typing sets an exact value
+            fold("Geschwindigkeit")
+            val outer = first("outer_wall_speed").toDouble()
+            plus("Außenwand"); check("Außenwand +5 mm/s", first("outer_wall_speed").toDouble() == outer + 5, vm.valueOf("outer_wall_speed"))
+            rule.onNode(hasTestTag("value:outer_wall_speed"), useUnmergedTree = true).go()
+            rule.onNode(hasTestTag("input:outer_wall_speed")).performTextClearance()
+            type("45")
+            button("OK").go()
+            check("Außenwand eingetippt: 45 mm/s", first("outer_wall_speed") == "45", vm.valueOf("outer_wall_speed"))
+            check("Liste behält ihre Länge", vm.valueOf("outer_wall_speed").count { it == ',' } == vm.catalog!!.values["outer_wall_speed"]!!.count { it == ',' })
+            minus("Leerfahrt"); check("Leerfahrt −10", vm.isOverridden("travel_speed"), vm.valueOf("travel_speed"))
+            val overhang = first("enable_overhang_speed")
+            toggle("Bei Überhängen langsamer"); check("Überhang-Verlangsamung umgeschaltet", first("enable_overhang_speed") != overhang, vm.valueOf("enable_overhang_speed"))
+            check("Hinweis „1 Wert“ oder mehr geändert", rule.onAllNodes(hasText("Werte geändert", substring = true)).fetchSemanticsNodes().isNotEmpty())
+            shot("einstellungen_geschwindigkeit")
+            resetRow("Leerfahrt"); resetRow("Bei Überhängen langsamer")
+            fold("Geschwindigkeit")
+            // Acceleration
+            fold("Beschleunigung")
+            minus("Außenwand"); check("Beschleunigung Außenwand −500", vm.isOverridden("outer_wall_acceleration"), vm.valueOf("outer_wall_acceleration"))
+            resetRow("Außenwand")
+            fold("Beschleunigung")
+            // Flow
+            fold("Fluss")
+            val flow = first("print_flow_ratio").toDouble()
+            minus("Fluss gesamt"); minus("Fluss gesamt")
+            check("Fluss gesamt −0,02", kotlin.math.abs(first("print_flow_ratio").toDouble() - (flow - 0.02)) < 1e-6, vm.valueOf("print_flow_ratio"))
+            plus("Fluss Deckfläche"); check("Fluss Deckfläche +0,01", vm.isOverridden("top_solid_infill_flow_ratio"), vm.valueOf("top_solid_infill_flow_ratio"))
+            shot("einstellungen_fluss")
+            resetRow("Fluss Deckfläche")
+            fold("Fluss")
+            // Seam and walls
+            fold("Naht und Wände")
+            choose("Naht-Position", "Hinten"); check("Naht hinten", vm.valueOf("seam_position") == "back", vm.valueOf("seam_position"))
+            choose("Wandreihenfolge", "Außen, dann innen"); check("Wandreihenfolge außen zuerst", vm.valueOf("wall_sequence") == "outer wall/inner wall", vm.valueOf("wall_sequence"))
+            choose("Wandgenerator", "Klassisch"); check("Wandgenerator klassisch", vm.valueOf("wall_generator") == "classic", vm.valueOf("wall_generator"))
+            shot("einstellungen_naht")
+            resetRow("Wandreihenfolge"); resetRow("Wandgenerator")
+            fold("Naht und Wände")
+            // Surface and ironing
+            fold("Oberfläche und Glätten")
+            choose("Glätten (Ironing)", "Nur oberste Fläche"); check("Glätten oberste Fläche", vm.valueOf("ironing_type") == "topmost", vm.valueOf("ironing_type"))
+            check("Glätten-Einstellungen erscheinen", rule.onAllNodes(hasTestTag("row:Fluss beim Glätten")).fetchSemanticsNodes().isNotEmpty())
+            plus("Fluss beim Glätten"); check("Fluss beim Glätten +1 %", vm.valueOf("ironing_flow").endsWith("%") && vm.isOverridden("ironing_flow"), vm.valueOf("ironing_flow"))
+            choose("Muster Deckfläche", "Konzentrisch"); check("Deckfläche konzentrisch", vm.valueOf("top_surface_pattern") == "concentric", vm.valueOf("top_surface_pattern"))
+            shot("einstellungen_oberflaeche")
+            resetRow("Fluss beim Glätten"); resetRow("Glätten (Ironing)"); resetRow("Muster Deckfläche")
+            fold("Oberfläche und Glätten")
+            // Accuracy and line widths
+            fold("Maßhaltigkeit")
+            plus("Löcher größer/kleiner"); check("Loch-Ausgleich +0,01", vm.isOverridden("xy_hole_compensation"), vm.valueOf("xy_hole_compensation"))
+            resetRow("Löcher größer/kleiner")
+            fold("Maßhaltigkeit")
+            fold("Linienbreiten")
+            plus("Außenwand"); check("Linienbreite Außenwand +", vm.isOverridden("outer_wall_line_width"), vm.valueOf("outer_wall_line_width"))
+            shot("einstellungen_linienbreiten")
+            resetRow("Außenwand")
+            fold("Linienbreiten")
+            // Kept for slice 1: outer wall 45 mm/s, flow −0.02, seam at the back
+            line("     bleibt für Slicen 1: outer_wall_speed=${vm.valueOf("outer_wall_speed")}, print_flow_ratio=${vm.valueOf("print_flow_ratio")}, seam_position=${vm.valueOf("seam_position")}")
+            check("Nur die drei Werte bleiben geändert", vm.overrides.keys == setOf("outer_wall_speed", "print_flow_ratio", "seam_position"), vm.overrides.keys)
+        }
+
         // --- Multicolour ----------------------------------------------------------------------------------------------
         step("Mehrfarbe: Orca-Würfel bemalen") {
             area("Mehrfarbe")
@@ -614,6 +681,10 @@ class AppTest {
             check("Pause (M601) genau einmal", lineCount(g, "M601") == 1, lineCount(g, "M601"))
             check("Filamentliste für Anycubic-App: 2 Filamente", paintInfo(g)?.split("paint_index")?.size == 3, paintInfo(g))
             check("Vorschaubild", g.contains("; thumbnail begin"))
+            check("G-code: Außenwand 45 mm/s", g.contains("; outer_wall_speed = 45"), g.lineSequence().firstOrNull { it.startsWith("; outer_wall_speed =") })
+            check("G-code: Naht hinten", g.contains("; seam_position = back\n"))
+            check("G-code: Fluss gesamt geändert", g.contains("; print_flow_ratio = ${vm.valueOf("print_flow_ratio")}\n"),
+                g.lineSequence().firstOrNull { it.startsWith("; print_flow_ratio =") })
             check("Zeit und Gewicht plausibel", r.timeSeconds > 600 && r.weightGrams > 10, "${(r.timeSeconds / 60).toInt()} min, ${r.weightGrams} g")
             line("     Ergebnis: ${(r.timeSeconds / 60).toInt()} min, %.1f g, ${r.layers} Schichten, ${r.filamentChanges} Farbwechsel".format(r.weightGrams))
             shot("ergebnis_1")

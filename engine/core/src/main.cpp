@@ -92,6 +92,17 @@ struct UserError : std::runtime_error
 };
 
 // The settings the app shows. Everything else stays as the presets define it.
+// A single value for a setting that is a list (one entry per extruder variant, e.g. speeds): repeat it, so the list
+// keeps its length.
+std::string same_length(const DynamicPrintConfig &config, const std::string &key, const std::string &value)
+{
+    const auto *vec = dynamic_cast<const ConfigOptionVectorBase *>(config.option(key));
+    if (vec == nullptr || vec->size() <= 1 || value.find(',') != std::string::npos)
+        return value;
+    std::vector<std::string> values(vec->size(), value);
+    return boost::join(values, ",");
+}
+
 const std::vector<std::string> &ui_keys()
 {
     static const std::vector<std::string> keys = {
@@ -107,6 +118,22 @@ const std::vector<std::string> &ui_keys()
         "initial_layer_print_height",
         "top_shell_layers", "bottom_shell_layers",
         "enable_prime_tower", "prime_tower_width",
+        // Speed (mm/s) and acceleration (mm/s²)
+        "outer_wall_speed", "inner_wall_speed", "sparse_infill_speed", "internal_solid_infill_speed",
+        "top_surface_speed", "gap_infill_speed", "bridge_speed", "support_speed", "initial_layer_speed",
+        "initial_layer_infill_speed", "travel_speed", "enable_overhang_speed", "slowdown_for_curled_perimeters",
+        "default_acceleration", "outer_wall_acceleration", "inner_wall_acceleration", "top_surface_acceleration",
+        "initial_layer_acceleration",
+        // Flow
+        "print_flow_ratio", "top_solid_infill_flow_ratio", "bottom_solid_infill_flow_ratio", "bridge_flow",
+        "internal_bridge_flow",
+        // Quality: seam, walls, surfaces, accuracy, line widths
+        "seam_position", "seam_slope_type", "staggered_inner_seams", "wall_generator", "wall_sequence",
+        "precise_outer_wall", "only_one_wall_top", "detect_overhang_wall", "ensure_vertical_shell_thickness",
+        "top_surface_pattern", "bottom_surface_pattern", "ironing_type", "ironing_flow", "ironing_spacing",
+        "ironing_speed", "reduce_crossing_wall", "elefant_foot_compensation", "xy_hole_compensation",
+        "xy_contour_compensation", "line_width", "outer_wall_line_width", "inner_wall_line_width",
+        "top_surface_line_width", "sparse_infill_line_width",
     };
     return keys;
 }
@@ -645,7 +672,7 @@ DynamicPrintConfig build_config(Engine &engine, const Job &job)
         if (print_config_def.get(key) == nullptr)
             throw UserError("Unbekannte Einstellung: " + key);
         try {
-            config.set_deserialize(key, value, ctx);
+            config.set_deserialize(key, same_length(config, key, value), ctx);
         } catch (const std::exception &ex) {
             throw UserError("Ungültiger Wert für " + key + ": " + value);
         }

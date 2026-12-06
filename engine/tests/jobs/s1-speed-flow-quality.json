@@ -1,0 +1,50 @@
+{
+  "printer": "Anycubic Kobra S1 0.4 nozzle",
+  "process": "0.20mm Standard @Anycubic Kobra S1 0.4 nozzle",
+  "filaments": [
+    {
+      "preset": "Anycubic PLA @Anycubic Kobra S1 0.4 nozzle",
+      "color": "#FFFFFF"
+    }
+  ],
+  "overrides": {
+    "outer_wall_speed": "60",
+    "travel_speed": "250",
+    "outer_wall_acceleration": "2000",
+    "print_flow_ratio": "0.95",
+    "top_solid_infill_flow_ratio": "0.9",
+    "seam_position": "back",
+    "wall_sequence": "outer wall/inner wall",
+    "wall_generator": "classic",
+    "ironing_type": "top",
+    "ironing_flow": "12%",
+    "elefant_foot_compensation": "0.2",
+    "outer_wall_line_width": "0.45"
+  },
+  "objects": [
+    {
+      "path": "@MODELS@/cube20.stl",
+      "name": "Würfel",
+      "x": 125,
+      "y": 125,
+      "filament": 1
+    }
+  ],
+  "expect": {
+    "ok": true,
+    "contains": [
+      "; outer_wall_speed = 60",
+      "; travel_speed = 250",
+      "; outer_wall_acceleration = 2000",
+      "; print_flow_ratio = 0.95\n",
+      "; seam_position = back\n",
+      "; wall_sequence = outer wall/inner wall\n",
+      "; ironing_type = top\n",
+      "; ironing_flow = 12%\n",
+      "; elefant_foot_compensation = 0.2\n",
+      "; outer_wall_line_width = 0.45\n",
+      ";TYPE:Ironing",
+      "F3600"
+    ]
+  }
+}

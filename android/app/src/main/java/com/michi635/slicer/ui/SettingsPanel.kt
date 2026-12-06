@@ -88,6 +88,17 @@ private val GERMAN = mapOf(
     // extra bridge layer
     "disabled" to "Aus", "external_bridge_only" to "Nur äußere Brücken", "internal_bridge_only" to "Nur innere Brücken",
     "apply_to_all" to "Alle Brücken",
+    // seam
+    "nearest" to "Nächste Ecke", "aligned" to "Ausgerichtet", "aligned_back" to "Ausgerichtet hinten", "back" to "Hinten",
+    "random" to "Zufällig", "none" to "Aus", "external" to "Nur Außenwand", "all" to "Alle Wände",
+    // walls
+    "classic" to "Klassisch", "arachne" to "Arachne (variable Linienbreite)",
+    "inner wall/outer wall" to "Innen, dann außen", "outer wall/inner wall" to "Außen, dann innen",
+    "inner-outer-inner wall" to "Innen – außen – innen",
+    "ensure_critical_only" to "Nur kritische Stellen", "ensure_moderate" to "Mittel", "ensure_all" to "Überall",
+    // surfaces and ironing
+    "monotonic" to "Monoton", "monotonicline" to "Monotone Linien", "spiralinset" to "Spirale nach innen",
+    "no ironing" to "Aus", "top" to "Alle Deckflächen", "topmost" to "Nur oberste Fläche", "solid" to "Alle massiven Flächen",
 )
 
 @Composable
@@ -134,6 +145,8 @@ fun SettingsPanel(vm: MainViewModel, modifier: Modifier = Modifier) {
         SectionTitle("Haftung")
         EnumRow(vm, "brim_type", "Brim")
         IntRow(vm, "skirt_loops", "Skirt-Linien", 0..5)
+
+        QualitySections(vm)
 
         SectionTitle("Spezial")
         BoolRow(vm, "spiral_mode", "Vasenmodus")
