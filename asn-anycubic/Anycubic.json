@@ -1,0 +1,2811 @@
+{
+    "name": "Anycubic",
+    "version": "1.3.2611.15",
+    "force_update": "0",
+    "description": "Anycubic configurations",
+    "machine_model_list": [
+
+        {
+            "name":             "Anycubic Kobra 4",
+            "sub_path": "machine/Anycubic Kobra 4.json"
+        },
+        {
+            "name":             "Anycubic Kobra X",
+            "sub_path": "machine/Anycubic Kobra X.json"
+        },
+        {
+            "name":             "Anycubic Kobra S1 Max",
+            "sub_path": "machine/Anycubic Kobra S1 Max.json"
+        },
+
+
+        {
+            "name":             "Anycubic Kobra 3 Max",
+            "sub_path": "machine/Anycubic Kobra 3 Max.json"
+        },
+        {
+            "name":             "Anycubic Kobra 3 Max V2",
+            "sub_path": "machine/Anycubic Kobra 3 Max V2.json"
+        },
+        {
+            "name":             "Anycubic Kobra S1",
+            "sub_path": "machine/Anycubic Kobra S1.json"
+        },
+        {
+            "name":             "Anycubic Kobra 3",
+            "sub_path": "machine/Anycubic Kobra 3.json"
+        },
+        {
+            "name":             "Anycubic Kobra 3 V2",
+            "sub_path": "machine/Anycubic Kobra 3 V2.json"
+        },
+        {
+            "name":             "Anycubic Kobra 2",
+            "sub_path": "machine/Anycubic Kobra 2.json"
+        },
+        {
+            "name":             "Anycubic Kobra 2 Neo",
+            "sub_path": "machine/Anycubic Kobra 2 Neo.json"
+        },
+        {
+            "name":             "Anycubic Kobra 2 Pro",
+            "sub_path": "machine/Anycubic Kobra 2 Pro.json"
+        },
+        {
+            "name":             "Anycubic Kobra 2 Plus",
+            "sub_path": "machine/Anycubic Kobra 2 Plus.json"
+        },
+        {
+            "name":             "Anycubic Kobra 2 Max",
+            "sub_path": "machine/Anycubic Kobra 2 Max.json"
+        },
+
+        {
+            "name":             "Anycubic Kobra 1",
+            "sub_path": "machine/Anycubic Kobra 1.json"
+        },
+        {
+            "name":             "Anycubic Kobra 1 Plus",
+            "sub_path": "machine/Anycubic Kobra 1 Plus.json"
+        },
+        {
+            "name":             "Anycubic Kobra 1 Max",
+            "sub_path": "machine/Anycubic Kobra 1 Max.json"
+        }
+    ],
+    "machine_list": [
+        {
+            "name":             "fdm_machine_common",
+            "sub_path": "machine/fdm_machine_common.json"
+        },
+
+
+        {
+            "name":             "Anycubic Kobra 4 0.4 nozzle",
+            "sub_path": "machine/Anycubic Kobra 4 0.4 nozzle.json"
+        },
+        {
+            "name":             "Anycubic Kobra 4 0.25 nozzle",
+            "sub_path": "machine/Anycubic Kobra 4 0.25 nozzle.json"
+        },
+        {
+            "name":             "Anycubic Kobra 4 0.6 nozzle",
+            "sub_path": "machine/Anycubic Kobra 4 0.6 nozzle.json"
+        },
+        {
+            "name":             "Anycubic Kobra 4 0.8 nozzle",
+            "sub_path": "machine/Anycubic Kobra 4 0.8 nozzle.json"
+        },
+
+        {
+            "name":             "Anycubic Kobra X 0.4 nozzle",
+            "sub_path": "machine/Anycubic Kobra X 0.4 nozzle.json"
+        },
+        {
+            "name":             "Anycubic Kobra X 0.25 nozzle",
+            "sub_path": "machine/Anycubic Kobra X 0.25 nozzle.json"
+        },
+        {
+            "name":             "Anycubic Kobra X 0.6 nozzle",
+            "sub_path": "machine/Anycubic Kobra X 0.6 nozzle.json"
+        },
+        {
+            "name":             "Anycubic Kobra X 0.8 nozzle",
+            "sub_path": "machine/Anycubic Kobra X 0.8 nozzle.json"
+        },
+
+        {
+            "name":             "Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "machine/Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":             "Anycubic Kobra S1 Max 0.25 nozzle",
+            "sub_path": "machine/Anycubic Kobra S1 Max 0.25 nozzle.json"
+        },
+        {
+            "name":             "Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "machine/Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+        {
+            "name":             "Anycubic Kobra S1 Max 0.8 nozzle",
+            "sub_path": "machine/Anycubic Kobra S1 Max 0.8 nozzle.json"
+        },
+
+
+        {
+            "name":             "Anycubic Kobra 3 Max 0.4 nozzle",
+            "sub_path": "machine/Anycubic Kobra 3 Max 0.4 nozzle.json"
+        },
+        {
+            "name":             "Anycubic Kobra 3 Max 0.8 nozzle",
+            "sub_path": "machine/Anycubic Kobra 3 Max 0.8 nozzle.json"
+        },
+        {
+            "name":             "Anycubic Kobra 3 Max 0.6 nozzle",
+            "sub_path": "machine/Anycubic Kobra 3 Max 0.6 nozzle.json"
+        },
+        {
+            "name":             "Anycubic Kobra 3 Max V2 0.25 nozzle",
+            "sub_path": "machine/Anycubic Kobra 3 Max V2 0.25 nozzle.json"
+        },
+        {
+            "name":             "Anycubic Kobra 3 Max V2 0.4 nozzle",
+            "sub_path": "machine/Anycubic Kobra 3 Max V2 0.4 nozzle.json"
+        },
+        {
+            "name":             "Anycubic Kobra 3 Max V2 0.6 nozzle",
+            "sub_path": "machine/Anycubic Kobra 3 Max V2 0.6 nozzle.json"
+        },
+        {
+            "name":             "Anycubic Kobra 3 Max V2 0.8 nozzle",
+            "sub_path": "machine/Anycubic Kobra 3 Max V2 0.8 nozzle.json"
+        },
+
+        {
+            "name":             "Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "machine/Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":             "Anycubic Kobra S1 0.25 nozzle",
+            "sub_path": "machine/Anycubic Kobra S1 0.25 nozzle.json"
+        },
+        {
+            "name":             "Anycubic Kobra S1 0.6 nozzle",
+            "sub_path": "machine/Anycubic Kobra S1 0.6 nozzle.json"
+        },
+        {
+            "name":             "Anycubic Kobra S1 0.8 nozzle",
+            "sub_path": "machine/Anycubic Kobra S1 0.8 nozzle.json"
+        },
+
+
+        {
+            "name":             "Anycubic Kobra 3 0.2 nozzle",
+            "sub_path": "machine/Anycubic Kobra 3 0.2 nozzle.json"
+        },
+        {
+            "name":             "Anycubic Kobra 3 0.4 nozzle",
+            "sub_path": "machine/Anycubic Kobra 3 0.4 nozzle.json"
+        },
+        {
+            "name":             "Anycubic Kobra 3 0.6 nozzle",
+            "sub_path": "machine/Anycubic Kobra 3 0.6 nozzle.json"
+        },
+        {
+            "name":             "Anycubic Kobra 3 0.8 nozzle",
+            "sub_path": "machine/Anycubic Kobra 3 0.8 nozzle.json"
+        },
+
+
+        {
+            "name":             "Anycubic Kobra 3 V2 0.2 nozzle",
+            "sub_path": "machine/Anycubic Kobra 3 V2 0.2 nozzle.json"
+        },
+        {
+            "name":             "Anycubic Kobra 3 V2 0.4 nozzle",
+            "sub_path": "machine/Anycubic Kobra 3 V2 0.4 nozzle.json"
+        },
+        {
+            "name":             "Anycubic Kobra 3 V2 0.6 nozzle",
+            "sub_path": "machine/Anycubic Kobra 3 V2 0.6 nozzle.json"
+        },
+        {
+            "name":             "Anycubic Kobra 3 V2 0.8 nozzle",
+            "sub_path": "machine/Anycubic Kobra 3 V2 0.8 nozzle.json"
+        },
+
+
+        {
+            "name":             "Anycubic Kobra 2 0.4 nozzle",
+            "sub_path": "machine/Anycubic Kobra 2 0.4 nozzle.json"
+        },
+        {
+            "name":             "Anycubic Kobra 2 Neo 0.4 nozzle",
+            "sub_path": "machine/Anycubic Kobra 2 Neo 0.4 nozzle.json"
+        },
+        {
+            "name":             "Anycubic Kobra 2 Pro 0.4 nozzle",
+            "sub_path": "machine/Anycubic Kobra 2 Pro 0.4 nozzle.json"
+        },
+        {
+            "name":             "Anycubic Kobra 2 Plus 0.4 nozzle",
+            "sub_path": "machine/Anycubic Kobra 2 Plus 0.4 nozzle.json"
+        },
+        {
+            "name":             "Anycubic Kobra 2 Max 0.4 nozzle",
+            "sub_path": "machine/Anycubic Kobra 2 Max 0.4 nozzle.json"
+        },
+
+
+        {
+            "name":             "Anycubic Kobra 1 0.4 nozzle",
+            "sub_path": "machine/Anycubic Kobra 1 0.4 nozzle.json"
+        },
+        {
+            "name":             "Anycubic Kobra 1 Plus 0.4 nozzle",
+            "sub_path": "machine/Anycubic Kobra 1 Plus 0.4 nozzle.json"
+        },
+        {
+            "name":             "Anycubic Kobra 1 Max 0.4 nozzle",
+            "sub_path": "machine/Anycubic Kobra 1 Max 0.4 nozzle.json"
+        }
+
+    ],
+    "filament_list": [
+        {
+            "name":              "fdm_filament_common",
+            "sub_path": "filament/fdm_filament_common.json"
+        },
+        {
+            "name":              "Anycubic ABS @acbase",
+            "sub_path": "filament/Anycubic ABS @acbase.json"
+        },
+        {
+            "name":              "Anycubic ASA @acbase",
+            "sub_path": "filament/Anycubic ASA @acbase.json"
+        },
+        {
+            "name":              "Anycubic PETG @acbase",
+            "sub_path": "filament/Anycubic PETG @acbase.json"
+        },
+        {
+            "name":              "Anycubic PLA @acbase",
+            "sub_path": "filament/Anycubic PLA @acbase.json"
+        },
+        {
+            "name":              "Anycubic TPU @acbase",
+            "sub_path": "filament/Anycubic TPU @acbase.json"
+        },
+
+
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra 4 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra 4 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ABS @Anycubic Kobra 4 0.4 nozzle",
+            "sub_path": "filament/Anycubic ABS @Anycubic Kobra 4 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ASA @Anycubic Kobra 4 0.4 nozzle",
+            "sub_path": "filament/Anycubic ASA @Anycubic Kobra 4 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra 4 0.4 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra 4 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU @Anycubic Kobra 4 0.4 nozzle",
+            "sub_path": "filament/Anycubic TPU @Anycubic Kobra 4 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Glow @Anycubic Kobra 4 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Glow @Anycubic Kobra 4 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA High Speed @Anycubic Kobra 4 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA High Speed @Anycubic Kobra 4 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Marble @Anycubic Kobra 4 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Marble @Anycubic Kobra 4 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Silk @Anycubic Kobra 4 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Silk @Anycubic Kobra 4 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Matte @Anycubic Kobra 4 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Matte @Anycubic Kobra 4 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Wood @Anycubic Kobra 4 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Wood @Anycubic Kobra 4 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA+ @Anycubic Kobra 4 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA+ @Anycubic Kobra 4 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PVA @Anycubic Kobra 4 0.4 nozzle",
+            "sub_path": "filament/Anycubic PVA @Anycubic Kobra 4 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU 95A @Anycubic Kobra 4 0.4 nozzle",
+            "sub_path": "filament/Anycubic TPU 95A @Anycubic Kobra 4 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU for ACE @Anycubic Kobra 4 0.4 nozzle",
+            "sub_path": "filament/Anycubic TPU for ACE @Anycubic Kobra 4 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG-CF @Anycubic Kobra 4 0.4 nozzle",
+            "sub_path": "filament/Anycubic PETG-CF @Anycubic Kobra 4 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA-CF @Anycubic Kobra 4 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA-CF @Anycubic Kobra 4 0.4 nozzle.json"
+        },
+        {
+            "name":              "Generic ASA @Anycubic Kobra 4 0.4 nozzle",
+            "sub_path": "filament/Generic ASA @Anycubic Kobra 4 0.4 nozzle.json"
+        },
+        {
+            "name":              "Generic PLA Silk @Anycubic Kobra 4 0.4 nozzle",
+            "sub_path": "filament/Generic PLA Silk @Anycubic Kobra 4 0.4 nozzle.json"
+        },
+        {
+            "name":              "Generic PLA+ @Anycubic Kobra 4 0.4 nozzle",
+            "sub_path": "filament/Generic PLA+ @Anycubic Kobra 4 0.4 nozzle.json"
+        },
+
+        {
+            "name":              "Anycubic ABS @Anycubic Kobra 4 0.25 nozzle",
+            "sub_path": "filament/Anycubic ABS @Anycubic Kobra 4 0.25 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ASA @Anycubic Kobra 4 0.25 nozzle",
+            "sub_path": "filament/Anycubic ASA @Anycubic Kobra 4 0.25 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra 4 0.25 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra 4 0.25 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra 4 0.25 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra 4 0.25 nozzle.json"
+        },
+
+        {
+            "name":              "Anycubic ABS @Anycubic Kobra 4 0.6 nozzle",
+            "sub_path": "filament/Anycubic ABS @Anycubic Kobra 4 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ASA @Anycubic Kobra 4 0.6 nozzle",
+            "sub_path": "filament/Anycubic ASA @Anycubic Kobra 4 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra 4 0.6 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra 4 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra 4 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra 4 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU @Anycubic Kobra 4 0.6 nozzle",
+            "sub_path": "filament/Anycubic TPU @Anycubic Kobra 4 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Glow @Anycubic Kobra 4 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA Glow @Anycubic Kobra 4 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA High Speed @Anycubic Kobra 4 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA High Speed @Anycubic Kobra 4 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Marble @Anycubic Kobra 4 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA Marble @Anycubic Kobra 4 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Matte @Anycubic Kobra 4 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA Matte @Anycubic Kobra 4 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Silk @Anycubic Kobra 4 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA Silk @Anycubic Kobra 4 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Wood @Anycubic Kobra 4 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA Wood @Anycubic Kobra 4 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA+ @Anycubic Kobra 4 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA+ @Anycubic Kobra 4 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PVA @Anycubic Kobra 4 0.6 nozzle",
+            "sub_path": "filament/Anycubic PVA @Anycubic Kobra 4 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU for ACE @Anycubic Kobra 4 0.6 nozzle",
+            "sub_path": "filament/Anycubic TPU for ACE @Anycubic Kobra 4 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG-CF @Anycubic Kobra 4 0.6 nozzle",
+            "sub_path": "filament/Anycubic PETG-CF @Anycubic Kobra 4 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA-CF @Anycubic Kobra 4 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA-CF @Anycubic Kobra 4 0.6 nozzle.json"
+        },
+
+        {
+            "name":              "Anycubic ABS @Anycubic Kobra 4 0.8 nozzle",
+            "sub_path": "filament/Anycubic ABS @Anycubic Kobra 4 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ASA @Anycubic Kobra 4 0.8 nozzle",
+            "sub_path": "filament/Anycubic ASA @Anycubic Kobra 4 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra 4 0.8 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra 4 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra 4 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra 4 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU @Anycubic Kobra 4 0.8 nozzle",
+            "sub_path": "filament/Anycubic TPU @Anycubic Kobra 4 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Glow @Anycubic Kobra 4 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA Glow @Anycubic Kobra 4 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA High Speed @Anycubic Kobra 4 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA High Speed @Anycubic Kobra 4 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Marble @Anycubic Kobra 4 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA Marble @Anycubic Kobra 4 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Matte @Anycubic Kobra 4 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA Matte @Anycubic Kobra 4 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Silk @Anycubic Kobra 4 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA Silk @Anycubic Kobra 4 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Wood @Anycubic Kobra 4 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA Wood @Anycubic Kobra 4 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA+ @Anycubic Kobra 4 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA+ @Anycubic Kobra 4 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PVA @Anycubic Kobra 4 0.8 nozzle",
+            "sub_path": "filament/Anycubic PVA @Anycubic Kobra 4 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU for ACE @Anycubic Kobra 4 0.8 nozzle",
+            "sub_path": "filament/Anycubic TPU for ACE @Anycubic Kobra 4 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG-CF @Anycubic Kobra 4 0.8 nozzle",
+            "sub_path": "filament/Anycubic PETG-CF @Anycubic Kobra 4 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA-CF @Anycubic Kobra 4 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA-CF @Anycubic Kobra 4 0.8 nozzle.json"
+        },
+
+
+        {
+            "name":              "Anycubic ABS @Anycubic Kobra X 0.4 nozzle",
+            "sub_path": "filament/Anycubic ABS @Anycubic Kobra X 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ASA @Anycubic Kobra X 0.4 nozzle",
+            "sub_path": "filament/Anycubic ASA @Anycubic Kobra X 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra X 0.4 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra X 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra X 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra X 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Glow @Anycubic Kobra X 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Glow @Anycubic Kobra X 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA High Speed @Anycubic Kobra X 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA High Speed @Anycubic Kobra X 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Matte @Anycubic Kobra X 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Matte @Anycubic Kobra X 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Silk @Anycubic Kobra X 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Silk @Anycubic Kobra X 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU 95A @Anycubic Kobra X 0.4 nozzle",
+            "sub_path": "filament/Anycubic TPU 95A @Anycubic Kobra X 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU for ACE @Anycubic Kobra X 0.4 nozzle",
+            "sub_path": "filament/Anycubic TPU for ACE @Anycubic Kobra X 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA+ @Anycubic Kobra X 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA+ @Anycubic Kobra X 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PVA @Anycubic Kobra X 0.4 nozzle",
+            "sub_path": "filament/Anycubic PVA @Anycubic Kobra X 0.4 nozzle.json"
+        },
+        {
+            "name":              "Generic PETG @Anycubic Kobra X 0.4 nozzle",
+            "sub_path": "filament/Generic PETG @Anycubic Kobra X 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Translucent @Anycubic Kobra X 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Translucent @Anycubic Kobra X 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG-CF @Anycubic Kobra X 0.4 nozzle",
+            "sub_path": "filament/Anycubic PETG-CF @Anycubic Kobra X 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA-CF @Anycubic Kobra X 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA-CF @Anycubic Kobra X 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Wood @Anycubic Kobra X 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Wood @Anycubic Kobra X 0.4 nozzle.json"
+        },
+
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra X 0.25 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra X 0.25 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ABS @Anycubic Kobra X 0.25 nozzle",
+            "sub_path": "filament/Anycubic ABS @Anycubic Kobra X 0.25 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ASA @Anycubic Kobra X 0.25 nozzle",
+            "sub_path": "filament/Anycubic ASA @Anycubic Kobra X 0.25 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra X 0.25 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra X 0.25 nozzle.json"
+        },
+
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra X 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra X 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra X 0.6 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra X 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ABS @Anycubic Kobra X 0.6 nozzle",
+            "sub_path": "filament/Anycubic ABS @Anycubic Kobra X 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ASA @Anycubic Kobra X 0.6 nozzle",
+            "sub_path": "filament/Anycubic ASA @Anycubic Kobra X 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU @Anycubic Kobra X 0.6 nozzle",
+            "sub_path": "filament/Anycubic TPU @Anycubic Kobra X 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Glow @Anycubic Kobra X 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA Glow @Anycubic Kobra X 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA High Speed @Anycubic Kobra X 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA High Speed @Anycubic Kobra X 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Matte @Anycubic Kobra X 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA Matte @Anycubic Kobra X 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Silk @Anycubic Kobra X 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA Silk @Anycubic Kobra X 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA+ @Anycubic Kobra X 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA+ @Anycubic Kobra X 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PVA @Anycubic Kobra X 0.6 nozzle",
+            "sub_path": "filament/Anycubic PVA @Anycubic Kobra X 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU for ACE @Anycubic Kobra X 0.6 nozzle",
+            "sub_path": "filament/Anycubic TPU for ACE @Anycubic Kobra X 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Wood @Anycubic Kobra X 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA Wood @Anycubic Kobra X 0.6 nozzle.json"
+        },
+
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra X 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra X 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra X 0.8 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra X 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ABS @Anycubic Kobra X 0.8 nozzle",
+            "sub_path": "filament/Anycubic ABS @Anycubic Kobra X 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ASA @Anycubic Kobra X 0.8 nozzle",
+            "sub_path": "filament/Anycubic ASA @Anycubic Kobra X 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU @Anycubic Kobra X 0.8 nozzle",
+            "sub_path": "filament/Anycubic TPU @Anycubic Kobra X 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Glow @Anycubic Kobra X 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA Glow @Anycubic Kobra X 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA High Speed @Anycubic Kobra X 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA High Speed @Anycubic Kobra X 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Matte @Anycubic Kobra X 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA Matte @Anycubic Kobra X 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Silk @Anycubic Kobra X 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA Silk @Anycubic Kobra X 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA+ @Anycubic Kobra X 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA+ @Anycubic Kobra X 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PVA @Anycubic Kobra X 0.8 nozzle",
+            "sub_path": "filament/Anycubic PVA @Anycubic Kobra X 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU for ACE @Anycubic Kobra X 0.8 nozzle",
+            "sub_path": "filament/Anycubic TPU for ACE @Anycubic Kobra X 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Wood @Anycubic Kobra X 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA Wood @Anycubic Kobra X 0.8 nozzle.json"
+        },
+
+
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ABS @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic ABS @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ASA @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic ASA @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PEBA @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PEBA @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA High Speed @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA High Speed @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Glow @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Glow @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Matte @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Matte @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Silk @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Silk @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA+ @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA+ @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU 95A @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic TPU 95A @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PA @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PA @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PAHT-CF @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PAHT-CF @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PA6-CF @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PA6-CF @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PC @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PC @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PC-CF @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PC-CF @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PC-GF @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PC-GF @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PET-CF @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PET-CF @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG-CF @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PETG-CF @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA-CF @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA-CF @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PVA @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PVA @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU for ACE @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic TPU for ACE @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Generic PETG @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "filament/Generic PETG @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Translucent @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Translucent @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Wood @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Wood @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Clear @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Clear @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra S1 Max 0.25 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra S1 Max 0.25 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ABS @Anycubic Kobra S1 Max 0.25 nozzle",
+            "sub_path": "filament/Anycubic ABS @Anycubic Kobra S1 Max 0.25 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ASA @Anycubic Kobra S1 Max 0.25 nozzle",
+            "sub_path": "filament/Anycubic ASA @Anycubic Kobra S1 Max 0.25 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra S1 Max 0.25 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra S1 Max 0.25 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Clear @Anycubic Kobra S1 0.25 nozzle",
+            "sub_path": "filament/Anycubic PLA Clear @Anycubic Kobra S1 0.25 nozzle.json"
+        },
+
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Glow @Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA Glow @Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA High Speed @Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA High Speed @Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Matte @Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA Matte @Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Silk @Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA Silk @Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA+ @Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA+ @Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA-CF @Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA-CF @Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ABS @Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic ABS @Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ASA @Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic ASA @Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PA @Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic PA @Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PA6-CF @Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic PA6-CF @Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PAHT-CF @Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic PAHT-CF @Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PC @Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic PC @Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PC-CF @Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic PC-CF @Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PC-GF @Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic PC-GF @Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PEBA @Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic PEBA @Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PET-CF @Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic PET-CF @Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG-CF @Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic PETG-CF @Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PVA @Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic PVA @Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU 95A @Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic TPU 95A @Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU for ACE @Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic TPU for ACE @Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Wood @Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA Wood @Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra S1 Max 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra S1 Max 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra S1 Max 0.8 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra S1 Max 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ABS @Anycubic Kobra S1 Max 0.8 nozzle",
+            "sub_path": "filament/Anycubic ABS @Anycubic Kobra S1 Max 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ASA @Anycubic Kobra S1 Max 0.8 nozzle",
+            "sub_path": "filament/Anycubic ASA @Anycubic Kobra S1 Max 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PA @Anycubic Kobra S1 Max 0.8 nozzle",
+            "sub_path": "filament/Anycubic PA @Anycubic Kobra S1 Max 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PA6-CF @Anycubic Kobra S1 Max 0.8 nozzle",
+            "sub_path": "filament/Anycubic PA6-CF @Anycubic Kobra S1 Max 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PAHT-CF @Anycubic Kobra S1 Max 0.8 nozzle",
+            "sub_path": "filament/Anycubic PAHT-CF @Anycubic Kobra S1 Max 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PC @Anycubic Kobra S1 Max 0.8 nozzle",
+            "sub_path": "filament/Anycubic PC @Anycubic Kobra S1 Max 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PC-CF @Anycubic Kobra S1 Max 0.8 nozzle",
+            "sub_path": "filament/Anycubic PC-CF @Anycubic Kobra S1 Max 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PC-GF @Anycubic Kobra S1 Max 0.8 nozzle",
+            "sub_path": "filament/Anycubic PC-GF @Anycubic Kobra S1 Max 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PEBA @Anycubic Kobra S1 Max 0.8 nozzle",
+            "sub_path": "filament/Anycubic PEBA @Anycubic Kobra S1 Max 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PET-CF @Anycubic Kobra S1 Max 0.8 nozzle",
+            "sub_path": "filament/Anycubic PET-CF @Anycubic Kobra S1 Max 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG-CF @Anycubic Kobra S1 Max 0.8 nozzle",
+            "sub_path": "filament/Anycubic PETG-CF @Anycubic Kobra S1 Max 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Glow @Anycubic Kobra S1 Max 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA Glow @Anycubic Kobra S1 Max 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA High Speed @Anycubic Kobra S1 Max 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA High Speed @Anycubic Kobra S1 Max 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Matte @Anycubic Kobra S1 Max 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA Matte @Anycubic Kobra S1 Max 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Silk @Anycubic Kobra S1 Max 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA Silk @Anycubic Kobra S1 Max 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA+ @Anycubic Kobra S1 Max 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA+ @Anycubic Kobra S1 Max 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA-CF @Anycubic Kobra S1 Max 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA-CF @Anycubic Kobra S1 Max 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PVA @Anycubic Kobra S1 Max 0.8 nozzle",
+            "sub_path": "filament/Anycubic PVA @Anycubic Kobra S1 Max 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU 95A @Anycubic Kobra S1 Max 0.8 nozzle",
+            "sub_path": "filament/Anycubic TPU 95A @Anycubic Kobra S1 Max 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU for ACE @Anycubic Kobra S1 Max 0.8 nozzle",
+            "sub_path": "filament/Anycubic TPU for ACE @Anycubic Kobra S1 Max 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Wood @Anycubic Kobra S1 Max 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA Wood @Anycubic Kobra S1 Max 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Clear @Anycubic Kobra S1 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA Clear @Anycubic Kobra S1 0.8 nozzle.json"
+        },
+
+
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra 2 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra 2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra 2 0.4 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra 2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra 2 Neo 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra 2 Neo 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra 2 Neo 0.4 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra 2 Neo 0.4 nozzle.json"
+        },
+
+
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra 2 Pro 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra 2 Pro 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA+ @Anycubic Kobra 2 Pro 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA+ @Anycubic Kobra 2 Pro 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Silk @Anycubic Kobra 2 Pro 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Silk @Anycubic Kobra 2 Pro 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Glow @Anycubic Kobra 2 Pro 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Glow @Anycubic Kobra 2 Pro 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA High Speed @Anycubic Kobra 2 Pro 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA High Speed @Anycubic Kobra 2 Pro 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Matte @Anycubic Kobra 2 Pro 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Matte @Anycubic Kobra 2 Pro 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Marble @Anycubic Kobra 2 Pro 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Marble @Anycubic Kobra 2 Pro 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Metal @Anycubic Kobra 2 Pro 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Metal @Anycubic Kobra 2 Pro 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ABS @Anycubic Kobra 2 Pro 0.4 nozzle",
+            "sub_path": "filament/Anycubic ABS @Anycubic Kobra 2 Pro 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ASA @Anycubic Kobra 2 Pro 0.4 nozzle",
+            "sub_path": "filament/Anycubic ASA @Anycubic Kobra 2 Pro 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra 2 Pro 0.4 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra 2 Pro 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU @Anycubic Kobra 2 Pro 0.4 nozzle",
+            "sub_path": "filament/Anycubic TPU @Anycubic Kobra 2 Pro 0.4 nozzle.json"
+        },
+
+
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra 2 Plus 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra 2 Plus 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Glow @Anycubic Kobra 2 Plus 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Glow @Anycubic Kobra 2 Plus 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Matte @Anycubic Kobra 2 Plus 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Matte @Anycubic Kobra 2 Plus 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA+ @Anycubic Kobra 2 Plus 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA+ @Anycubic Kobra 2 Plus 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Silk @Anycubic Kobra 2 Plus 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Silk @Anycubic Kobra 2 Plus 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA High Speed @Anycubic Kobra 2 Plus 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA High Speed @Anycubic Kobra 2 Plus 0.4 nozzle.json"
+        },
+
+        {
+            "name":              "Anycubic ABS @Anycubic Kobra 2 Plus 0.4 nozzle",
+            "sub_path": "filament/Anycubic ABS @Anycubic Kobra 2 Plus 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra 2 Plus 0.4 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra 2 Plus 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU @Anycubic Kobra 2 Plus 0.4 nozzle",
+            "sub_path": "filament/Anycubic TPU @Anycubic Kobra 2 Plus 0.4 nozzle.json"
+        },
+
+
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra 2 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra 2 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Silk @Anycubic Kobra 2 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Silk @Anycubic Kobra 2 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Glow @Anycubic Kobra 2 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Glow @Anycubic Kobra 2 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Matte @Anycubic Kobra 2 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Matte @Anycubic Kobra 2 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra 2 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra 2 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU @Anycubic Kobra 2 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic TPU @Anycubic Kobra 2 Max 0.4 nozzle.json"
+        },
+
+
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra 3 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra 3 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA High Speed @Anycubic Kobra 3 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA High Speed @Anycubic Kobra 3 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Glow @Anycubic Kobra 3 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Glow @Anycubic Kobra 3 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Matte @Anycubic Kobra 3 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Matte @Anycubic Kobra 3 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Silk @Anycubic Kobra 3 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Silk @Anycubic Kobra 3 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA+ @Anycubic Kobra 3 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA+ @Anycubic Kobra 3 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ABS @Anycubic Kobra 3 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic ABS @Anycubic Kobra 3 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra 3 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra 3 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU @Anycubic Kobra 3 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic TPU @Anycubic Kobra 3 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PEBA 95A @Anycubic Kobra 3 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PEBA 95A @Anycubic Kobra 3 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Generic ABS @Anycubic Kobra 3 Max 0.4 nozzle",
+            "sub_path": "filament/Generic ABS @Anycubic Kobra 3 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Generic PETG @Anycubic Kobra 3 Max 0.4 nozzle",
+            "sub_path": "filament/Generic PETG @Anycubic Kobra 3 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Generic PLA @Anycubic Kobra 3 Max 0.4 nozzle",
+            "sub_path": "filament/Generic PLA @Anycubic Kobra 3 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Generic PLA Silk @Anycubic Kobra 3 Max 0.4 nozzle",
+            "sub_path": "filament/Generic PLA Silk @Anycubic Kobra 3 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Galaxy @Anycubic Kobra 3 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Galaxy @Anycubic Kobra 3 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Marble @Anycubic Kobra 3 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Marble @Anycubic Kobra 3 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Metal @Anycubic Kobra 3 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Metal @Anycubic Kobra 3 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Generic TPU @Anycubic Kobra 3 Max 0.4 nozzle",
+            "sub_path": "filament/Generic TPU @Anycubic Kobra 3 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Translucent @Anycubic Kobra 3 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Translucent @Anycubic Kobra 3 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Wood @Anycubic Kobra 3 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Wood @Anycubic Kobra 3 Max 0.4 nozzle.json"
+        },
+
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra 3 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra 3 Max 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra 3 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra 3 Max 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ABS @Anycubic Kobra 3 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic ABS @Anycubic Kobra 3 Max 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ASA @Anycubic Kobra 3 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic ASA @Anycubic Kobra 3 Max 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU @Anycubic Kobra 3 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic TPU @Anycubic Kobra 3 Max 0.6 nozzle.json"
+        },
+
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra 3 Max 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra 3 Max 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra 3 Max 0.8 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra 3 Max 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU @Anycubic Kobra 3 Max 0.8 nozzle",
+            "sub_path": "filament/Anycubic TPU @Anycubic Kobra 3 Max 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ABS @Anycubic Kobra 3 Max 0.8 nozzle",
+            "sub_path": "filament/Anycubic ABS @Anycubic Kobra 3 Max 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ASA @Anycubic Kobra 3 Max 0.8 nozzle",
+            "sub_path": "filament/Anycubic ASA @Anycubic Kobra 3 Max 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ABS @Anycubic Kobra 3 Max V2 0.25 nozzle",
+            "sub_path": "filament/Anycubic ABS @Anycubic Kobra 3 Max V2 0.25 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ASA @Anycubic Kobra 3 Max V2 0.25 nozzle",
+            "sub_path": "filament/Anycubic ASA @Anycubic Kobra 3 Max V2 0.25 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra 3 Max V2 0.25 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra 3 Max V2 0.25 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra 3 Max V2 0.25 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra 3 Max V2 0.25 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ABS @Anycubic Kobra 3 Max V2 0.4 nozzle",
+            "sub_path": "filament/Anycubic ABS @Anycubic Kobra 3 Max V2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PEBA 95A @Anycubic Kobra 3 Max V2 0.4 nozzle",
+            "sub_path": "filament/Anycubic PEBA 95A @Anycubic Kobra 3 Max V2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra 3 Max V2 0.4 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra 3 Max V2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra 3 Max V2 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra 3 Max V2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Glow @Anycubic Kobra 3 Max V2 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Glow @Anycubic Kobra 3 Max V2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA High Speed @Anycubic Kobra 3 Max V2 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA High Speed @Anycubic Kobra 3 Max V2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Matte @Anycubic Kobra 3 Max V2 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Matte @Anycubic Kobra 3 Max V2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Silk @Anycubic Kobra 3 Max V2 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Silk @Anycubic Kobra 3 Max V2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA+ @Anycubic Kobra 3 Max V2 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA+ @Anycubic Kobra 3 Max V2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU @Anycubic Kobra 3 Max V2 0.4 nozzle",
+            "sub_path": "filament/Anycubic TPU @Anycubic Kobra 3 Max V2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Generic ABS @Anycubic Kobra 3 Max V2 0.4 nozzle",
+            "sub_path": "filament/Generic ABS @Anycubic Kobra 3 Max V2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Generic PETG @Anycubic Kobra 3 Max V2 0.4 nozzle",
+            "sub_path": "filament/Generic PETG @Anycubic Kobra 3 Max V2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Generic PLA @Anycubic Kobra 3 Max V2 0.4 nozzle",
+            "sub_path": "filament/Generic PLA @Anycubic Kobra 3 Max V2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Generic PLA Silk @Anycubic Kobra 3 Max V2 0.4 nozzle",
+            "sub_path": "filament/Generic PLA Silk @Anycubic Kobra 3 Max V2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Generic TPU @Anycubic Kobra 3 Max V2 0.4 nozzle",
+            "sub_path": "filament/Generic TPU @Anycubic Kobra 3 Max V2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ASA @Anycubic Kobra 3 Max V2 0.4 nozzle",
+            "sub_path": "filament/Anycubic ASA @Anycubic Kobra 3 Max V2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ABS @Anycubic Kobra 3 Max V2 0.6 nozzle",
+            "sub_path": "filament/Anycubic ABS @Anycubic Kobra 3 Max V2 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ASA @Anycubic Kobra 3 Max V2 0.6 nozzle",
+            "sub_path": "filament/Anycubic ASA @Anycubic Kobra 3 Max V2 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra 3 Max V2 0.6 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra 3 Max V2 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra 3 Max V2 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra 3 Max V2 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Glow @Anycubic Kobra 3 Max V2 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA Glow @Anycubic Kobra 3 Max V2 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA High Speed @Anycubic Kobra 3 Max V2 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA High Speed @Anycubic Kobra 3 Max V2 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Matte @Anycubic Kobra 3 Max V2 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA Matte @Anycubic Kobra 3 Max V2 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Silk @Anycubic Kobra 3 Max V2 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA Silk @Anycubic Kobra 3 Max V2 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA+ @Anycubic Kobra 3 Max V2 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA+ @Anycubic Kobra 3 Max V2 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU @Anycubic Kobra 3 Max V2 0.6 nozzle",
+            "sub_path": "filament/Anycubic TPU @Anycubic Kobra 3 Max V2 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ABS @Anycubic Kobra 3 Max V2 0.8 nozzle",
+            "sub_path": "filament/Anycubic ABS @Anycubic Kobra 3 Max V2 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ASA @Anycubic Kobra 3 Max V2 0.8 nozzle",
+            "sub_path": "filament/Anycubic ASA @Anycubic Kobra 3 Max V2 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra 3 Max V2 0.8 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra 3 Max V2 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra 3 Max V2 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra 3 Max V2 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Glow @Anycubic Kobra 3 Max V2 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA Glow @Anycubic Kobra 3 Max V2 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA High Speed @Anycubic Kobra 3 Max V2 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA High Speed @Anycubic Kobra 3 Max V2 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Matte @Anycubic Kobra 3 Max V2 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA Matte @Anycubic Kobra 3 Max V2 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Silk @Anycubic Kobra 3 Max V2 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA Silk @Anycubic Kobra 3 Max V2 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA+ @Anycubic Kobra 3 Max V2 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA+ @Anycubic Kobra 3 Max V2 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU @Anycubic Kobra 3 Max V2 0.8 nozzle",
+            "sub_path": "filament/Anycubic TPU @Anycubic Kobra 3 Max V2 0.8 nozzle.json"
+        },
+
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA+ @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA+ @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA High Speed @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA High Speed @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Silk @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Silk @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Glow @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Glow @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Matte @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Matte @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Galaxy @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Galaxy @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Marble @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Marble @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Metal @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Metal @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ABS @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "filament/Anycubic ABS @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ASA @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "filament/Anycubic ASA @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "filament/Anycubic TPU @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PEBA @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "filament/Anycubic PEBA @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PC @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "filament/Anycubic PC @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":              "Generic ABS @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "filament/Generic ABS @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":              "Generic PETG @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "filament/Generic PETG @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":              "Generic PLA @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "filament/Generic PLA @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":              "Generic PLA Silk @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "filament/Generic PLA Silk @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":              "Generic TPU @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "filament/Generic TPU @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG-CF @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "filament/Anycubic PETG-CF @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA-CF @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA-CF @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Translucent @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Translucent @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Wood @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Wood @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PA6-CF @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "filament/Anycubic PA6-CF @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PET-CF @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "filament/Anycubic PET-CF @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra S1 0.25 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra S1 0.25 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ASA @Anycubic Kobra S1 0.25 nozzle",
+            "sub_path": "filament/Anycubic ASA @Anycubic Kobra S1 0.25 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ABS @Anycubic Kobra S1 0.25 nozzle",
+            "sub_path": "filament/Anycubic ABS @Anycubic Kobra S1 0.25 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra S1 0.25 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra S1 0.25 nozzle.json"
+        },
+
+
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra S1 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra S1 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Galaxy @Anycubic Kobra S1 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA Galaxy @Anycubic Kobra S1 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Marble @Anycubic Kobra S1 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA Marble @Anycubic Kobra S1 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Metal @Anycubic Kobra S1 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA Metal @Anycubic Kobra S1 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra S1 0.6 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra S1 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU @Anycubic Kobra S1 0.6 nozzle",
+            "sub_path": "filament/Anycubic TPU @Anycubic Kobra S1 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ASA @Anycubic Kobra S1 0.6 nozzle",
+            "sub_path": "filament/Anycubic ASA @Anycubic Kobra S1 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ABS @Anycubic Kobra S1 0.6 nozzle",
+            "sub_path": "filament/Anycubic ABS @Anycubic Kobra S1 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Clear @Anycubic Kobra S1 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA Clear @Anycubic Kobra S1 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Wood @Anycubic Kobra S1 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA Wood @Anycubic Kobra S1 0.6 nozzle.json"
+        },
+
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra S1 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra S1 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Galaxy @Anycubic Kobra S1 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA Galaxy @Anycubic Kobra S1 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Marble @Anycubic Kobra S1 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA Marble @Anycubic Kobra S1 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Metal @Anycubic Kobra S1 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA Metal @Anycubic Kobra S1 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ABS @Anycubic Kobra S1 0.8 nozzle",
+            "sub_path": "filament/Anycubic ABS @Anycubic Kobra S1 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ASA @Anycubic Kobra S1 0.8 nozzle",
+            "sub_path": "filament/Anycubic ASA @Anycubic Kobra S1 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra S1 0.8 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra S1 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU @Anycubic Kobra S1 0.8 nozzle",
+            "sub_path": "filament/Anycubic TPU @Anycubic Kobra S1 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Wood @Anycubic Kobra S1 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA Wood @Anycubic Kobra S1 0.8 nozzle.json"
+        },
+
+
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra 3 0.2 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra 3 0.2 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra 3 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra 3 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra 3 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra 3 0.8 nozzle.json"
+        },
+
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra 3 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra 3 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA+ @Anycubic Kobra 3 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA+ @Anycubic Kobra 3 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA High Speed @Anycubic Kobra 3 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA High Speed @Anycubic Kobra 3 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Silk @Anycubic Kobra 3 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Silk @Anycubic Kobra 3 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Matte @Anycubic Kobra 3 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Matte @Anycubic Kobra 3 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Glow @Anycubic Kobra 3 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Glow @Anycubic Kobra 3 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA SE @Anycubic Kobra 3 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA SE @Anycubic Kobra 3 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Marble @Anycubic Kobra 3 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Marble @Anycubic Kobra 3 0.4 nozzle.json"
+        },
+
+        {
+            "name":              "Anycubic ABS @Anycubic Kobra 3 0.4 nozzle",
+            "sub_path": "filament/Anycubic ABS @Anycubic Kobra 3 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU @Anycubic Kobra 3 0.4 nozzle",
+            "sub_path": "filament/Anycubic TPU @Anycubic Kobra 3 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ASA @Anycubic Kobra 3 0.4 nozzle",
+            "sub_path": "filament/Anycubic ASA @Anycubic Kobra 3 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra 3 0.4 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra 3 0.4 nozzle.json"
+        },
+
+
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra 3 V2 0.2 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra 3 V2 0.2 nozzle.json"
+        },
+
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra 3 V2 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra 3 V2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA High Speed @Anycubic Kobra 3 V2 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA High Speed @Anycubic Kobra 3 V2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Silk @Anycubic Kobra 3 V2 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Silk @Anycubic Kobra 3 V2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Matte @Anycubic Kobra 3 V2 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Matte @Anycubic Kobra 3 V2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Glow @Anycubic Kobra 3 V2 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Glow @Anycubic Kobra 3 V2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Galaxy @Anycubic Kobra 3 V2 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Galaxy @Anycubic Kobra 3 V2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Marble @Anycubic Kobra 3 V2 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Marble @Anycubic Kobra 3 V2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Metal @Anycubic Kobra 3 V2 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Metal @Anycubic Kobra 3 V2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ABS @Anycubic Kobra 3 V2 0.4 nozzle",
+            "sub_path": "filament/Anycubic ABS @Anycubic Kobra 3 V2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic TPU @Anycubic Kobra 3 V2 0.4 nozzle",
+            "sub_path": "filament/Anycubic TPU @Anycubic Kobra 3 V2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic ASA @Anycubic Kobra 3 V2 0.4 nozzle",
+            "sub_path": "filament/Anycubic ASA @Anycubic Kobra 3 V2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra 3 V2 0.4 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra 3 V2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Translucent @Anycubic Kobra 3 V2 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Translucent @Anycubic Kobra 3 V2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Wood @Anycubic Kobra 3 V2 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Wood @Anycubic Kobra 3 V2 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG High Speed @Anycubic Kobra 3 V2 0.4 nozzle",
+            "sub_path": "filament/Anycubic PETG High Speed @Anycubic Kobra 3 V2 0.4 nozzle.json"
+        },
+
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra 3 V2 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra 3 V2 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Silk @Anycubic Kobra 3 V2 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA Silk @Anycubic Kobra 3 V2 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Galaxy @Anycubic Kobra 3 V2 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA Galaxy @Anycubic Kobra 3 V2 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Marble @Anycubic Kobra 3 V2 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA Marble @Anycubic Kobra 3 V2 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Metal @Anycubic Kobra 3 V2 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA Metal @Anycubic Kobra 3 V2 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra 3 V2 0.6 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra 3 V2 0.6 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Wood @Anycubic Kobra 3 V2 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA Wood @Anycubic Kobra 3 V2 0.6 nozzle.json"
+        },
+
+        {
+            "name":              "Anycubic PLA @Anycubic Kobra 3 V2 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA @Anycubic Kobra 3 V2 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Silk @Anycubic Kobra 3 V2 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA Silk @Anycubic Kobra 3 V2 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG @Anycubic Kobra 3 V2 0.8 nozzle",
+            "sub_path": "filament/Anycubic PETG @Anycubic Kobra 3 V2 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Galaxy @Anycubic Kobra 3 V2 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA Galaxy @Anycubic Kobra 3 V2 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Marble @Anycubic Kobra 3 V2 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA Marble @Anycubic Kobra 3 V2 0.8 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PLA Metal @Anycubic Kobra 3 V2 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA Metal @Anycubic Kobra 3 V2 0.8 nozzle.json"
+        },
+
+        {
+            "name":              "Generic ABS",
+            "sub_path": "filament/Generic ABS.json"
+        },
+        {
+            "name":              "Generic PETG",
+            "sub_path": "filament/Generic PETG.json"
+        },
+        {
+            "name":              "Generic PLA",
+            "sub_path": "filament/Generic PLA.json"
+        },
+        {
+            "name":             "Anycubic PETG High Speed @Anycubic Kobra 3 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PETG High Speed @Anycubic Kobra 3 Max 0.4 nozzle.json"
+        },
+        {
+            "name":             "Anycubic PETG Translucent @Anycubic Kobra 3 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PETG Translucent @Anycubic Kobra 3 Max 0.4 nozzle.json"
+        },
+        {
+            "name":             "Anycubic PETG High Speed @Anycubic Kobra 3 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic PETG High Speed @Anycubic Kobra 3 Max 0.6 nozzle.json"
+        },
+        {
+            "name":             "Anycubic PLA Wood @Anycubic Kobra 3 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA Wood @Anycubic Kobra 3 Max 0.6 nozzle.json"
+        },
+        {
+            "name":             "Anycubic PLA Wood @Anycubic Kobra 3 Max 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA Wood @Anycubic Kobra 3 Max 0.8 nozzle.json"
+        },
+        {
+            "name":             "Anycubic PETG High Speed @Anycubic Kobra 3 Max V2 0.4 nozzle",
+            "sub_path": "filament/Anycubic PETG High Speed @Anycubic Kobra 3 Max V2 0.4 nozzle.json"
+        },
+        {
+            "name":             "Anycubic PETG Translucent @Anycubic Kobra 3 Max V2 0.4 nozzle",
+            "sub_path": "filament/Anycubic PETG Translucent @Anycubic Kobra 3 Max V2 0.4 nozzle.json"
+        },
+        {
+            "name":             "Anycubic PLA Wood @Anycubic Kobra 3 Max V2 0.4 nozzle",
+            "sub_path": "filament/Anycubic PLA Wood @Anycubic Kobra 3 Max V2 0.4 nozzle.json"
+        },
+        {
+            "name":             "Anycubic PETG High Speed @Anycubic Kobra 3 Max V2 0.6 nozzle",
+            "sub_path": "filament/Anycubic PETG High Speed @Anycubic Kobra 3 Max V2 0.6 nozzle.json"
+        },
+        {
+            "name":             "Anycubic PLA Wood @Anycubic Kobra 3 Max V2 0.6 nozzle",
+            "sub_path": "filament/Anycubic PLA Wood @Anycubic Kobra 3 Max V2 0.6 nozzle.json"
+        },
+        {
+            "name":             "Anycubic PLA Wood @Anycubic Kobra 3 Max V2 0.8 nozzle",
+            "sub_path": "filament/Anycubic PLA Wood @Anycubic Kobra 3 Max V2 0.8 nozzle.json"
+        },
+        {
+            "name":             "Anycubic PETG Translucent @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "filament/Anycubic PETG Translucent @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG High Speed @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "filament/Anycubic PETG High Speed @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":             "Anycubic PETG High Speed @Anycubic Kobra S1 0.6 nozzle",
+            "sub_path": "filament/Anycubic PETG High Speed @Anycubic Kobra S1 0.6 nozzle.json"
+        },
+        {
+            "name":             "Anycubic PETG Translucent @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PETG Translucent @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG High Speed @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "filament/Anycubic PETG High Speed @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":             "Anycubic PETG High Speed @Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "filament/Anycubic PETG High Speed @Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+        {
+            "name":             "Anycubic PETG Translucent @Anycubic Kobra X 0.25 nozzle",
+            "sub_path": "filament/Anycubic PETG Translucent @Anycubic Kobra X 0.25 nozzle.json"
+        },
+        {
+            "name":             "Anycubic PETG Translucent @Anycubic Kobra X 0.4 nozzle",
+            "sub_path": "filament/Anycubic PETG Translucent @Anycubic Kobra X 0.4 nozzle.json"
+        },
+        {
+            "name":              "Anycubic PETG High Speed @Anycubic Kobra X 0.4 nozzle",
+            "sub_path": "filament/Anycubic PETG High Speed @Anycubic Kobra X 0.4 nozzle.json"
+        },
+        {
+            "name":             "Anycubic PETG High Speed @Anycubic Kobra X 0.6 nozzle",
+            "sub_path": "filament/Anycubic PETG High Speed @Anycubic Kobra X 0.6 nozzle.json"
+        }
+    ],
+    "process_list": [
+        {
+            "name":             "fdm_process_common",
+            "sub_path": "process/fdm_process_common.json"
+        },
+
+
+        {
+            "name":             "0.20mm Standard @Anycubic Kobra 4 0.4 nozzle",
+            "sub_path": "process/0.20mm Standard @Anycubic Kobra 4 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.06mm Standard @Anycubic Kobra 4 0.25 nozzle",
+            "sub_path": "process/0.06mm Standard @Anycubic Kobra 4 0.25 nozzle.json"
+        },
+        {
+            "name":             "0.08mm Standard @Anycubic Kobra 4 0.25 nozzle",
+            "sub_path": "process/0.08mm Standard @Anycubic Kobra 4 0.25 nozzle.json"
+        },
+        {
+            "name":             "0.10mm Standard @Anycubic Kobra 4 0.25 nozzle",
+            "sub_path": "process/0.10mm Standard @Anycubic Kobra 4 0.25 nozzle.json"
+        },
+        {
+            "name":             "0.12mm Standard @Anycubic Kobra 4 0.25 nozzle",
+            "sub_path": "process/0.12mm Standard @Anycubic Kobra 4 0.25 nozzle.json"
+        },
+        {
+            "name":             "0.14mm Standard @Anycubic Kobra 4 0.25 nozzle",
+            "sub_path": "process/0.14mm Standard @Anycubic Kobra 4 0.25 nozzle.json"
+        },
+
+        {
+            "name":             "0.08mm Standard @Anycubic Kobra 4 0.4 nozzle",
+            "sub_path": "process/0.08mm Standard @Anycubic Kobra 4 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.12mm High Quality @Anycubic Kobra 4 0.4 nozzle",
+            "sub_path": "process/0.12mm High Quality @Anycubic Kobra 4 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.12mm Standard @Anycubic Kobra 4 0.4 nozzle",
+            "sub_path": "process/0.12mm Standard @Anycubic Kobra 4 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.16mm High Quality @Anycubic Kobra 4 0.4 nozzle",
+            "sub_path": "process/0.16mm High Quality @Anycubic Kobra 4 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.16mm Standard @Anycubic Kobra 4 0.4 nozzle",
+            "sub_path": "process/0.16mm Standard @Anycubic Kobra 4 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.20mm High Quality @Anycubic Kobra 4 0.4 nozzle",
+            "sub_path": "process/0.20mm High Quality @Anycubic Kobra 4 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.24mm Standard @Anycubic Kobra 4 0.4 nozzle",
+            "sub_path": "process/0.24mm Standard @Anycubic Kobra 4 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.28mm Standard @Anycubic Kobra 4 0.4 nozzle",
+            "sub_path": "process/0.28mm Standard @Anycubic Kobra 4 0.4 nozzle.json"
+        },
+
+        {
+            "name":             "0.18mm Standard @Anycubic Kobra 4 0.6 nozzle",
+            "sub_path": "process/0.18mm Standard @Anycubic Kobra 4 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.24mm Standard @Anycubic Kobra 4 0.6 nozzle",
+            "sub_path": "process/0.24mm Standard @Anycubic Kobra 4 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.30mm Standard @Anycubic Kobra 4 0.6 nozzle",
+            "sub_path": "process/0.30mm Standard @Anycubic Kobra 4 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.36mm Standard @Anycubic Kobra 4 0.6 nozzle",
+            "sub_path": "process/0.36mm Standard @Anycubic Kobra 4 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.42mm Standard @Anycubic Kobra 4 0.6 nozzle",
+            "sub_path": "process/0.42mm Standard @Anycubic Kobra 4 0.6 nozzle.json"
+        },
+
+        {
+            "name":             "0.24mm Standard @Anycubic Kobra 4 0.8 nozzle",
+            "sub_path": "process/0.24mm Standard @Anycubic Kobra 4 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.32mm Standard @Anycubic Kobra 4 0.8 nozzle",
+            "sub_path": "process/0.32mm Standard @Anycubic Kobra 4 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.40mm Standard @Anycubic Kobra 4 0.8 nozzle",
+            "sub_path": "process/0.40mm Standard @Anycubic Kobra 4 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.48mm Standard @Anycubic Kobra 4 0.8 nozzle",
+            "sub_path": "process/0.48mm Standard @Anycubic Kobra 4 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.56mm Standard @Anycubic Kobra 4 0.8 nozzle",
+            "sub_path": "process/0.56mm Standard @Anycubic Kobra 4 0.8 nozzle.json"
+        },
+
+
+        {
+            "name":             "0.08mm Standard @Anycubic Kobra X 0.4 nozzle",
+            "sub_path": "process/0.08mm Standard @Anycubic Kobra X 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.12mm High Quality @Anycubic Kobra X 0.4 nozzle",
+            "sub_path": "process/0.12mm High Quality @Anycubic Kobra X 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.12mm Standard @Anycubic Kobra X 0.4 nozzle",
+            "sub_path": "process/0.12mm Standard @Anycubic Kobra X 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.16mm High Quality @Anycubic Kobra X 0.4 nozzle",
+            "sub_path": "process/0.16mm High Quality @Anycubic Kobra X 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.16mm Standard @Anycubic Kobra X 0.4 nozzle",
+            "sub_path": "process/0.16mm Standard @Anycubic Kobra X 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.20mm High Quality @Anycubic Kobra X 0.4 nozzle",
+            "sub_path": "process/0.20mm High Quality @Anycubic Kobra X 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.20mm Standard @Anycubic Kobra X 0.4 nozzle",
+            "sub_path": "process/0.20mm Standard @Anycubic Kobra X 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.24mm Standard @Anycubic Kobra X 0.4 nozzle",
+            "sub_path": "process/0.24mm Standard @Anycubic Kobra X 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.28mm Standard @Anycubic Kobra X 0.4 nozzle",
+            "sub_path": "process/0.28mm Standard @Anycubic Kobra X 0.4 nozzle.json"
+        },
+
+        {
+            "name":             "0.10mm Standard @Anycubic Kobra X 0.25 nozzle",
+            "sub_path": "process/0.10mm Standard @Anycubic Kobra X 0.25 nozzle.json"
+        },
+        {
+            "name":             "0.06mm Standard @Anycubic Kobra X 0.25 nozzle",
+            "sub_path": "process/0.06mm Standard @Anycubic Kobra X 0.25 nozzle.json"
+        },
+        {
+            "name":             "0.08mm Standard @Anycubic Kobra X 0.25 nozzle",
+            "sub_path": "process/0.08mm Standard @Anycubic Kobra X 0.25 nozzle.json"
+        },
+        {
+            "name":             "0.12mm Standard @Anycubic Kobra X 0.25 nozzle",
+            "sub_path": "process/0.12mm Standard @Anycubic Kobra X 0.25 nozzle.json"
+        },
+        {
+            "name":             "0.14mm Standard @Anycubic Kobra X 0.25 nozzle",
+            "sub_path": "process/0.14mm Standard @Anycubic Kobra X 0.25 nozzle.json"
+        },
+
+        {
+            "name":             "0.30mm Standard @Anycubic Kobra X 0.6 nozzle",
+            "sub_path": "process/0.30mm Standard @Anycubic Kobra X 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.18mm Standard @Anycubic Kobra X 0.6 nozzle",
+            "sub_path": "process/0.18mm Standard @Anycubic Kobra X 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.24mm Standard @Anycubic Kobra X 0.6 nozzle",
+            "sub_path": "process/0.24mm Standard @Anycubic Kobra X 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.36mm Standard @Anycubic Kobra X 0.6 nozzle",
+            "sub_path": "process/0.36mm Standard @Anycubic Kobra X 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.42mm Standard @Anycubic Kobra X 0.6 nozzle",
+            "sub_path": "process/0.42mm Standard @Anycubic Kobra X 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.40mm Standard @Anycubic Kobra X 0.8 nozzle",
+            "sub_path": "process/0.40mm Standard @Anycubic Kobra X 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.24mm Standard @Anycubic Kobra X 0.8 nozzle",
+            "sub_path": "process/0.24mm Standard @Anycubic Kobra X 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.32mm Standard @Anycubic Kobra X 0.8 nozzle",
+            "sub_path": "process/0.32mm Standard @Anycubic Kobra X 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.48mm Standard @Anycubic Kobra X 0.8 nozzle",
+            "sub_path": "process/0.48mm Standard @Anycubic Kobra X 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.56mm Standard @Anycubic Kobra X 0.8 nozzle",
+            "sub_path": "process/0.56mm Standard @Anycubic Kobra X 0.8 nozzle.json"
+        },
+
+
+        {
+            "name":             "0.08mm Standard @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "process/0.08mm Standard @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.12mm Standard @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "process/0.12mm Standard @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.16mm Standard @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "process/0.16mm Standard @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.16mm High Quality @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "process/0.16mm High Quality @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.20mm High Quality @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "process/0.20mm High Quality @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.20mm Standard @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "process/0.20mm Standard @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.24mm Standard @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "process/0.24mm Standard @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.28mm Standard @Anycubic Kobra S1 Max 0.4 nozzle",
+            "sub_path": "process/0.28mm Standard @Anycubic Kobra S1 Max 0.4 nozzle.json"
+        },
+
+        {
+            "name":             "0.10mm Standard @Anycubic Kobra S1 Max 0.25 nozzle",
+            "sub_path": "process/0.10mm Standard @Anycubic Kobra S1 Max 0.25 nozzle.json"
+        },
+        {
+            "name":             "0.06mm Standard @Anycubic Kobra S1 Max 0.25 nozzle",
+            "sub_path": "process/0.06mm Standard @Anycubic Kobra S1 Max 0.25 nozzle.json"
+        },
+        {
+            "name":             "0.08mm Standard @Anycubic Kobra S1 Max 0.25 nozzle",
+            "sub_path": "process/0.08mm Standard @Anycubic Kobra S1 Max 0.25 nozzle.json"
+        },
+        {
+            "name":             "0.12mm Standard @Anycubic Kobra S1 Max 0.25 nozzle",
+            "sub_path": "process/0.12mm Standard @Anycubic Kobra S1 Max 0.25 nozzle.json"
+        },
+        {
+            "name":             "0.14mm Standard @Anycubic Kobra S1 Max 0.25 nozzle",
+            "sub_path": "process/0.14mm Standard @Anycubic Kobra S1 Max 0.25 nozzle.json"
+        },
+
+        {
+            "name":             "0.30mm Standard @Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "process/0.30mm Standard @Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.18mm Standard @Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "process/0.18mm Standard @Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.24mm Standard @Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "process/0.24mm Standard @Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.36mm Standard @Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "process/0.36mm Standard @Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.42mm Standard @Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "process/0.42mm Standard @Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+
+        {
+            "name":             "0.40mm Standard @Anycubic Kobra S1 Max 0.8 nozzle",
+            "sub_path": "process/0.40mm Standard @Anycubic Kobra S1 Max 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.24mm Standard @Anycubic Kobra S1 Max 0.8 nozzle",
+            "sub_path": "process/0.24mm Standard @Anycubic Kobra S1 Max 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.32mm Standard @Anycubic Kobra S1 Max 0.8 nozzle",
+            "sub_path": "process/0.32mm Standard @Anycubic Kobra S1 Max 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.48mm Standard @Anycubic Kobra S1 Max 0.8 nozzle",
+            "sub_path": "process/0.48mm Standard @Anycubic Kobra S1 Max 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.56mm Standard @Anycubic Kobra S1 Max 0.8 nozzle",
+            "sub_path": "process/0.56mm Standard @Anycubic Kobra S1 Max 0.8 nozzle.json"
+        },
+
+
+        {
+            "name":             "0.20mm Standard @Anycubic Kobra 3 Max 0.4 nozzle",
+            "sub_path": "process/0.20mm Standard @Anycubic Kobra 3 Max 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.08mm Standard @Anycubic Kobra 3 Max 0.4 nozzle",
+            "sub_path": "process/0.08mm Standard @Anycubic Kobra 3 Max 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.12mm Standard @Anycubic Kobra 3 Max 0.4 nozzle",
+            "sub_path": "process/0.12mm Standard @Anycubic Kobra 3 Max 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.16mm Standard @Anycubic Kobra 3 Max 0.4 nozzle",
+            "sub_path": "process/0.16mm Standard @Anycubic Kobra 3 Max 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.24mm Standard @Anycubic Kobra 3 Max 0.4 nozzle",
+            "sub_path": "process/0.24mm Standard @Anycubic Kobra 3 Max 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.28mm Standard @Anycubic Kobra 3 Max 0.4 nozzle",
+            "sub_path": "process/0.28mm Standard @Anycubic Kobra 3 Max 0.4 nozzle.json"
+        },
+
+        {
+            "name":             "0.30mm Standard @Anycubic Kobra 3 Max 0.6 nozzle",
+            "sub_path": "process/0.30mm Standard @Anycubic Kobra 3 Max 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.18mm Standard @Anycubic Kobra 3 Max 0.6 nozzle",
+            "sub_path": "process/0.18mm Standard @Anycubic Kobra 3 Max 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.24mm Standard @Anycubic Kobra 3 Max 0.6 nozzle",
+            "sub_path": "process/0.24mm Standard @Anycubic Kobra 3 Max 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.36mm Standard @Anycubic Kobra 3 Max 0.6 nozzle",
+            "sub_path": "process/0.36mm Standard @Anycubic Kobra 3 Max 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.42mm Standard @Anycubic Kobra 3 Max 0.6 nozzle",
+            "sub_path": "process/0.42mm Standard @Anycubic Kobra 3 Max 0.6 nozzle.json"
+        },
+
+
+        {
+            "name":             "0.40mm Standard @Anycubic Kobra 3 Max 0.8 nozzle",
+            "sub_path": "process/0.40mm Standard @Anycubic Kobra 3 Max 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.48mm Standard @Anycubic Kobra 3 Max 0.8 nozzle",
+            "sub_path": "process/0.48mm Standard @Anycubic Kobra 3 Max 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.20mm Standard @Anycubic Kobra 3 Max 0.8 nozzle",
+            "sub_path": "process/0.20mm Standard @Anycubic Kobra 3 Max 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.24mm Standard @Anycubic Kobra 3 Max 0.8 nozzle",
+            "sub_path": "process/0.24mm Standard @Anycubic Kobra 3 Max 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.32mm Standard @Anycubic Kobra 3 Max 0.8 nozzle",
+            "sub_path": "process/0.32mm Standard @Anycubic Kobra 3 Max 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.20mm Standard @Anycubic Kobra 3 Max V2 0.4 nozzle",
+            "sub_path": "process/0.20mm Standard @Anycubic Kobra 3 Max V2 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.06mm Standard @Anycubic Kobra 3 Max V2 0.25 nozzle",
+            "sub_path": "process/0.06mm Standard @Anycubic Kobra 3 Max V2 0.25 nozzle.json"
+        },
+        {
+            "name":             "0.08mm Standard @Anycubic Kobra 3 Max V2 0.25 nozzle",
+            "sub_path": "process/0.08mm Standard @Anycubic Kobra 3 Max V2 0.25 nozzle.json"
+        },
+        {
+            "name":             "0.10mm Standard @Anycubic Kobra 3 Max V2 0.25 nozzle",
+            "sub_path": "process/0.10mm Standard @Anycubic Kobra 3 Max V2 0.25 nozzle.json"
+        },
+        {
+            "name":             "0.12mm Standard @Anycubic Kobra 3 Max V2 0.25 nozzle",
+            "sub_path": "process/0.12mm Standard @Anycubic Kobra 3 Max V2 0.25 nozzle.json"
+        },
+        {
+            "name":             "0.14mm Standard @Anycubic Kobra 3 Max V2 0.25 nozzle",
+            "sub_path": "process/0.14mm Standard @Anycubic Kobra 3 Max V2 0.25 nozzle.json"
+        },
+        {
+            "name":             "0.08mm Standard @Anycubic Kobra 3 Max V2 0.4 nozzle",
+            "sub_path": "process/0.08mm Standard @Anycubic Kobra 3 Max V2 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.12mm Standard @Anycubic Kobra 3 Max V2 0.4 nozzle",
+            "sub_path": "process/0.12mm Standard @Anycubic Kobra 3 Max V2 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.16mm Standard @Anycubic Kobra 3 Max V2 0.4 nozzle",
+            "sub_path": "process/0.16mm Standard @Anycubic Kobra 3 Max V2 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.24mm Standard @Anycubic Kobra 3 Max V2 0.4 nozzle",
+            "sub_path": "process/0.24mm Standard @Anycubic Kobra 3 Max V2 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.28mm Standard @Anycubic Kobra 3 Max V2 0.4 nozzle",
+            "sub_path": "process/0.28mm Standard @Anycubic Kobra 3 Max V2 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.18mm Standard @Anycubic Kobra 3 Max V2 0.6 nozzle",
+            "sub_path": "process/0.18mm Standard @Anycubic Kobra 3 Max V2 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.24mm Standard @Anycubic Kobra 3 Max V2 0.6 nozzle",
+            "sub_path": "process/0.24mm Standard @Anycubic Kobra 3 Max V2 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.30mm Standard @Anycubic Kobra 3 Max V2 0.6 nozzle",
+            "sub_path": "process/0.30mm Standard @Anycubic Kobra 3 Max V2 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.36mm Standard @Anycubic Kobra 3 Max V2 0.6 nozzle",
+            "sub_path": "process/0.36mm Standard @Anycubic Kobra 3 Max V2 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.42mm Standard @Anycubic Kobra 3 Max V2 0.6 nozzle",
+            "sub_path": "process/0.42mm Standard @Anycubic Kobra 3 Max V2 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.20mm Standard @Anycubic Kobra 3 Max V2 0.8 nozzle",
+            "sub_path": "process/0.20mm Standard @Anycubic Kobra 3 Max V2 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.24mm Standard @Anycubic Kobra 3 Max V2 0.8 nozzle",
+            "sub_path": "process/0.24mm Standard @Anycubic Kobra 3 Max V2 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.32mm Standard @Anycubic Kobra 3 Max V2 0.8 nozzle",
+            "sub_path": "process/0.32mm Standard @Anycubic Kobra 3 Max V2 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.40mm Standard @Anycubic Kobra 3 Max V2 0.8 nozzle",
+            "sub_path": "process/0.40mm Standard @Anycubic Kobra 3 Max V2 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.48mm Standard @Anycubic Kobra 3 Max V2 0.8 nozzle",
+            "sub_path": "process/0.48mm Standard @Anycubic Kobra 3 Max V2 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.56mm Standard @Anycubic Kobra 3 Max V2 0.8 nozzle",
+            "sub_path": "process/0.56mm Standard @Anycubic Kobra 3 Max V2 0.8 nozzle.json"
+        },
+
+
+        {
+            "name":             "0.20mm Standard @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "process/0.20mm Standard @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.08mm Standard @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "process/0.08mm Standard @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.12mm Standard @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "process/0.12mm Standard @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.16mm Standard @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "process/0.16mm Standard @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.24mm Standard @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "process/0.24mm Standard @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.28mm Standard @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "process/0.28mm Standard @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+
+        {
+            "name":             "0.20mm High Quality @Anycubic Kobra S1 0.4 nozzle",
+            "sub_path": "process/0.20mm High Quality @Anycubic Kobra S1 0.4 nozzle.json"
+        },
+
+        {
+            "name":             "0.08mm Standard @Anycubic Kobra S1 0.25 nozzle",
+            "sub_path": "process/0.08mm Standard @Anycubic Kobra S1 0.25 nozzle.json"
+        },
+        {
+            "name":             "0.06mm Standard @Anycubic Kobra S1 0.25 nozzle",
+            "sub_path": "process/0.06mm Standard @Anycubic Kobra S1 0.25 nozzle.json"
+        },
+        {
+            "name":             "0.10mm Standard @Anycubic Kobra S1 0.25 nozzle",
+            "sub_path": "process/0.10mm Standard @Anycubic Kobra S1 0.25 nozzle.json"
+        },
+        {
+            "name":             "0.12mm Standard @Anycubic Kobra S1 0.25 nozzle",
+            "sub_path": "process/0.12mm Standard @Anycubic Kobra S1 0.25 nozzle.json"
+        },
+        {
+            "name":             "0.14mm Standard @Anycubic Kobra S1 0.25 nozzle",
+            "sub_path": "process/0.14mm Standard @Anycubic Kobra S1 0.25 nozzle.json"
+        },
+
+
+        {
+            "name":             "0.20mm Standard @Anycubic Kobra S1 0.6 nozzle",
+            "sub_path": "process/0.20mm Standard @Anycubic Kobra S1 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.18mm Standard @Anycubic Kobra S1 0.6 nozzle",
+            "sub_path": "process/0.18mm Standard @Anycubic Kobra S1 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.30mm Standard @Anycubic Kobra S1 0.6 nozzle",
+            "sub_path": "process/0.30mm Standard @Anycubic Kobra S1 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.24mm Standard @Anycubic Kobra S1 0.6 nozzle",
+            "sub_path": "process/0.24mm Standard @Anycubic Kobra S1 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.36mm Standard @Anycubic Kobra S1 0.6 nozzle",
+            "sub_path": "process/0.36mm Standard @Anycubic Kobra S1 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.42mm Standard @Anycubic Kobra S1 0.6 nozzle",
+            "sub_path": "process/0.42mm Standard @Anycubic Kobra S1 0.6 nozzle.json"
+        },
+
+        {
+            "name":             "0.20mm Standard @Anycubic Kobra S1 0.8 nozzle",
+            "sub_path": "process/0.20mm Standard @Anycubic Kobra S1 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.24mm Standard @Anycubic Kobra S1 0.8 nozzle",
+            "sub_path": "process/0.24mm Standard @Anycubic Kobra S1 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.32mm Standard @Anycubic Kobra S1 0.8 nozzle",
+            "sub_path": "process/0.32mm Standard @Anycubic Kobra S1 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.40mm Standard @Anycubic Kobra S1 0.8 nozzle",
+            "sub_path": "process/0.40mm Standard @Anycubic Kobra S1 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.48mm Standard @Anycubic Kobra S1 0.8 nozzle",
+            "sub_path": "process/0.48mm Standard @Anycubic Kobra S1 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.56mm Standard @Anycubic Kobra S1 0.8 nozzle",
+            "sub_path": "process/0.56mm Standard @Anycubic Kobra S1 0.8 nozzle.json"
+        },
+
+
+        {
+            "name":             "0.20mm Standard @Anycubic Kobra 3 0.4 nozzle",
+            "sub_path": "process/0.20mm Standard @Anycubic Kobra 3 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.08mm Standard @Anycubic Kobra 3 0.4 nozzle",
+            "sub_path": "process/0.08mm Standard @Anycubic Kobra 3 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.12mm Standard @Anycubic Kobra 3 0.4 nozzle",
+            "sub_path": "process/0.12mm Standard @Anycubic Kobra 3 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.16mm Standard @Anycubic Kobra 3 0.4 nozzle",
+            "sub_path": "process/0.16mm Standard @Anycubic Kobra 3 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.24mm Standard @Anycubic Kobra 3 0.4 nozzle",
+            "sub_path": "process/0.24mm Standard @Anycubic Kobra 3 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.28mm Standard @Anycubic Kobra 3 0.4 nozzle",
+            "sub_path": "process/0.28mm Standard @Anycubic Kobra 3 0.4 nozzle.json"
+        },
+
+        {
+            "name":             "0.12mm High Quality @Anycubic Kobra 3 0.4 nozzle",
+            "sub_path": "process/0.12mm High Quality @Anycubic Kobra 3 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.16mm High Quality @Anycubic Kobra 3 0.4 nozzle",
+            "sub_path": "process/0.16mm High Quality @Anycubic Kobra 3 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.20mm High Quality @Anycubic Kobra 3 0.4 nozzle",
+            "sub_path": "process/0.20mm High Quality @Anycubic Kobra 3 0.4 nozzle.json"
+        },
+
+        {
+            "name":             "0.10mm Standard @Anycubic Kobra 3 0.2 nozzle",
+            "sub_path": "process/0.10mm Standard @Anycubic Kobra 3 0.2 nozzle.json"
+        },
+        {
+            "name":             "0.30mm Standard @Anycubic Kobra 3 0.6 nozzle",
+            "sub_path": "process/0.30mm Standard @Anycubic Kobra 3 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.40mm Standard @Anycubic Kobra 3 0.8 nozzle",
+            "sub_path": "process/0.40mm Standard @Anycubic Kobra 3 0.8 nozzle.json"
+        },
+
+
+        {
+            "name":             "0.20mm Standard @Anycubic Kobra 3 V2 0.4 nozzle",
+            "sub_path": "process/0.20mm Standard @Anycubic Kobra 3 V2 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.08mm Standard @Anycubic Kobra 3 V2 0.4 nozzle",
+            "sub_path": "process/0.08mm Standard @Anycubic Kobra 3 V2 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.12mm Standard @Anycubic Kobra 3 V2 0.4 nozzle",
+            "sub_path": "process/0.12mm Standard @Anycubic Kobra 3 V2 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.16mm Standard @Anycubic Kobra 3 V2 0.4 nozzle",
+            "sub_path": "process/0.16mm Standard @Anycubic Kobra 3 V2 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.24mm Standard @Anycubic Kobra 3 V2 0.4 nozzle",
+            "sub_path": "process/0.24mm Standard @Anycubic Kobra 3 V2 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.28mm Standard @Anycubic Kobra 3 V2 0.4 nozzle",
+            "sub_path": "process/0.28mm Standard @Anycubic Kobra 3 V2 0.4 nozzle.json"
+        },
+
+        {
+            "name":             "0.12mm High Quality @Anycubic Kobra 3 V2 0.4 nozzle",
+            "sub_path": "process/0.12mm High Quality @Anycubic Kobra 3 V2 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.16mm High Quality @Anycubic Kobra 3 V2 0.4 nozzle",
+            "sub_path": "process/0.16mm High Quality @Anycubic Kobra 3 V2 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.20mm High Quality @Anycubic Kobra 3 V2 0.4 nozzle",
+            "sub_path": "process/0.20mm High Quality @Anycubic Kobra 3 V2 0.4 nozzle.json"
+        },
+
+        {
+            "name":             "0.10mm Standard @Anycubic Kobra 3 V2 0.2 nozzle",
+            "sub_path": "process/0.10mm Standard @Anycubic Kobra 3 V2 0.2 nozzle.json"
+        },
+        {
+            "name":             "0.30mm Standard @Anycubic Kobra 3 V2 0.6 nozzle",
+            "sub_path": "process/0.30mm Standard @Anycubic Kobra 3 V2 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.24mm Standard @Anycubic Kobra 3 V2 0.6 nozzle",
+            "sub_path": "process/0.24mm Standard @Anycubic Kobra 3 V2 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.36mm Standard @Anycubic Kobra 3 V2 0.6 nozzle",
+            "sub_path": "process/0.36mm Standard @Anycubic Kobra 3 V2 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.40mm Standard @Anycubic Kobra 3 V2 0.8 nozzle",
+            "sub_path": "process/0.40mm Standard @Anycubic Kobra 3 V2 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.32mm Standard @Anycubic Kobra 3 V2 0.8 nozzle",
+            "sub_path": "process/0.32mm Standard @Anycubic Kobra 3 V2 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.48mm Standard @Anycubic Kobra 3 V2 0.8 nozzle",
+            "sub_path": "process/0.48mm Standard @Anycubic Kobra 3 V2 0.8 nozzle.json"
+        },
+
+
+
+        {
+            "name":             "0.20mm Standard @Anycubic Kobra 2 0.4 nozzle",
+            "sub_path": "process/0.20mm Standard @Anycubic Kobra 2 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.12mm Standard @Anycubic Kobra 2 0.4 nozzle",
+            "sub_path": "process/0.12mm Standard @Anycubic Kobra 2 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.16mm Standard @Anycubic Kobra 2 0.4 nozzle",
+            "sub_path": "process/0.16mm Standard @Anycubic Kobra 2 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.24mm Standard @Anycubic Kobra 2 0.4 nozzle",
+            "sub_path": "process/0.24mm Standard @Anycubic Kobra 2 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.28mm Standard @Anycubic Kobra 2 0.4 nozzle",
+            "sub_path": "process/0.28mm Standard @Anycubic Kobra 2 0.4 nozzle.json"
+        },
+
+        {
+            "name":             "0.20mm Standard @Anycubic Kobra 2 Neo 0.4 nozzle",
+            "sub_path": "process/0.20mm Standard @Anycubic Kobra 2 Neo 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.12mm Standard @Anycubic Kobra 2 Neo 0.4 nozzle",
+            "sub_path": "process/0.12mm Standard @Anycubic Kobra 2 Neo 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.16mm Standard @Anycubic Kobra 2 Neo 0.4 nozzle",
+            "sub_path": "process/0.16mm Standard @Anycubic Kobra 2 Neo 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.24mm Standard @Anycubic Kobra 2 Neo 0.4 nozzle",
+            "sub_path": "process/0.24mm Standard @Anycubic Kobra 2 Neo 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.28mm Standard @Anycubic Kobra 2 Neo 0.4 nozzle",
+            "sub_path": "process/0.28mm Standard @Anycubic Kobra 2 Neo 0.4 nozzle.json"
+        },
+        
+        
+        {
+            "name":             "0.20mm Standard @Anycubic Kobra 2 Pro 0.4 nozzle",
+            "sub_path": "process/0.20mm Standard @Anycubic Kobra 2 Pro 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.08mm Standard @Anycubic Kobra 2 Pro 0.4 nozzle",
+            "sub_path": "process/0.08mm Standard @Anycubic Kobra 2 Pro 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.12mm Standard @Anycubic Kobra 2 Pro 0.4 nozzle",
+            "sub_path": "process/0.12mm Standard @Anycubic Kobra 2 Pro 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.16mm Standard @Anycubic Kobra 2 Pro 0.4 nozzle",
+            "sub_path": "process/0.16mm Standard @Anycubic Kobra 2 Pro 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.24mm Standard @Anycubic Kobra 2 Pro 0.4 nozzle",
+            "sub_path": "process/0.24mm Standard @Anycubic Kobra 2 Pro 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.28mm Standard @Anycubic Kobra 2 Pro 0.4 nozzle",
+            "sub_path": "process/0.28mm Standard @Anycubic Kobra 2 Pro 0.4 nozzle.json"
+        },
+
+
+        {
+            "name":             "0.20mm Standard @Anycubic Kobra 2 Plus 0.4 nozzle",
+            "sub_path": "process/0.20mm Standard @Anycubic Kobra 2 Plus 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.12mm Standard @Anycubic Kobra 2 Plus 0.4 nozzle",
+            "sub_path": "process/0.12mm Standard @Anycubic Kobra 2 Plus 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.16mm Standard @Anycubic Kobra 2 Plus 0.4 nozzle",
+            "sub_path": "process/0.16mm Standard @Anycubic Kobra 2 Plus 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.24mm Standard @Anycubic Kobra 2 Plus 0.4 nozzle",
+            "sub_path": "process/0.24mm Standard @Anycubic Kobra 2 Plus 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.28mm Standard @Anycubic Kobra 2 Plus 0.4 nozzle",
+            "sub_path": "process/0.28mm Standard @Anycubic Kobra 2 Plus 0.4 nozzle.json"
+        },
+
+
+        {
+            "name":             "0.20mm Standard @Anycubic Kobra 2 Max 0.4 nozzle",
+            "sub_path": "process/0.20mm Standard @Anycubic Kobra 2 Max 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.12mm Standard @Anycubic Kobra 2 Max 0.4 nozzle",
+            "sub_path": "process/0.12mm Standard @Anycubic Kobra 2 Max 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.16mm Standard @Anycubic Kobra 2 Max 0.4 nozzle",
+            "sub_path": "process/0.16mm Standard @Anycubic Kobra 2 Max 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.24mm Standard @Anycubic Kobra 2 Max 0.4 nozzle",
+            "sub_path": "process/0.24mm Standard @Anycubic Kobra 2 Max 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.28mm Standard @Anycubic Kobra 2 Max 0.4 nozzle",
+            "sub_path": "process/0.28mm Standard @Anycubic Kobra 2 Max 0.4 nozzle.json"
+        },
+
+
+        {
+            "name":             "0.20mm Standard @Anycubic Kobra 1 0.4 nozzle",
+            "sub_path": "process/0.20mm Standard @Anycubic Kobra 1 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.20mm Standard @Anycubic Kobra 1 Plus 0.4 nozzle",
+            "sub_path": "process/0.20mm Standard @Anycubic Kobra 1 Plus 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.20mm Standard @Anycubic Kobra 1 Max 0.4 nozzle",
+            "sub_path": "process/0.20mm Standard @Anycubic Kobra 1 Max 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.20mm ((PETG High Speed)) @Anycubic Kobra 3 Max 0.4 nozzle - Brass",
+            "sub_path": "process/0.20mm ((PETG High Speed)) @Anycubic Kobra 3 Max 0.4 nozzle - Brass.json"
+        },
+        {
+            "name":             "0.20mm ((PETG Translucent)) @Anycubic Kobra 3 Max 0.4 nozzle - Brass",
+            "sub_path": "process/0.20mm ((PETG Translucent)) @Anycubic Kobra 3 Max 0.4 nozzle - Brass.json"
+        },
+        {
+            "name":             "0.20mm ((PETG High Speed)) @Anycubic Kobra 3 Max 0.4 nozzle - Hardened Steel",
+            "sub_path": "process/0.20mm ((PETG High Speed)) @Anycubic Kobra 3 Max 0.4 nozzle - Hardened Steel.json"
+        },
+        {
+            "name":             "0.20mm ((PETG Translucent)) @Anycubic Kobra 3 Max 0.4 nozzle - Hardened Steel",
+            "sub_path": "process/0.20mm ((PETG Translucent)) @Anycubic Kobra 3 Max 0.4 nozzle - Hardened Steel.json"
+        },
+        {
+            "name":             "0.20mm ((PETG Translucent)) @Anycubic Kobra S1 0.4 nozzle - Brass",
+            "sub_path": "process/0.20mm ((PETG Translucent)) @Anycubic Kobra S1 0.4 nozzle - Brass.json"
+        },
+        {
+            "name":             "0.20mm ((PETG Translucent)) @Anycubic Kobra S1 0.4 nozzle - Hardened Steel",
+            "sub_path": "process/0.20mm ((PETG Translucent)) @Anycubic Kobra S1 0.4 nozzle - Hardened Steel.json"
+        },
+        {
+            "name":             "0.30mm ((PETG High Speed)) @Anycubic Kobra 3 Max 0.6 nozzle",
+            "sub_path": "process/0.30mm ((PETG High Speed)) @Anycubic Kobra 3 Max 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.30mm ((PLA Wood)) @Anycubic Kobra 3 Max 0.6 nozzle",
+            "sub_path": "process/0.30mm ((PLA Wood)) @Anycubic Kobra 3 Max 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.40mm ((PLA Wood)) @Anycubic Kobra 3 Max 0.8 nozzle",
+            "sub_path": "process/0.40mm ((PLA Wood)) @Anycubic Kobra 3 Max 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.20mm ((PETG High Speed)) @Anycubic Kobra 3 Max V2 0.4 nozzle",
+            "sub_path": "process/0.20mm ((PETG High Speed)) @Anycubic Kobra 3 Max V2 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.20mm ((PETG Translucent)) @Anycubic Kobra 3 Max V2 0.4 nozzle",
+            "sub_path": "process/0.20mm ((PETG Translucent)) @Anycubic Kobra 3 Max V2 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.20mm ((PLA Wood)) @Anycubic Kobra 3 Max V2 0.4 nozzle",
+            "sub_path": "process/0.20mm ((PLA Wood)) @Anycubic Kobra 3 Max V2 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.30mm ((PETG High Speed)) @Anycubic Kobra 3 Max V2 0.6 nozzle",
+            "sub_path": "process/0.30mm ((PETG High Speed)) @Anycubic Kobra 3 Max V2 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.30mm ((PLA Wood)) @Anycubic Kobra 3 Max V2 0.6 nozzle",
+            "sub_path": "process/0.30mm ((PLA Wood)) @Anycubic Kobra 3 Max V2 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.40mm ((PLA Wood)) @Anycubic Kobra 3 Max V2 0.8 nozzle",
+            "sub_path": "process/0.40mm ((PLA Wood)) @Anycubic Kobra 3 Max V2 0.8 nozzle.json"
+        },
+        {
+            "name":             "0.30mm ((PETG High Speed)) @Anycubic Kobra S1 0.6 nozzle",
+            "sub_path": "process/0.30mm ((PETG High Speed)) @Anycubic Kobra S1 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.30mm ((PETG High Speed)) @Anycubic Kobra S1 Max 0.6 nozzle",
+            "sub_path": "process/0.30mm ((PETG High Speed)) @Anycubic Kobra S1 Max 0.6 nozzle.json"
+        },
+        {
+            "name":             "0.12mm ((PETG Translucent)) @Anycubic Kobra X 0.25 nozzle",
+            "sub_path": "process/0.12mm ((PETG Translucent)) @Anycubic Kobra X 0.25 nozzle.json"
+        },
+        {
+            "name":             "0.20mm ((PETG Translucent)) @Anycubic Kobra X 0.4 nozzle",
+            "sub_path": "process/0.20mm ((PETG Translucent)) @Anycubic Kobra X 0.4 nozzle.json"
+        },
+        {
+            "name":             "0.30mm ((PETG High Speed)) @Anycubic Kobra X 0.6 nozzle",
+            "sub_path": "process/0.30mm ((PETG High Speed)) @Anycubic Kobra X 0.6 nozzle.json"
+        }
+    ]
+}
