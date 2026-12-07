@@ -1,0 +1,233 @@
+Layout: phone, Bildschirm 1080x2209, 411 dp breit
+== Start: Profile laden
+     Speicher: maps 2181 (anon=198, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=41) · RSS 252 MB · virt 14791 MB · Java 8 MB
+ok   Profile geladen (Anycubic Kobra S1 0.4 nozzle)
+ok   Drei Drucker ([Kobra S1 · 0,4 mm, Kobra 3 Max · 0,4 mm, Kobra 3 Max · 0,6 mm, Kobra 3 Max · 0,8 mm, Kobra X · 0,4 mm])
+== Einstellungen: Drucker wechseln
+     Speicher: maps 2201 (anon=203, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=42) · RSS 264 MB · virt 14803 MB · Java 9 MB
+ok   Kobra X gewählt (Anycubic Kobra X 0.4 nozzle)
+ok   Kobra X Platte 260 mm (260.0)
+ok   Kobra X Qualität 0,20 Standard (0.20mm Standard @Anycubic Kobra X)
+ok   Kobra X hat 16 Qualitäten (16)
+ok   Kobra 3 Max gewählt (Anycubic Kobra 3 Max 0.4 nozzle)
+ok   Kobra S1 gewählt (Anycubic Kobra S1 0.4 nozzle)
+ok   S1 hat 15 Qualitäten (15)
+== Platte: Benchy und Orca-Würfel laden
+     Speicher: maps 2238 (anon=209, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=46) · RSS 260 MB · virt 14797 MB · Java 10 MB
+ok   Zwei Objekte geladen ([3DBenchy, OrcaCube_v2])
+ok   Benchy-Maße 60 × 31 × 48 mm (60.001007 × 31.003998 × 48.0)
+ok   Benchy 225154 Dreiecke (225154)
+== Platte: 3D-Ansicht und Draufsicht
+     Speicher: maps 2246 (anon=217, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=46) · RSS 290 MB · virt 14816 MB · Java 32 MB
+ok   3D-Ansicht da
+ok   3D-Kamera bereit
+ok   3D: Würfel per Antippen ausgewählt (OrcaCube_v2)
+ok   3D: Würfel nach rechts gezogen (38.5 mm)
+ok   3D: Ziehen am Objekt dreht die Ansicht nicht
+ok   3D: Tippen daneben hebt Auswahl auf
+ok   3D: Drehen verschiebt nichts
+ok   Draufsicht da
+== Platte: Objekt antippen und verschieben
+     Speicher: maps 2264 (anon=224, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=46) · RSS 308 MB · virt 14834 MB · Java 36 MB
+ok   Würfel ausgewählt (OrcaCube_v2)
+ok   Würfel nach rechts gezogen (31.0 mm)
+== Objekt-Werkzeuge: drehen, kippen, skalieren, Mitte, kopieren, löschen
+     Speicher: maps 2263 (anon=224, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=46) · RSS 297 MB · virt 14823 MB · Java 35 MB
+ok   ↺ 90° (Rotation(x=0.0, y=0.0, z=90.0))
+ok   ↻ 90° (Rotation(x=0.0, y=0.0, z=0.0))
+ok   ↺ 15° (Rotation(x=0.0, y=0.0, z=15.0))
+ok   Kippen X (Rotation(x=90.0, y=0.0, z=15.0))
+ok   Kippen Y (Rotation(x=90.0, y=90.0, z=15.0))
+ok   Drehung zurück (Rotation(x=0.0, y=0.0, z=0.0))
+ok   + 10 % (1.1)
+ok   − 10 % (1.0)
+ok   100 % (1.0)
+ok   Mitte
+ok   Kopieren: drei Objekte (3)
+ok   Kopie ausgewählt
+ok   Entfernen: zwei Objekte ([3DBenchy, OrcaCube_v2])
+ok   Schließen hebt Auswahl auf
+== Anordnen
+     Speicher: maps 2280 (anon=227, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=46) · RSS 268 MB · virt 14812 MB · Java 15 MB
+ok   Abstand ≥ 12 mm (22.0 mm)
+ok   Beide auf der Platte
+ok   Gruppe mittig (125.0 / 125.0)
+== Einstellungen: Qualität
+     Speicher: maps 2281 (anon=227, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=46) · RSS 277 MB · virt 14821 MB · Java 14 MB
+ok   Qualität Schöne Oberfläche (0.16mm Schöne Oberfläche @Anycubic Kobra S1 0.4 nozzle)
+ok   Schichthöhe folgt Profil (0,16) (0.16)
+ok   Qualität 0,20 Standard (0.20mm Standard @Anycubic Kobra S1 0.4 nozzle)
+== Einstellungen: Schichthöhe und erste Schicht
+     Speicher: maps 2293 (anon=230, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=47) · RSS 273 MB · virt 14814 MB · Java 17 MB
+ok   Schichthöhe + (0.22)
+ok   Schichthöhe − (0.18)
+ok   Schichthöhe zurück
+ok   Erste Schicht + (0.22)
+ok   Erste Schicht zurück
+== Einstellungen: Filamente und ACE-Slots
+     Speicher: maps 2300 (anon=230, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:dalvik-large=47) · RSS 287 MB · virt 14824 MB · Java 22 MB
+ok   Drei Slots (3)
+ok   Slot 2 rot (#D32F2F)
+ok   Slot 3 blau (#1976D2)
+ok   Slot 3 Bambu PLA Basic (Bambu PLA Basic @System)
+ok   Slot 2 Extrudr PLA NX2 (Extrudr PLA NX2 Matt @System)
+ok   Slot 2 Anycubic PLA (Anycubic PLA @Anycubic Kobra S1 0.4 nozzle)
+== Einstellungen: Füllung, Wände, Stützen, Haftung, Spezial
+     Speicher: maps 2289 (anon=227, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=50) · RSS 286 MB · virt 14822 MB · Java 18 MB
+ok   Fülldichte 40 % (40%)
+ok   Füllmuster Gyroid (gyroid)
+ok   Füllung kombinieren umgeschaltet (1)
+ok   Wandlinien +1 (3)
+ok   Deckschichten +1 (6)
+ok   Bodenschichten +1 (4)
+ok   Stützen an
+ok   Stützart normal (normal(auto))
+ok   Stützmaterial Slot 2 (2)
+ok   Stützen aus
+ok   Brim aus (no_brim)
+ok   Skirt +1 (1)
+ok   Vasenmodus an
+ok   Vasenmodus-Hinweis
+ok   Vasenmodus aus
+ok   Dicke Brücken umgeschaltet
+ok   Brückenschicht alle (apply_to_all)
+ok   Fuzzy Skin außen (external)
+ok   Fuzzy-Stärke + (0.35)
+ok   Fuzzy-Punktabstand + (0.9)
+ok   Alle Einstellungen zurückgesetzt ([])
+== Einstellungen: Geschwindigkeit, Beschleunigung, Fluss, Qualität
+     Speicher: maps 2296 (anon=227, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=50) · RSS 276 MB · virt 14812 MB · Java 16 MB
+ok   Außenwand +5 mm/s (205)
+ok   Außenwand eingetippt: 45 mm/s (45)
+ok   Liste behält ihre Länge
+ok   Leerfahrt −10 (290)
+ok   Überhang-Verlangsamung umgeschaltet (0)
+ok   Hinweis „1 Wert“ oder mehr geändert
+ok   Beschleunigung Außenwand −500 (4500)
+ok   Fluss gesamt −0,02 (0.98)
+ok   Fluss Deckfläche +0,01 (0.98)
+ok   Naht hinten (back)
+ok   Wandreihenfolge außen zuerst (outer wall/inner wall)
+ok   Wandgenerator klassisch (classic)
+ok   Glätten oberste Fläche (topmost)
+ok   Glätten-Einstellungen erscheinen
+ok   Fluss beim Glätten +1 % (10% → 11%)
+ok   Deckfläche konzentrisch (concentric)
+ok   Loch-Ausgleich +0,01 (0.01)
+ok   Linienbreite Außenwand + (0.43)
+     bleibt für Slicen 1: outer_wall_speed=45, print_flow_ratio=0.98, seam_position=back
+ok   Nur die drei Werte bleiben geändert ([outer_wall_speed, print_flow_ratio, seam_position])
+== Mehrfarbe: Orca-Würfel bemalen
+     Speicher: maps 2305 (anon=236, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=50) · RSS 291 MB · virt 14824 MB · Java 18 MB
+ok   Antippen färbt eine Fläche (Slot 2) (46 Dreiecke)
+ok   Nach Drehen zweite Fläche (Slot 3) (1241 Dreiecke)
+ok   Radierer + Dreieck entfernt genau eins (1287 → 1286)
+ok   Ganzes Objekt: Würfel Slot 3, Bemalung weg (3)
+ok   Ganzes Objekt: zurück auf Slot 1
+ok   Würfel bemalt in Rot und Blau (Rot 1287, Blau 34)
+== Mehrfarbe: Bemalung löschen und wiederholen
+     Speicher: maps 2326 (anon=246, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=51) · RSS 312 MB · virt 14846 MB · Java 31 MB
+ok   Bemalung gelöscht
+ok   Neu bemalt
+== Mehrfarbe: Farbwechsel nach Höhe (Dialog) und Hinweis
+     Speicher: maps 2330 (anon=246, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=51) · RSS 292 MB · virt 14831 MB · Java 21 MB
+ok   Farbwechsel bei 24 mm ([ColorChange(z=24.0, slot=2)])
+ok   Hinweis: nicht mit Bemalung kombinierbar
+ok   Farbwechsel entfernt
+== Profi: Pause und Einstellungen pro Objekt
+     Speicher: maps 2331 (anon=246, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=51) · RSS 308 MB · virt 14842 MB · Java 26 MB
+ok   Pause bei 12,5 mm ([12.5])
+ok   Benchy: eigene Wandlinien ({wall_loops=3})
+ok   Benchy: eigene Fülldichte 25 % ({wall_loops=3, sparse_infill_density=25%})
+ok   Benchy: eigenes Füllmuster
+ok   Platte unverändert
+ok   Benchy-Werte zurückgesetzt
+ok   Benchy: Werte für den Druck gesetzt ({wall_loops=3, sparse_infill_density=25%})
+== Slicen 1: bemalter Würfel + Benchy, Pause, eigene Werte
+     Speicher: maps 2328 (anon=242, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=52) · RSS 322 MB · virt 14844 MB · Java 36 MB
+ok   Slicen-Knopf auf der Platte vorhanden (1)
+     Slicen-Knopf: SemanticsConfiguration@275c0eb{ mergeDescendants=true, OnClick : AccessibilityAction(label=null, action=Function0<java.lang.Boolean>), Focused : false, RequestFocus : AccessibilityAction(label=null, a
+ok   Tipp auf Slicen startet das Slicen (busy=Slicen …, result=false)
+ok   Keine Fehlermeldung
+ok   Ergebnis da
+ok   Farbwechsel im G-code (7)
+ok   Pause (M601) genau einmal (1)
+ok   Filamentliste für Anycubic-App: 2 Filamente (; paint_info = [{"material_type":"PLA","paint_color":[255,255,255],"paint_index":0},{"material_type":"PLA","paint_color":[211,47,47],"paint_index":1}])
+ok   Vorschaubild
+ok   G-code: Außenwand 45 mm/s (; outer_wall_speed = 45)
+ok   G-code: Naht hinten
+ok   G-code: Fluss gesamt geändert (; print_flow_ratio = 0.98)
+ok   Zeit und Gewicht plausibel (92 min, 25.3354 g)
+     Ergebnis: 92 min, 25.3 g, 240 Schichten, 6 Farbwechsel
+== Ergebnis: Aufteilung nach Element, Filament und Farbwechsel
+     Speicher: maps 2354 (anon=246, [anon:dalvik-thread=60, [anon:dalvik-large=58, [anon:.bss]=57) · RSS 431 MB · virt 14837 MB · Java 32 MB
+ok   Aufteilung von der Engine
+ok   Elemente: Außenwand, Innenwand, Füllung (Außenwand, Innenwand, Füllung, Massive Füllung, Reinigungsturm, Brücke innen, Lückenfüllung, Deckfläche, Brücke, Bodenfläche, Überhangwand)
+ok   Zwei Filamente aufgeteilt (2)
+ok   Summe je Filament = Gesamtgewicht (25.3 g / 25.3 g)
+ok   Farbwechsel mit Zeit (6× · 885 s)
+     Außenwand                1467 s    5.45 g
+     Innenwand                 853 s    7.01 g
+     Füllung                   577 s    5.26 g
+     Massive Füllung           346 s    3.13 g
+     Reinigungsturm            226 s    2.09 g
+     Brücke innen              137 s    0.73 g
+     Farbwechsel: 6×, 885 s, gespült 0.00 g
+ok   Tabelle Elemente sichtbar
+ok   Filament zugeklappt
+ok   Farbwechsel-Block
+== Ergebnis: Vorschau-Schalter
+     Speicher: maps 2369 (anon=246, [anon:dalvik-large=73, [anon:dalvik-thread=60, [anon:.bss]=57) · RSS 456 MB · virt 14832 MB · Java 30 MB
+ok   Farbskala Geschwindigkeit
+ok   Farbskala Schichthöhe
+ok   Schichthöhe und Geschwindigkeit angezeigt (Schichthöhe 0,20 mm · Geschwindigkeit 20 mm/s)
+ok   Vorschau liest Schichthöhen (0.20–0.20 mm)
+ok   Vorschau liest Geschwindigkeiten (max 250 mm/s)
+     Vorschau: Schichthöhe 0.20–0.20 mm, Geschwindigkeit bis 250 mm/s
+ok   Draufsicht ohne 3D
+ok   3D-Vorschau da
+== Ergebnis: Teilen, Öffnen mit, Speichern
+     Speicher: maps 2428 (anon=254, [anon:dalvik-large=118, [anon:dalvik-thread=60, [anon:.bss]=57) · RSS 539 MB · virt 14862 MB · Java 43 MB
+ok   Teilen: G-code als Datei (content://com.michi635.slicer.files/gcode/3DBenchy.gcode)
+ok   Geteilte Datei lesbar (7550389 Bytes)
+ok   Öffnen mit: Ansehen-Anfrage (content://com.michi635.slicer.files/gcode/3DBenchy.gcode)
+ok   Speichern unter: Datei geschrieben (7550389 Bytes)
+ok   Meldung „G-code gespeichert.“ (G-code gespeichert.)
+ok   Meldung mit OK geschlossen
+ok   Zurück zur Platte
+== Slicen 2: Benchy mit Farbwechsel nach Höhe
+     Speicher: maps 2419 (anon=250, [anon:dalvik-large=118, [anon:dalvik-thread=60, [anon:.bss]=57) · RSS 331 MB · virt 14844 MB · Java 38 MB
+ok   Nur noch Benchy
+ok   Pause entfernt
+ok   Zwei Farbwechsel (8 mm → Slot 2, 27 mm → Slot 3) ([ColorChange(z=8.0, slot=2), ColorChange(z=27.0, slot=3)])
+ok   Slicen-Knopf auf der Platte vorhanden (1)
+     Slicen-Knopf: SemanticsConfiguration@e3f585d{ mergeDescendants=true, OnClick : AccessibilityAction(label=null, action=Function0<java.lang.Boolean>), Focused : false, RequestFocus : AccessibilityAction(label=null, a
+ok   Tipp auf Slicen startet das Slicen (busy=Slicen …, result=false)
+ok   Keine Fehlermeldung
+ok   Werkzeugfolge T0 → T1 → T2 ([T0, T1, T2])
+ok   Genau zwei Farbwechsel (3)
+     Ergebnis: 53 min, 14.7 g, 240 Schichten
+== Slicen 3: Kobra X, Extra stabil, zwei Farben
+     Speicher: maps 2384 (anon=256, [anon:dalvik-large=71, [anon:dalvik-thread=60, [anon:.bss]=57) · RSS 408 MB · virt 14851 MB · Java 28 MB
+ok   Kobra X + Extra stabil (0.20mm Extra stabil @Anycubic Kobra X)
+ok   Benchy + Würfel ([3DBenchy, OrcaCube_v2])
+ok   Würfel auf Slot 2
+ok   Reinigungsturm geplant (PrimeTower(x=20.027875900268555, y=221.81229972839355, width=18.15982437133789, depth=18.15982437133789))
+ok   Slicen-Knopf auf der Platte vorhanden (1)
+     Slicen-Knopf: SemanticsConfiguration@a34cbc0{ mergeDescendants=true, OnClick : AccessibilityAction(label=null, action=Function0<java.lang.Boolean>), Focused : false, RequestFocus : AccessibilityAction(label=null, a
+ok   Tipp auf Slicen startet das Slicen (busy=Slicen …, result=false)
+ok   Keine Fehlermeldung
+ok   Kobra-X-Start (G9111)
+ok   Wandlinien 5 (Extra stabil)
+ok   Zwei Farben (152)
+     Ergebnis: 122 min, 36.5 g, 240 Schichten, 151 Farbwechsel
+== Slicen über das Symbol oben (ausserhalb der Platte)
+     Speicher: maps 2393 (anon=267, [anon:dalvik-large=60, [anon:dalvik-thread=60, [anon:.bss]=57) · RSS 483 MB · virt 14886 MB · Java 52 MB
+ok   Slicen vom Symbol oben
+== Doppeltes Antippen von Slicen startet nur einen Vorgang
+     Speicher: maps 2423 (anon=267, [anon:dalvik-large=90, [anon:dalvik-thread=60, [anon:.bss]=57) · RSS 619 MB · virt 14866 MB · Java 42 MB
+ok   Kein Fehler nach doppeltem Antippen
+== Platte leeren
+     Speicher: maps 2432 (anon=267, [anon:dalvik-large=98, [anon:dalvik-thread=60, [anon:.bss]=57) · RSS 657 MB · virt 14864 MB · Java 31 MB
+ok   Platte leer
+== 0 Fehler

@@ -1,0 +1,509 @@
+--------- beginning of system
+12-07 07:01:04.698   518   548 W ActivityManager: Slow operation: 127ms so far, now at startProcess: returned from zygote!
+12-07 07:01:04.700   518   548 W ActivityManager: Slow operation: 129ms so far, now at startProcess: done updating battery stats
+12-07 07:01:04.700   518   548 W ActivityManager: Slow operation: 129ms so far, now at startProcess: building log message
+12-07 07:01:04.700   518   548 I ActivityManager: Start proc 3904:com.google.android.rkpdapp/u0a187 for broadcast {com.google.android.rkpdapp/com.android.rkpdapp.BootReceiver}
+12-07 07:01:04.700   518   548 W ActivityManager: Slow operation: 129ms so far, now at startProcess: starting to update pids map
+12-07 07:01:04.701   518   548 W ActivityManager: Slow operation: 130ms so far, now at startProcess: done updating pids map
+12-07 07:01:05.466   518  2473 W ActivityManager: Unable to start service Intent { act=android.intent.action.QUICKSTEP_SERVICE pkg=com.google.android.apps.nexuslauncher } U=0: not found
+12-07 07:01:05.469   518  2250 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10187. pid: 3904
+12-07 07:01:05.506   518   548 I ActivityManager: Start proc 3949:com.google.android.settings.intelligence/u0a118 for broadcast {com.google.android.settings.intelligence/com.google.android.settings.intelligence.modules.battery.impl.usage.BootBroadcastReceiver}
+--------- beginning of crash
+12-07 07:01:05.532   846   846 E AndroidRuntime: FATAL EXCEPTION: main
+12-07 07:01:05.532   846   846 E AndroidRuntime: Process: com.android.systemui, PID: 846
+12-07 07:01:05.532   846   846 E AndroidRuntime: java.lang.RuntimeException: Error receiving broadcast Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x5000010 (has extras) } in com.android.systemui.recents.OverviewProxyService$2@f085da5
+12-07 07:01:05.532   846   846 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1810)
+12-07 07:01:05.532   846   846 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.$r8$lambda$gDuJqgxY6Zb-ifyeubKeivTLAwk(Unknown Source:0)
+12-07 07:01:05.532   846   846 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0.run(Unknown Source:2)
+12-07 07:01:05.532   846   846 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:958)
+12-07 07:01:05.532   846   846 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-07 07:01:05.532   846   846 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-07 07:01:05.532   846   846 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:294)
+12-07 07:01:05.532   846   846 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-07 07:01:05.532   846   846 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-07 07:01:05.532   846   846 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-07 07:01:05.532   846   846 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+12-07 07:01:05.532   846   846 E AndroidRuntime: Caused by: java.lang.NullPointerException: Attempt to read from field 'android.content.pm.ServiceInfo android.content.pm.ResolveInfo.serviceInfo' on a null object reference in method 'void com.android.systemui.recents.OverviewProxyService$2.onReceive(android.content.Context, android.content.Intent)'
+12-07 07:01:05.532   846   846 E AndroidRuntime: 	at com.android.systemui.recents.OverviewProxyService$2.onReceive(go/retraceme 19693c2b0a8439b7183751b64d60893829dbf56dc1e08e0669fc0cfc55754948:44)
+12-07 07:01:05.532   846   846 E AndroidRuntime: 	at android.app.LoadedApk$ReceiverDispatcher$Args.lambda$getRunnable$0(LoadedApk.java:1802)
+12-07 07:01:05.532   846   846 E AndroidRuntime: 	... 10 more
+12-07 07:01:05.625   518   547 I ActivityManager: com.google.android.packageinstaller is exempt from freezer
+12-07 07:01:05.694   518   548 W ActivityManager: Slow operation: 69ms so far, now at startProcess: returned from zygote!
+12-07 07:01:05.698   518   548 W ActivityManager: Slow operation: 73ms so far, now at startProcess: done updating battery stats
+12-07 07:01:05.698   518   548 W ActivityManager: Slow operation: 74ms so far, now at startProcess: building log message
+12-07 07:01:05.698   518   548 I ActivityManager: Start proc 3990:com.google.android.packageinstaller/u0a94 for broadcast {com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver}
+12-07 07:01:05.698   518   548 W ActivityManager: Slow operation: 74ms so far, now at startProcess: starting to update pids map
+12-07 07:01:05.699   518   548 W ActivityManager: Slow operation: 74ms so far, now at startProcess: done updating pids map
+12-07 07:01:05.985   518  2473 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10118. pid: 3949
+12-07 07:01:06.014   518  2250 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10143. pid: 3791
+12-07 07:01:06.036   518   571 I ActivityManager: Killing 3949:com.google.android.settings.intelligence/u0a118 (adj 0): change com.google.android.settings.intelligence
+12-07 07:01:06.046   518  1755 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10094. pid: 3990
+12-07 07:01:07.563   518  2252 I ActivityManager: Process com.android.systemui (pid 846) has died: pers PER 
+12-07 07:01:07.585   518  2252 W ActivityManager: Scheduling restart of crashed service com.android.systemui/.wallpapers.ImageWallpaper in 0ms for persistent
+12-07 07:01:07.585   518  2252 W ActivityManager: Scheduling restart of crashed service com.android.systemui/.keyguard.KeyguardService in 0ms for persistent
+12-07 07:01:07.585   518  2252 W ActivityManager: Scheduling restart of crashed service com.android.systemui/.SystemUIService in 0ms for persistent
+12-07 07:01:07.585   518  2252 W ActivityManager: Scheduling restart of crashed service com.android.systemui/.dump.SystemUIAuxiliaryDumpService in 0ms for persistent
+12-07 07:01:07.591   518  2252 W ActivityManager: Re-adding persistent process ProcessRecord{c357860 846:com.android.systemui/u0a167}
+12-07 07:01:07.660   518   538 W ActivityManager: setHasOverlayUi called on unknown pid: 846
+12-07 07:01:07.660   518   548 W ActivityManager: Slow operation: 69ms so far, now at startProcess: done updating battery stats
+12-07 07:01:07.661   518   548 W ActivityManager: Slow operation: 69ms so far, now at startProcess: building log message
+12-07 07:01:07.661   518   548 I ActivityManager: Start proc 4098:com.android.systemui/u0a167 for restart com.android.systemui
+12-07 07:01:07.661   518   548 W ActivityManager: Slow operation: 69ms so far, now at startProcess: starting to update pids map
+12-07 07:01:07.661   518   548 W ActivityManager: Slow operation: 69ms so far, now at startProcess: done updating pids map
+12-07 07:01:07.664   518  2250 I ActivityManager: Force stopping com.michi635.slicer appid=10192 user=0: start instr
+12-07 07:01:07.685   518   835 W ActivityManager: finishReceiver: no app for android.os.BinderProxy@4a600b8
+12-07 07:01:07.715   518   548 I ActivityManager: Start proc 4102:com.michi635.slicer/u0a192 for added application com.michi635.slicer
+12-07 07:01:08.041   518   548 I ActivityManager: Start proc 4142:com.google.android.settings.intelligence/u0a118 for broadcast {com.google.android.settings.intelligence/com.google.android.settings.intelligence.modules.contextualcards.impl.JobBootBroadcastReceiver}
+--------- beginning of main
+12-07 07:01:08.398  3095  3142 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-07 07:01:08.401  3095  3142 W libc    : Access denied finding property "service.adb.tls.port"
+12-07 07:01:08.745   518   835 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.home.service.START pkg=com.google.android.gms } U=0: not found
+12-07 07:01:08.771   518   835 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@5047024
+12-07 07:01:08.796   518  2783 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10118. pid: 4142
+12-07 07:01:09.109  1071  1100 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-07 07:01:09.122  1071  1100 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-07 07:01:09.284  1509  3868 W libc    : Access denied finding property "ro.hardware.chipname"
+12-07 07:01:09.424   518   535 I ActivityManager: Finished processing BOOT_COMPLETED for u0
+12-07 07:01:09.690  1071  1100 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-07 07:01:09.937   518  2673 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10167. pid: 4098
+12-07 07:01:10.259   518  1267 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10192. pid: 4102
+12-07 07:01:11.207   518  1267 W ActivityManager: Receiver with filter android.content.IntentFilter@390a188 already registered for pid 4098, callerPackage is com.android.systemui
+12-07 07:01:11.881  3095  3142 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-07 07:01:11.885  3095  3142 W libc    : Access denied finding property "service.adb.tls.port"
+12-07 07:01:12.199   518   518 W ActivityManager: Unable to start service Intent { act=android.service.notification.NotificationListenerService cmp=com.google.android.apps.nexuslauncher/com.android.launcher3.notification.NotificationListener } U=0: not found
+12-07 07:01:14.155   518   548 I ActivityManager: Start proc 4508:com.google.android.googlequicksearchbox/u0a132 for broadcast {com.google.android.googlequicksearchbox/com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver}
+12-07 07:01:15.324   518   835 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10132. pid: 4508
+12-07 07:01:15.579  3095  3122 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-07 07:01:15.605  3095  3122 W libc    : Access denied finding property "service.adb.tls.port"
+12-07 07:01:17.320   518  2673 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-07 07:01:17.530  3095  3124 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-07 07:01:17.541  3095  3124 W libc    : Access denied finding property "service.adb.tls.port"
+12-07 07:01:18.397  4102  4343 I AppTest : Layout: phone, Bildschirm 1080x2209, 411 dp breit
+12-07 07:01:18.397  4102  4343 I AppTest : == Start: Profile laden
+12-07 07:01:18.558   518  1811 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-07 07:01:18.800  4102  4343 I AppTest :      Speicher: maps 2181 (anon=198, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=41) · RSS 252 MB · virt 14791 MB · Java 8 MB
+12-07 07:01:21.025  4102  4343 I AppTest : ok   Profile geladen (Anycubic Kobra S1 0.4 nozzle)
+12-07 07:01:21.032  4102  4343 I AppTest : ok   Drei Drucker ([Kobra S1 · 0,4 mm, Kobra 3 Max · 0,4 mm, Kobra 3 Max · 0,6 mm, Kobra 3 Max · 0,8 mm, Kobra X · 0,4 mm])
+12-07 07:01:21.122  1509  4597 W libc    : Access denied finding property "ro.hardware.chipname"
+12-07 07:01:21.906  3095  3122 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-07 07:01:21.915  3095  3122 W libc    : Access denied finding property "service.adb.tls.port"
+12-07 07:01:22.517  4102  4343 I AppTest : == Einstellungen: Drucker wechseln
+12-07 07:01:22.723  4102  4343 I AppTest :      Speicher: maps 2201 (anon=203, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=42) · RSS 264 MB · virt 14803 MB · Java 9 MB
+12-07 07:01:24.379  3095  3124 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-07 07:01:24.379  3095  3124 W libc    : Access denied finding property "service.adb.tls.port"
+12-07 07:01:24.817  3095  3124 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-07 07:01:24.817  3095  3124 W libc    : Access denied finding property "service.adb.tls.port"
+12-07 07:01:25.981  1071  1100 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-07 07:01:25.983  1071  1100 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-07 07:01:26.255  1071  1100 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-07 07:01:26.346  1071  1100 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-07 07:01:26.845   518   548 W ActivityManager: Slow operation: 71ms so far, now at startProcess: returned from zygote!
+12-07 07:01:26.897   518   548 W ActivityManager: Slow operation: 124ms so far, now at startProcess: done updating battery stats
+12-07 07:01:26.897   518   548 W ActivityManager: Slow operation: 124ms so far, now at startProcess: building log message
+12-07 07:01:26.898   518   548 I ActivityManager: Start proc 4798:com.android.emergency/u0a166 for content provider {com.android.emergency/com.android.emergency.EmergencySearchIndexablesProvider}
+12-07 07:01:26.898   518   548 W ActivityManager: Slow operation: 124ms so far, now at startProcess: starting to update pids map
+12-07 07:01:26.898   518   548 W ActivityManager: Slow operation: 124ms so far, now at startProcess: done updating pids map
+12-07 07:01:26.980   518   548 W ActivityManager: Slow operation: 125ms so far, now at startProcess: returned from zygote!
+12-07 07:01:26.980   518   548 W ActivityManager: Slow operation: 125ms so far, now at startProcess: done updating battery stats
+12-07 07:01:26.980   518   548 W ActivityManager: Slow operation: 125ms so far, now at startProcess: building log message
+12-07 07:01:26.980   518   548 I ActivityManager: Start proc 4804:com.google.android.healthconnect.controller/u0a183 for content provider {com.google.android.healthconnect.controller/com.android.healthconnect.controller.searchindexables.HealthConnectSearchIndexablesProvider}
+12-07 07:01:26.980   518   548 W ActivityManager: Slow operation: 125ms so far, now at startProcess: starting to update pids map
+12-07 07:01:26.980   518   548 W ActivityManager: Slow operation: 125ms so far, now at startProcess: done updating pids map
+12-07 07:01:26.980   518   548 W ActivityManager: Slow operation: 95ms so far, now at startProcess: asking zygote to start proc
+12-07 07:01:27.013   518   548 W ActivityManager: Slow operation: 128ms so far, now at startProcess: returned from zygote!
+12-07 07:01:27.013   518   548 W ActivityManager: Slow operation: 128ms so far, now at startProcess: done updating battery stats
+12-07 07:01:27.013   518   548 W ActivityManager: Slow operation: 128ms so far, now at startProcess: building log message
+12-07 07:01:27.013   518   548 I ActivityManager: Start proc 4826:com.google.android.apps.messaging/u0a130 for content provider {com.google.android.apps.messaging/com.google.android.apps.messaging.settings.search.MessagesSearchIndexablesProvider}
+12-07 07:01:27.013   518   548 W ActivityManager: Slow operation: 128ms so far, now at startProcess: starting to update pids map
+12-07 07:01:27.013   518   548 W ActivityManager: Slow operation: 128ms so far, now at startProcess: done updating pids map
+12-07 07:01:27.013   518   548 W ActivityManager: Slow operation: 114ms so far, now at startProcess: asking zygote to start proc
+12-07 07:01:27.055   518   548 W ActivityManager: Slow operation: 157ms so far, now at startProcess: returned from zygote!
+12-07 07:01:27.056   518   548 W ActivityManager: Slow operation: 157ms so far, now at startProcess: done updating battery stats
+12-07 07:01:27.056   518   548 W ActivityManager: Slow operation: 157ms so far, now at startProcess: building log message
+12-07 07:01:27.056   518   548 I ActivityManager: Start proc 4850:com.google.android.gms.ui/u0a131 for content provider {com.google.android.gms/com.google.android.gms.accountsettings.content.SettingsSearchContentProvider}
+12-07 07:01:27.056   518   548 W ActivityManager: Slow operation: 157ms so far, now at startProcess: starting to update pids map
+12-07 07:01:27.056   518   548 W ActivityManager: Slow operation: 158ms so far, now at startProcess: done updating pids map
+12-07 07:01:27.056   518   548 W ActivityManager: Slow operation: 151ms so far, now at startProcess: asking zygote to start proc
+12-07 07:01:27.101   518   548 W ActivityManager: Slow operation: 195ms so far, now at startProcess: returned from zygote!
+12-07 07:01:27.101   518   548 W ActivityManager: Slow operation: 195ms so far, now at startProcess: done updating battery stats
+12-07 07:01:27.101   518   548 W ActivityManager: Slow operation: 195ms so far, now at startProcess: building log message
+12-07 07:01:27.101   518   548 I ActivityManager: Start proc 4860:com.google.android.marvin.talkback/u0a138 for content provider {com.google.android.marvin.talkback/com.google.android.accessibility.talkback.preference.search.TalkBackSearchIndexablesProvider}
+12-07 07:01:27.101   518   548 W ActivityManager: Slow operation: 195ms so far, now at startProcess: starting to update pids map
+12-07 07:01:27.101   518   548 W ActivityManager: Slow operation: 195ms so far, now at startProcess: done updating pids map
+12-07 07:01:27.131   518  1919 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10166. pid: 4798
+12-07 07:01:27.158   518  1919 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10183. pid: 4804
+12-07 07:01:27.240   518   595 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10130. pid: 4826
+12-07 07:01:27.725   518  1755 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10131. pid: 4850
+12-07 07:01:27.728   518   532 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10138. pid: 4860
+12-07 07:01:28.120   518  1811 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.apps.messaging; callingUid: 10130; uidState: HOME; uidBFSL: n/a; intent: Intent { cmp=com.google.android.apps.messaging/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_FGS_PERMISSION; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-07 07:01:28.132   518  1919 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.google.android.apps.messaging/com.google.apps.tiktok.concurrent.InternalForegroundService
+12-07 07:01:28.424  3095  3122 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-07 07:01:28.424  3095  3122 W libc    : Access denied finding property "service.adb.tls.port"
+12-07 07:01:29.625  4102  4343 I AppTest : ok   Kobra X gewählt (Anycubic Kobra X 0.4 nozzle)
+12-07 07:01:29.627  4102  4343 I AppTest : ok   Kobra X Platte 260 mm (260.0)
+12-07 07:01:29.627  4102  4343 I AppTest : ok   Kobra X Qualität 0,20 Standard (0.20mm Standard @Anycubic Kobra X)
+12-07 07:01:29.627  4102  4343 I AppTest : ok   Kobra X hat 16 Qualitäten (16)
+12-07 07:01:29.861   518   531 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.googlequicksearchbox; callingUid: 10132; uidState: BFGS; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.googlequicksearchbox/com.google.android.libraries.mdi.download.foreground.sting.ForegroundDownloadService (has extras) }; code:ACTIVITY_STARTER; tempAllowListReason:<null>; targetSdkVersion:31; callerTargetSdkVersion:31; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-07 07:01:30.131   518  1267 E ActivityManager: Cannot find package for uid: 1013
+12-07 07:01:31.787  3095  3124 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-07 07:01:31.791  3095  3124 W libc    : Access denied finding property "service.adb.tls.port"
+12-07 07:01:34.167  4102  4343 I AppTest : ok   Kobra 3 Max gewählt (Anycubic Kobra 3 Max 0.4 nozzle)
+12-07 07:01:35.627  1071  1098 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-07 07:01:36.227  1071  1098 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-07 07:01:36.245  1071  1098 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-07 07:01:37.603  4102  4343 I AppTest : ok   Kobra S1 gewählt (Anycubic Kobra S1 0.4 nozzle)
+12-07 07:01:37.603  4102  4343 I AppTest : ok   S1 hat 15 Qualitäten (15)
+12-07 07:01:37.604  4102  4343 I AppTest : == Platte: Benchy und Orca-Würfel laden
+12-07 07:01:37.933  4102  4343 I AppTest :      Speicher: maps 2238 (anon=209, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=46) · RSS 260 MB · virt 14797 MB · Java 10 MB
+12-07 07:01:43.591  3095  3122 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-07 07:01:43.592  3095  3122 W libc    : Access denied finding property "service.adb.tls.port"
+12-07 07:01:46.013  4102  4343 I AppTest : ok   Zwei Objekte geladen ([3DBenchy, OrcaCube_v2])
+12-07 07:01:46.013  4102  4343 I AppTest : ok   Benchy-Maße 60 × 31 × 48 mm (60.001007 × 31.003998 × 48.0)
+12-07 07:01:46.014  4102  4343 I AppTest : ok   Benchy 225154 Dreiecke (225154)
+12-07 07:01:47.061  4102  4343 I AppTest : == Platte: 3D-Ansicht und Draufsicht
+12-07 07:01:47.167  4102  4343 I AppTest :      Speicher: maps 2246 (anon=217, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=46) · RSS 290 MB · virt 14816 MB · Java 32 MB
+12-07 07:01:47.707  4102  4343 I AppTest : ok   3D-Ansicht da
+12-07 07:01:50.018  4102  4343 I AppTest : ok   3D-Kamera bereit
+12-07 07:01:50.745  4102  4343 I AppTest : ok   3D: Würfel per Antippen ausgewählt (OrcaCube_v2)
+12-07 07:01:51.319   518   548 I ActivityManager: Start proc 5127:com.google.android.apps.messaging:rcs/u0a130 for service {com.google.android.apps.messaging/com.google.android.ims.service.JibeService}
+12-07 07:01:51.496   518  2273 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10130. pid: 5127
+12-07 07:01:51.870  3095  3850 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-07 07:01:51.870  3095  3850 W libc    : Access denied finding property "service.adb.tls.port"
+12-07 07:01:52.098  4102  4343 I AppTest : ok   3D: Würfel nach rechts gezogen (38.5 mm)
+12-07 07:01:52.098  4102  4343 I AppTest : ok   3D: Ziehen am Objekt dreht die Ansicht nicht
+12-07 07:01:53.704  4102  4343 I AppTest : ok   3D: Tippen daneben hebt Auswahl auf
+12-07 07:01:54.144  4102  4343 I AppTest : ok   3D: Drehen verschiebt nichts
+12-07 07:01:54.986  4102  4343 I AppTest : ok   Draufsicht da
+12-07 07:01:54.987  4102  4343 I AppTest : == Platte: Objekt antippen und verschieben
+12-07 07:01:55.126  4102  4343 I AppTest :      Speicher: maps 2264 (anon=224, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=46) · RSS 308 MB · virt 14834 MB · Java 36 MB
+12-07 07:01:55.891  4102  4343 I AppTest : ok   Würfel ausgewählt (OrcaCube_v2)
+12-07 07:01:56.542  4102  4343 I AppTest : ok   Würfel nach rechts gezogen (31.0 mm)
+12-07 07:01:57.282   518   548 I ActivityManager: Start proc 5273:com.google.android.webview/u0a134 for broadcast {com.google.android.webview/com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver}
+12-07 07:01:57.437   518  1107 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10134. pid: 5273
+12-07 07:01:57.622  4102  4343 I AppTest : == Objekt-Werkzeuge: drehen, kippen, skalieren, Mitte, kopieren, löschen
+12-07 07:01:57.693  4102  4343 I AppTest :      Speicher: maps 2263 (anon=224, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=46) · RSS 297 MB · virt 14823 MB · Java 35 MB
+12-07 07:01:58.189   518  1267 W ActivityManager: Unable to start service Intent { act=android.settings.hats.START_SERVICE pkg=com.google.android.settings.intelligence (has extras) } U=0: not found
+12-07 07:01:58.222  1071  1096 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-07 07:01:58.224  1071  1096 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-07 07:01:58.233   518   571 E ActivityManager: Unable to freeze binder for 4142: -11
+12-07 07:01:58.233   518   571 I ActivityManager: Killing 4142:com.google.android.settings.intelligence/u0a118 (adj 0): change com.google.android.settings.intelligence
+12-07 07:01:58.253   518   571 W ActivityManager: Scheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.RoutinesJobIntentService in 1000ms for connection
+12-07 07:01:58.253   518   571 W ActivityManager: Scheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.PruneDatabaseJobService in 11000ms for connection
+12-07 07:01:58.253   518   571 W ActivityManager: Scheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.ComputeNewInferencesJobService in 21000ms for connection
+12-07 07:01:58.447  1071  1096 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-07 07:01:58.582  1071  1096 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-07 07:01:58.589  1071  1416 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-07 07:01:58.624  4102  4343 I AppTest : ok   ↺ 90° (Rotation(x=0.0, y=0.0, z=90.0))
+12-07 07:01:58.783  1071  1416 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-07 07:01:58.803  1071  1416 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-07 07:01:58.819  1071  1096 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-07 07:01:58.921  1071  1096 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-07 07:01:59.110  1071  1416 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-07 07:01:59.131  1071  1416 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-07 07:01:59.205  4102  4343 I AppTest : ok   ↻ 90° (Rotation(x=0.0, y=0.0, z=0.0))
+12-07 07:01:59.337  1071  1416 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-07 07:01:59.774  4102  4343 I AppTest : ok   ↺ 15° (Rotation(x=0.0, y=0.0, z=15.0))
+12-07 07:02:00.153  1071  1416 W libc    : Access denied finding property "ro.vendor.aware_available"
+12-07 07:02:00.231  4102  4343 I AppTest : ok   Kippen X (Rotation(x=90.0, y=0.0, z=15.0))
+12-07 07:02:00.715   518  2259 W ActivityManager: Unable to start service Intent { act=com.google.android.play.core.splitinstall.BIND_SPLIT_INSTALL_SERVICE pkg=com.android.vending } U=0: not found
+12-07 07:02:00.746  4102  4343 I AppTest : ok   Kippen Y (Rotation(x=90.0, y=90.0, z=15.0))
+12-07 07:02:02.473  4102  4343 I AppTest : ok   Drehung zurück (Rotation(x=0.0, y=0.0, z=0.0))
+12-07 07:02:02.659   518   532 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.inputmethod.latin; callingUid: 10142; uidState: IMPB; uidBFSL: n/a; intent: Intent { cmp=com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksForegroundTaskService }; code:CURRENT_INPUT_METHOD; tempAllowListReason:<null>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-07 07:02:02.732   518   939 W ActivityManager: Foreground service started from background can not have location/camera/microphone access: service com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksForegroundTaskService
+12-07 07:02:03.056  4102  4343 I AppTest : ok   + 10 % (1.1)
+12-07 07:02:03.272  3095  3850 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-07 07:02:03.277  3095  3850 W libc    : Access denied finding property "service.adb.tls.port"
+12-07 07:02:03.621  4102  4343 I AppTest : ok   − 10 % (1.0)
+12-07 07:02:04.341   518   532 I ActivityManager: Process com.google.android.gms (pid 1509) has died: fg  FGS 
+12-07 07:02:04.349   518   532 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.GmsApiService in 24904ms for connection
+12-07 07:02:04.349   518   532 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.GmsIntentOperationService in 34904ms for start-requested
+12-07 07:02:04.349   518   532 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.GmsBoundBrokerService in 44904ms for connection
+12-07 07:02:04.349   518   532 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.container.ExternalFileApkService in 54904ms for start-requested
+12-07 07:02:04.349   518   532 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.nearby.exposurenotification.WakeUpService in 64904ms for connection
+12-07 07:02:04.349   518   532 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.icing.service.IndexService in 74904ms for connection
+12-07 07:02:04.349   518   532 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.icing.service.AppIndexingService in 84904ms for connection
+12-07 07:02:04.595   518   835 I ActivityManager: Process com.google.android.gms.persistent (pid 1441) has died: fg  FGS 
+12-07 07:02:04.598   518   835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.nearby.exposurenotification.service.ExposureNotificationInternalService in 64655ms for start-requested
+12-07 07:02:04.598   518   835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentApiService in 74655ms for connection
+12-07 07:02:04.598   518   835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.thunderbird.EmergencyPersistentService in 84655ms for start-requested
+12-07 07:02:04.598   518   835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentDirectBootAwareApiService in 94655ms for connection
+12-07 07:02:04.598   518   835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.auth.setup.devicesignals.LockScreenService in 104655ms for start-requested
+12-07 07:02:04.598   518   835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.contextmanager.service.ContextManagerService in 114655ms for start-requested
+12-07 07:02:04.598   518   835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.gcm.nts.SchedulerService in 124655ms for start-requested
+12-07 07:02:04.598   518   835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.auth.GetToken in 134654ms for connection
+12-07 07:02:04.598   518   835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentIntentOperationService in 144654ms for start-requested
+12-07 07:02:04.598   518   835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.gcm.GcmService in 154654ms for start-requested
+12-07 07:02:04.599   518   835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.nearby.exposurenotification.service.ExposureMatchingService in 164654ms for start-requested
+12-07 07:02:04.599   518   835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.location.persistent.LocationPersistentService in 174654ms for start-requested
+12-07 07:02:04.599   518   835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.location.geocode.GeocodeService in 184654ms for connection
+12-07 07:02:04.599   518   835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.nearby.sharing.ReceiveSurfaceService in 194654ms for start-requested
+12-07 07:02:04.599   518   835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.deviceconnection.service.DeviceConnectionWatcherService in 204654ms for start-requested
+12-07 07:02:04.599   518   835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.GoogleLocationManagerService in 214654ms for start-requested
+12-07 07:02:04.599   518   835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.server.GoogleLocationService in 224654ms for start-requested
+12-07 07:02:04.599   518   835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.clearcut.debug.ClearcutDebugDumpService in 234654ms for start-requested
+12-07 07:02:04.600   518   835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.auth.account.authenticator.GoogleAccountAuthenticatorService in 244653ms for connection
+12-07 07:02:04.600   518   835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.common.stats.GmsCoreStatsService in 254653ms for start-requested
+12-07 07:02:04.600   518   835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.network.NetworkLocationService in 264653ms for connection
+12-07 07:02:04.600   518   835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.server.HardwareArProviderService in 274653ms for connection
+12-07 07:02:04.600   518   835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentBoundBrokerService in 284653ms for connection
+12-07 07:02:04.600   518   835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.geotimezone.GeoTimeZoneService in 294653ms for connection
+12-07 07:02:04.600   518   835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/com.google.android.location.fused.FusedLocationService in 304653ms for connection
+12-07 07:02:04.600   518   835 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.nearby.messages.service.NearbyMessagesService in 314652ms for start-requested
+12-07 07:02:04.656   518   548 W ActivityManager: Slow operation: 51ms so far, now at startProcess: returned from zygote!
+12-07 07:02:04.666   518   548 W ActivityManager: Slow operation: 60ms so far, now at startProcess: done updating battery stats
+12-07 07:02:04.666   518   548 W ActivityManager: Slow operation: 61ms so far, now at startProcess: building log message
+12-07 07:02:04.667   518   548 I ActivityManager: Start proc 5418:com.google.android.gms.persistent/u0a131 for content provider {com.google.android.gms/com.google.android.gms.chimera.container.GmsModuleProvider}
+12-07 07:02:04.667   518   548 W ActivityManager: Slow operation: 61ms so far, now at startProcess: starting to update pids map
+12-07 07:02:04.667   518   548 W ActivityManager: Slow operation: 61ms so far, now at startProcess: done updating pids map
+12-07 07:02:04.696   518   548 I ActivityManager: Start proc 5420:com.google.android.gms/u0a131 for content provider {com.google.android.gms/com.google.android.gms.people.service.galprovider.PeopleGalProvider}
+12-07 07:02:04.872   518   547 W ActivityManager: Rescheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.PruneDatabaseJobService in 0ms for other
+12-07 07:02:04.872   518   547 W ActivityManager: Rescheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.ComputeNewInferencesJobService in 0ms for other
+12-07 07:02:04.872   518   547 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.chimera.GmsApiService in 477ms for other
+12-07 07:02:04.872   518   547 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.chimera.GmsIntentOperationService in 10477ms for other
+12-07 07:02:04.872   518   547 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.chimera.GmsBoundBrokerService in 20477ms for other
+12-07 07:02:04.872   518   547 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.chimera.container.ExternalFileApkService in 30477ms for other
+12-07 07:02:04.872   518   547 W ActivityManager: Rescheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.PruneDatabaseJobService in 0ms for other
+12-07 07:02:04.872   518   547 W ActivityManager: Rescheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.ComputeNewInferencesJobService in 0ms for other
+12-07 07:02:04.872   518   547 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.chimera.GmsApiService in 476ms for other
+12-07 07:02:04.872   518   547 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.chimera.GmsIntentOperationService in 10476ms for other
+12-07 07:02:04.872   518   547 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.chimera.GmsBoundBrokerService in 20476ms for other
+12-07 07:02:04.872   518   547 W ActivityManager: Rescheduling restart of crashed service com.google.android.gms/.chimera.container.ExternalFileApkService in 30476ms for other
+12-07 07:02:04.879  4102  4343 I AppTest : ok   100 % (1.0)
+12-07 07:02:04.918   518   548 I ActivityManager: Start proc 5450:com.google.android.settings.intelligence/u0a118 for service {com.google.android.settings.intelligence/com.google.android.settings.intelligence.modules.routines.impl.PruneDatabaseJobService}
+12-07 07:02:05.293   518  2672 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10118. pid: 5450
+12-07 07:02:05.444  4102  4343 I AppTest : ok   Mitte
+12-07 07:02:05.466   518  2255 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10131. pid: 5418
+12-07 07:02:05.474   518  2255 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10131. pid: 5420
+12-07 07:02:07.705   518   616 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.drive.ApiService.RESET_AFTER_BOOT flg=0x4 cmp=com.google.android.gms/.drive.api.ApiService (has extras) } U=0: not found
+12-07 07:02:08.062   518  2254 I ActivityManager: Process com.google.android.gms.ui (pid 4850) has died: fg  SVC 
+12-07 07:02:08.063   518  2254 W ActivityManager: Scheduling restart of crashed service com.google.android.gms/.chimera.UiIntentOperationService in 1000ms for start-requested
+12-07 07:02:09.255   518   548 I ActivityManager: Start proc 5676:com.google.android.gms.ui/u0a131 for service {com.google.android.gms/com.google.android.gms.chimera.UiIntentOperationService}
+12-07 07:02:09.797   518  2784 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10131. pid: 5676
+12-07 07:02:10.753  4102  4343 I AppTest : ok   Kopieren: drei Objekte (3)
+12-07 07:02:10.753  4102  4343 I AppTest : ok   Kopie ausgewählt
+12-07 07:02:11.125   518  2258 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.home.service.START pkg=com.google.android.gms } U=0: not found
+12-07 07:02:11.125   518  2669 W ActivityManager: Unbind failed: could not find connection for android.os.BinderProxy@63b3dc4
+12-07 07:02:11.328  4102  4343 I AppTest : ok   Entfernen: zwei Objekte ([3DBenchy, OrcaCube_v2])
+12-07 07:02:11.950  3095  4781 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-07 07:02:11.955  3095  4781 W libc    : Access denied finding property "service.adb.tls.port"
+12-07 07:02:12.373  4102  4343 I AppTest : ok   Schließen hebt Auswahl auf
+12-07 07:02:12.374  4102  4343 I AppTest : == Anordnen
+12-07 07:02:12.490  4102  4343 I AppTest :      Speicher: maps 2280 (anon=227, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=46) · RSS 268 MB · virt 14812 MB · Java 15 MB
+12-07 07:02:16.692  4102  4343 I AppTest : ok   Abstand ≥ 12 mm (22.0 mm)
+12-07 07:02:16.702  4102  4343 I AppTest : ok   Beide auf der Platte
+12-07 07:02:16.710  4102  4343 I AppTest : ok   Gruppe mittig (125.0 / 125.0)
+12-07 07:02:17.788  4102  4343 I AppTest : == Einstellungen: Qualität
+12-07 07:02:17.843  4102  4343 I AppTest :      Speicher: maps 2281 (anon=227, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=46) · RSS 277 MB · virt 14821 MB · Java 14 MB
+12-07 07:02:21.849  4102  4343 I AppTest : ok   Qualität Schöne Oberfläche (0.16mm Schöne Oberfläche @Anycubic Kobra S1 0.4 nozzle)
+12-07 07:02:21.849  4102  4343 I AppTest : ok   Schichthöhe folgt Profil (0,16) (0.16)
+12-07 07:02:23.597  3095  3124 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-07 07:02:23.612  3095  3124 W libc    : Access denied finding property "service.adb.tls.port"
+12-07 07:02:24.207  5420  5827 W libc    : Access denied finding property "ro.hardware.chipname"
+12-07 07:02:25.285  4102  4343 I AppTest : ok   Qualität 0,20 Standard (0.20mm Standard @Anycubic Kobra S1 0.4 nozzle)
+12-07 07:02:25.286  4102  4343 I AppTest : == Einstellungen: Schichthöhe und erste Schicht
+12-07 07:02:25.415  4102  4343 I AppTest :      Speicher: maps 2293 (anon=230, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=47) · RSS 273 MB · virt 14814 MB · Java 17 MB
+12-07 07:02:25.966  4102  4343 I AppTest : ok   Schichthöhe + (0.22)
+12-07 07:02:26.349  3095  3124 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-07 07:02:26.349  3095  3124 W libc    : Access denied finding property "service.adb.tls.port"
+12-07 07:02:27.005  4102  4343 I AppTest : ok   Schichthöhe − (0.18)
+12-07 07:02:27.453  4102  4343 I AppTest : ok   Schichthöhe zurück
+12-07 07:02:27.751   518   616 W ActivityManager: Unable to start service Intent { act=com.google.android.gms.drive.ApiService.RESET_AFTER_BOOT flg=0x4 cmp=com.google.android.gms/.drive.api.ApiService (has extras) } U=0: not found
+12-07 07:02:27.962  4102  4343 I AppTest : ok   Erste Schicht + (0.22)
+12-07 07:02:28.388  4102  4343 I AppTest : ok   Erste Schicht zurück
+12-07 07:02:29.442  4102  4343 I AppTest : == Einstellungen: Filamente und ACE-Slots
+12-07 07:02:29.496  4102  4343 I AppTest :      Speicher: maps 2300 (anon=230, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:dalvik-large=47) · RSS 287 MB · virt 14824 MB · Java 22 MB
+12-07 07:02:30.457  4102  4343 I AppTest : ok   Drei Slots (3)
+12-07 07:02:31.967  4102  4343 I AppTest : ok   Slot 2 rot (#D32F2F)
+12-07 07:02:33.707  4102  4343 I AppTest : ok   Slot 3 blau (#1976D2)
+12-07 07:02:35.699   133   133 I lowmemorykiller: lmkd data connection established
+12-07 07:02:35.734   133   133 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-07 07:02:35.734   133   133 I lowmemorykiller: Properties reinitilized
+12-07 07:02:35.735  6050  6050 I lowmemorykiller: lmkd updated properties successfully
+12-07 07:02:35.735   133   133 I lowmemorykiller: lmkd data connection dropped
+12-07 07:02:35.735   133   133 I lowmemorykiller: closing lmkd data connection
+12-07 07:02:37.716  4102  4343 I AppTest : ok   Slot 3 Bambu PLA Basic (Bambu PLA Basic @System)
+12-07 07:02:40.422  4102  4343 I AppTest : ok   Slot 2 Extrudr PLA NX2 (Extrudr PLA NX2 Matt @System)
+12-07 07:02:42.362  4102  4343 I AppTest : ok   Slot 2 Anycubic PLA (Anycubic PLA @Anycubic Kobra S1 0.4 nozzle)
+12-07 07:02:43.413  4102  4343 I AppTest : == Einstellungen: Füllung, Wände, Stützen, Haftung, Spezial
+12-07 07:02:43.463  4102  4343 I AppTest :      Speicher: maps 2289 (anon=227, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=50) · RSS 286 MB · virt 14822 MB · Java 18 MB
+12-07 07:02:43.833  4102  4343 I AppTest : ok   Fülldichte 40 % (40%)
+12-07 07:02:45.473  4102  4343 I AppTest : ok   Füllmuster Gyroid (gyroid)
+12-07 07:02:46.037  4102  4343 I AppTest : ok   Füllung kombinieren umgeschaltet (1)
+12-07 07:02:46.619  4102  4343 I AppTest : ok   Wandlinien +1 (3)
+12-07 07:02:47.160  4102  4343 I AppTest : ok   Deckschichten +1 (6)
+12-07 07:02:47.709  4102  4343 I AppTest : ok   Bodenschichten +1 (4)
+12-07 07:02:48.379  4102  4343 I AppTest : ok   Stützen an
+12-07 07:02:49.814  4102  4343 I AppTest : ok   Stützart normal (normal(auto))
+12-07 07:02:51.204  4102  4343 I AppTest : ok   Stützmaterial Slot 2 (2)
+12-07 07:02:52.833  4102  4343 I AppTest : ok   Stützen aus
+12-07 07:02:54.077  4102  4343 I AppTest : ok   Brim aus (no_brim)
+12-07 07:02:54.596  4102  4343 I AppTest : ok   Skirt +1 (1)
+12-07 07:02:55.185  4102  4343 I AppTest : ok   Vasenmodus an
+12-07 07:02:55.190  4102  4343 I AppTest : ok   Vasenmodus-Hinweis
+12-07 07:02:55.701  4102  4343 I AppTest : ok   Vasenmodus aus
+12-07 07:02:56.289  4102  4343 I AppTest : ok   Dicke Brücken umgeschaltet
+12-07 07:02:57.635  4102  4343 I AppTest : ok   Brückenschicht alle (apply_to_all)
+12-07 07:02:59.151  4102  4343 I AppTest : ok   Fuzzy Skin außen (external)
+12-07 07:02:59.681  4102  4343 I AppTest : ok   Fuzzy-Stärke + (0.35)
+12-07 07:03:00.272  4102  4343 I AppTest : ok   Fuzzy-Punktabstand + (0.9)
+12-07 07:03:01.924  4102  4343 I AppTest : ok   Alle Einstellungen zurückgesetzt ([])
+12-07 07:03:01.924  4102  4343 I AppTest : == Einstellungen: Geschwindigkeit, Beschleunigung, Fluss, Qualität
+12-07 07:03:01.986  4102  4343 I AppTest :      Speicher: maps 2296 (anon=227, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=50) · RSS 276 MB · virt 14812 MB · Java 16 MB
+12-07 07:03:03.092  4102  4343 I AppTest : ok   Außenwand +5 mm/s (205)
+12-07 07:03:06.436  4102  4343 I AppTest : ok   Außenwand eingetippt: 45 mm/s (45)
+12-07 07:03:06.436  4102  4343 I AppTest : ok   Liste behält ihre Länge
+12-07 07:03:06.891  4102  4343 I AppTest : ok   Leerfahrt −10 (290)
+12-07 07:03:07.391  4102  4343 I AppTest : ok   Überhang-Verlangsamung umgeschaltet (0)
+12-07 07:03:07.400  4102  4343 I AppTest : ok   Hinweis „1 Wert“ oder mehr geändert
+12-07 07:03:08.759  5420  6189 W libc    : Access denied finding property "ro.hardware.chipname"
+12-07 07:03:09.024  3095  6191 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-07 07:03:09.024  3095  6191 W libc    : Access denied finding property "service.adb.tls.port"
+12-07 07:03:11.245  4102  4343 I AppTest : ok   Beschleunigung Außenwand −500 (4500)
+12-07 07:03:13.589  4102  4343 I AppTest : ok   Fluss gesamt −0,02 (0.98)
+12-07 07:03:14.022  4102  4343 I AppTest : ok   Fluss Deckfläche +0,01 (0.98)
+12-07 07:03:17.771  4102  4343 I AppTest : ok   Naht hinten (back)
+12-07 07:03:18.858  4102  4343 I AppTest : ok   Wandreihenfolge außen zuerst (outer wall/inner wall)
+12-07 07:03:20.163  4102  4343 I AppTest : ok   Wandgenerator klassisch (classic)
+12-07 07:03:24.387  4102  4343 I AppTest : ok   Glätten oberste Fläche (topmost)
+12-07 07:03:24.392  4102  4343 I AppTest : ok   Glätten-Einstellungen erscheinen
+12-07 07:03:24.839  4102  4343 I AppTest : ok   Fluss beim Glätten +1 % (10% → 11%)
+12-07 07:03:26.140  4102  4343 I AppTest : ok   Deckfläche konzentrisch (concentric)
+12-07 07:03:29.821  4102  4343 I AppTest : ok   Loch-Ausgleich +0,01 (0.01)
+12-07 07:03:31.586  4102  4343 I AppTest : ok   Linienbreite Außenwand + (0.43)
+12-07 07:03:33.501  4102  4343 I AppTest :      bleibt für Slicen 1: outer_wall_speed=45, print_flow_ratio=0.98, seam_position=back
+12-07 07:03:33.502  4102  4343 I AppTest : ok   Nur die drei Werte bleiben geändert ([outer_wall_speed, print_flow_ratio, seam_position])
+12-07 07:03:33.502  4102  4343 I AppTest : == Mehrfarbe: Orca-Würfel bemalen
+12-07 07:03:33.550  4102  4343 I AppTest :      Speicher: maps 2305 (anon=236, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=50) · RSS 291 MB · virt 14824 MB · Java 18 MB
+12-07 07:03:41.272  4102  4343 I AppTest : ok   Antippen färbt eine Fläche (Slot 2) (46 Dreiecke)
+12-07 07:03:43.306  4102  4343 I AppTest : ok   Nach Drehen zweite Fläche (Slot 3) (1241 Dreiecke)
+12-07 07:03:46.857  4102  4343 I AppTest : ok   Radierer + Dreieck entfernt genau eins (1287 → 1286)
+12-07 07:03:49.284  4102  4343 I AppTest : ok   Ganzes Objekt: Würfel Slot 3, Bemalung weg (3)
+12-07 07:03:51.074  4102  4343 I AppTest : ok   Ganzes Objekt: zurück auf Slot 1
+12-07 07:03:57.213  4102  4343 I AppTest : ok   Würfel bemalt in Rot und Blau (Rot 1287, Blau 34)
+12-07 07:03:58.254  4102  4343 I AppTest : == Mehrfarbe: Bemalung löschen und wiederholen
+12-07 07:03:58.297  4102  4343 I AppTest :      Speicher: maps 2326 (anon=246, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=51) · RSS 312 MB · virt 14846 MB · Java 31 MB
+12-07 07:03:58.813  4102  4343 I AppTest : ok   Bemalung gelöscht
+12-07 07:04:01.173  4102  4343 I AppTest : ok   Neu bemalt
+12-07 07:04:01.174  4102  4343 I AppTest : == Mehrfarbe: Farbwechsel nach Höhe (Dialog) und Hinweis
+12-07 07:04:01.221  4102  4343 I AppTest :      Speicher: maps 2330 (anon=246, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=51) · RSS 292 MB · virt 14831 MB · Java 21 MB
+12-07 07:04:05.497  4102  4343 I AppTest : ok   Farbwechsel bei 24 mm ([ColorChange(z=24.0, slot=2)])
+12-07 07:04:05.500  4102  4343 I AppTest : ok   Hinweis: nicht mit Bemalung kombinierbar
+12-07 07:04:06.000  4102  4343 I AppTest : ok   Farbwechsel entfernt
+12-07 07:04:06.001  4102  4343 I AppTest : == Profi: Pause und Einstellungen pro Objekt
+12-07 07:04:06.051  4102  4343 I AppTest :      Speicher: maps 2331 (anon=246, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=51) · RSS 308 MB · virt 14842 MB · Java 26 MB
+12-07 07:04:09.291  3095  6285 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-07 07:04:09.292  3095  6285 W libc    : Access denied finding property "service.adb.tls.port"
+12-07 07:04:09.546  3095  6286 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-07 07:04:09.546  3095  6286 W libc    : Access denied finding property "service.adb.tls.port"
+12-07 07:04:10.052  4102  4343 I AppTest : ok   Pause bei 12,5 mm ([12.5])
+12-07 07:04:10.872  4102  4343 I AppTest : ok   Benchy: eigene Wandlinien ({wall_loops=3})
+12-07 07:04:11.214  4102  4343 I AppTest : ok   Benchy: eigene Fülldichte 25 % ({wall_loops=3, sparse_infill_density=25%})
+12-07 07:04:12.592  4102  4343 I AppTest : ok   Benchy: eigenes Füllmuster
+12-07 07:04:12.593  4102  4343 I AppTest : ok   Platte unverändert
+12-07 07:04:14.096  4102  4343 I AppTest : ok   Benchy-Werte zurückgesetzt
+12-07 07:04:14.940  4102  4343 I AppTest : ok   Benchy: Werte für den Druck gesetzt ({wall_loops=3, sparse_infill_density=25%})
+12-07 07:04:14.940  4102  4343 I AppTest : == Slicen 1: bemalter Würfel + Benchy, Pause, eigene Werte
+12-07 07:04:14.983  4102  4343 I AppTest :      Speicher: maps 2328 (anon=242, [anon:dalvik-thread=60, [anon:.bss]=57, [anon:scudo:primary]=52) · RSS 322 MB · virt 14844 MB · Java 36 MB
+12-07 07:04:17.173  4102  4343 I AppTest : ok   Slicen-Knopf auf der Platte vorhanden (1)
+12-07 07:04:17.176  4102  4343 I AppTest :      Slicen-Knopf: SemanticsConfiguration@275c0eb{ mergeDescendants=true, OnClick : AccessibilityAction(label=null, action=Function0<java.lang.Boolean>), Focused : false, RequestFocus : AccessibilityAction(label=null, a
+12-07 07:04:17.760  4102  4343 I AppTest : ok   Tipp auf Slicen startet das Slicen (busy=Slicen …, result=false)
+12-07 07:04:24.655  4102  4343 I AppTest : ok   Keine Fehlermeldung
+12-07 07:04:24.656  4102  4343 I AppTest : ok   Ergebnis da
+12-07 07:04:25.722  4102  4343 I AppTest : ok   Farbwechsel im G-code (7)
+12-07 07:04:26.170  4102  4343 I AppTest : ok   Pause (M601) genau einmal (1)
+12-07 07:04:26.171  4102  4343 I AppTest : ok   Filamentliste für Anycubic-App: 2 Filamente (; paint_info = [{"material_type":"PLA","paint_color":[255,255,255],"paint_index":0},{"material_type":"PLA","paint_color":[211,47,47],"paint_index":1}])
+12-07 07:04:26.171  4102  4343 I AppTest : ok   Vorschaubild
+12-07 07:04:26.410  4102  4343 I AppTest : ok   G-code: Außenwand 45 mm/s (; outer_wall_speed = 45)
+12-07 07:04:26.457  4102  4343 I AppTest : ok   G-code: Naht hinten
+12-07 07:04:26.700  4102  4343 I AppTest : ok   G-code: Fluss gesamt geändert (; print_flow_ratio = 0.98)
+12-07 07:04:26.700  4102  4343 I AppTest : ok   Zeit und Gewicht plausibel (92 min, 25.3354 g)
+12-07 07:04:26.701  4102  4343 I AppTest :      Ergebnis: 92 min, 25.3 g, 240 Schichten, 6 Farbwechsel
+12-07 07:04:27.753  4102  4343 I AppTest : == Ergebnis: Aufteilung nach Element, Filament und Farbwechsel
+12-07 07:04:27.800  4102  4343 I AppTest :      Speicher: maps 2354 (anon=246, [anon:dalvik-thread=60, [anon:dalvik-large=58, [anon:.bss]=57) · RSS 431 MB · virt 14837 MB · Java 32 MB
+12-07 07:04:27.801  4102  4343 I AppTest : ok   Aufteilung von der Engine
+12-07 07:04:27.801  4102  4343 I AppTest : ok   Elemente: Außenwand, Innenwand, Füllung (Außenwand, Innenwand, Füllung, Massive Füllung, Reinigungsturm, Brücke innen, Lückenfüllung, Deckfläche, Brücke, Bodenfläche, Überhangwand)
+12-07 07:04:27.802  4102  4343 I AppTest : ok   Zwei Filamente aufgeteilt (2)
+12-07 07:04:27.802  4102  4343 I AppTest : ok   Summe je Filament = Gesamtgewicht (25.3 g / 25.3 g)
+12-07 07:04:27.802  4102  4343 I AppTest : ok   Farbwechsel mit Zeit (6× · 885 s)
+12-07 07:04:27.803  4102  4343 I AppTest :      Außenwand                1467 s    5.45 g
+12-07 07:04:27.803  4102  4343 I AppTest :      Innenwand                 853 s    7.01 g
+12-07 07:04:27.803  4102  4343 I AppTest :      Füllung                   577 s    5.26 g
+12-07 07:04:27.804  4102  4343 I AppTest :      Massive Füllung           346 s    3.13 g
+12-07 07:04:27.804  4102  4343 I AppTest :      Reinigungsturm            226 s    2.09 g
+12-07 07:04:27.804  4102  4343 I AppTest :      Brücke innen              137 s    0.73 g
+12-07 07:04:27.805  4102  4343 I AppTest :      Farbwechsel: 6×, 885 s, gespült 0.00 g
+12-07 07:04:27.850  4102  4343 I AppTest : ok   Tabelle Elemente sichtbar
+12-07 07:04:30.522  4102  4343 I AppTest : ok   Filament zugeklappt
+12-07 07:04:31.316  4102  4343 I AppTest : ok   Farbwechsel-Block
+12-07 07:04:32.460  4102  4343 I AppTest : == Ergebnis: Vorschau-Schalter
+12-07 07:04:32.507  4102  4343 I AppTest :      Speicher: maps 2369 (anon=246, [anon:dalvik-large=73, [anon:dalvik-thread=60, [anon:.bss]=57) · RSS 456 MB · virt 14832 MB · Java 30 MB
+12-07 07:04:45.577  4102  4343 I AppTest : ok   Farbskala Geschwindigkeit
+12-07 07:04:50.536  4102  4343 I AppTest : ok   Farbskala Schichthöhe
+12-07 07:04:50.539  4102  4343 I AppTest : ok   Schichthöhe und Geschwindigkeit angezeigt (Schichthöhe 0,20 mm · Geschwindigkeit 20 mm/s)
+12-07 07:04:59.153  4102  4343 I AppTest : ok   Vorschau liest Schichthöhen (0.20–0.20 mm)
+12-07 07:04:59.154  4102  4343 I AppTest : ok   Vorschau liest Geschwindigkeiten (max 250 mm/s)
+12-07 07:04:59.154  4102  4343 I AppTest :      Vorschau: Schichthöhe 0.20–0.20 mm, Geschwindigkeit bis 250 mm/s
+12-07 07:05:00.211  4102  4343 I AppTest : ok   Draufsicht ohne 3D
+12-07 07:05:00.679  4102  4343 I AppTest : ok   3D-Vorschau da
+12-07 07:05:00.680  4102  4343 I AppTest : == Ergebnis: Teilen, Öffnen mit, Speichern
+12-07 07:05:00.767  4102  4343 I AppTest :      Speicher: maps 2428 (anon=254, [anon:dalvik-large=118, [anon:dalvik-thread=60, [anon:.bss]=57) · RSS 539 MB · virt 14862 MB · Java 43 MB
+12-07 07:05:06.911  4102  4343 I AppTest : ok   Teilen: G-code als Datei (content://com.michi635.slicer.files/gcode/3DBenchy.gcode)
+12-07 07:05:06.935  4102  4343 I AppTest : ok   Geteilte Datei lesbar (7550389 Bytes)
+12-07 07:05:07.284  4102  4343 I AppTest : ok   Öffnen mit: Ansehen-Anfrage (content://com.michi635.slicer.files/gcode/3DBenchy.gcode)
+12-07 07:05:07.800  4102  4343 I AppTest : ok   Speichern unter: Datei geschrieben (7550389 Bytes)
+12-07 07:05:07.815  4102  4343 I AppTest : ok   Meldung „G-code gespeichert.“ (G-code gespeichert.)
+12-07 07:05:08.395  4102  4343 I AppTest : ok   Meldung mit OK geschlossen
+12-07 07:05:08.866  4102  4343 I AppTest : ok   Zurück zur Platte
+12-07 07:05:08.867  4102  4343 I AppTest : == Slicen 2: Benchy mit Farbwechsel nach Höhe
+12-07 07:05:08.913  4102  4343 I AppTest :      Speicher: maps 2419 (anon=250, [anon:dalvik-large=118, [anon:dalvik-thread=60, [anon:.bss]=57) · RSS 331 MB · virt 14844 MB · Java 38 MB
+12-07 07:05:10.740  4102  4343 I AppTest : ok   Nur noch Benchy
+12-07 07:05:12.225  4102  4343 I AppTest : ok   Pause entfernt
+12-07 07:05:19.903   133   133 I lowmemorykiller: lmkd data connection established
+12-07 07:05:19.934   133   133 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-07 07:05:19.935   133   133 I lowmemorykiller: Properties reinitilized
+12-07 07:05:19.956  6357  6357 I lowmemorykiller: lmkd updated properties successfully
+12-07 07:05:19.957   133   133 I lowmemorykiller: lmkd data connection dropped
+12-07 07:05:19.957   133   133 I lowmemorykiller: closing lmkd data connection
+12-07 07:05:21.779  4102  4343 I AppTest : ok   Zwei Farbwechsel (8 mm → Slot 2, 27 mm → Slot 3) ([ColorChange(z=8.0, slot=2), ColorChange(z=27.0, slot=3)])
+12-07 07:05:24.851  4102  4343 I AppTest : ok   Slicen-Knopf auf der Platte vorhanden (1)
+12-07 07:05:24.853  4102  4343 I AppTest :      Slicen-Knopf: SemanticsConfiguration@e3f585d{ mergeDescendants=true, OnClick : AccessibilityAction(label=null, action=Function0<java.lang.Boolean>), Focused : false, RequestFocus : AccessibilityAction(label=null, a
+12-07 07:05:25.424  4102  4343 I AppTest : ok   Tipp auf Slicen startet das Slicen (busy=Slicen …, result=false)
+12-07 07:05:30.052  4102  4343 I AppTest : ok   Keine Fehlermeldung
+12-07 07:05:30.311  4102  4343 I AppTest : ok   Werkzeugfolge T0 → T1 → T2 ([T0, T1, T2])
+12-07 07:05:30.312  4102  4343 I AppTest : ok   Genau zwei Farbwechsel (3)
+12-07 07:05:30.312  4102  4343 I AppTest :      Ergebnis: 53 min, 14.7 g, 240 Schichten
+12-07 07:05:32.346  4102  4343 I AppTest : == Slicen 3: Kobra X, Extra stabil, zwei Farben
+12-07 07:05:32.391  4102  4343 I AppTest :      Speicher: maps 2384 (anon=256, [anon:dalvik-large=71, [anon:dalvik-thread=60, [anon:.bss]=57) · RSS 408 MB · virt 14851 MB · Java 28 MB
+12-07 07:05:40.421  4102  4343 I AppTest : ok   Kobra X + Extra stabil (0.20mm Extra stabil @Anycubic Kobra X)
+12-07 07:05:43.955  4102  4343 I AppTest : ok   Benchy + Würfel ([3DBenchy, OrcaCube_v2])
+12-07 07:05:44.852  4102  4343 I AppTest : ok   Würfel auf Slot 2
+12-07 07:05:46.923  4102  4343 I AppTest : ok   Reinigungsturm geplant (PrimeTower(x=20.027875900268555, y=221.81229972839355, width=18.15982437133789, depth=18.15982437133789))
+12-07 07:05:49.870  4102  4343 I AppTest : ok   Slicen-Knopf auf der Platte vorhanden (1)
+12-07 07:05:49.872  4102  4343 I AppTest :      Slicen-Knopf: SemanticsConfiguration@a34cbc0{ mergeDescendants=true, OnClick : AccessibilityAction(label=null, action=Function0<java.lang.Boolean>), Focused : false, RequestFocus : AccessibilityAction(label=null, a
+12-07 07:05:50.458  4102  4343 I AppTest : ok   Tipp auf Slicen startet das Slicen (busy=Slicen …, result=false)
+12-07 07:05:58.010  4102  4343 I AppTest : ok   Keine Fehlermeldung
+12-07 07:05:58.360  4102  4343 I AppTest : ok   Kobra-X-Start (G9111)
+12-07 07:05:58.458  4102  4343 I AppTest : ok   Wandlinien 5 (Extra stabil)
+12-07 07:05:59.207  4102  4343 I AppTest : ok   Zwei Farben (152)
+12-07 07:05:59.208  4102  4343 I AppTest :      Ergebnis: 122 min, 36.5 g, 240 Schichten, 151 Farbwechsel
+12-07 07:06:00.804  4102  4343 I AppTest : == Slicen über das Symbol oben (ausserhalb der Platte)
+12-07 07:06:00.862  4102  4343 I AppTest :      Speicher: maps 2393 (anon=267, [anon:dalvik-large=60, [anon:dalvik-thread=60, [anon:.bss]=57) · RSS 483 MB · virt 14886 MB · Java 52 MB
+12-07 07:06:13.222  4102  4343 I AppTest : ok   Slicen vom Symbol oben
+12-07 07:06:13.767  4102  4343 I AppTest : == Doppeltes Antippen von Slicen startet nur einen Vorgang
+12-07 07:06:13.814  4102  4343 I AppTest :      Speicher: maps 2423 (anon=267, [anon:dalvik-large=90, [anon:dalvik-thread=60, [anon:.bss]=57) · RSS 619 MB · virt 14866 MB · Java 42 MB
+12-07 07:06:27.114  4102  4343 I AppTest : ok   Kein Fehler nach doppeltem Antippen
+12-07 07:06:27.759  4102  4343 I AppTest : == Platte leeren
+12-07 07:06:27.844  4102  4343 I AppTest :      Speicher: maps 2432 (anon=267, [anon:dalvik-large=98, [anon:dalvik-thread=60, [anon:.bss]=57) · RSS 657 MB · virt 14864 MB · Java 31 MB
+12-07 07:06:28.318  4102  4343 I AppTest : ok   Platte leer
+12-07 07:06:29.374  4102  4343 I AppTest : == 0 Fehler
+12-07 07:06:29.495   518   548 W ActivityManager: Slow operation: 70ms so far, now at startProcess: returned from zygote!
+12-07 07:06:29.498   518   548 W ActivityManager: Slow operation: 73ms so far, now at startProcess: done updating battery stats
+12-07 07:06:29.498   518   548 W ActivityManager: Slow operation: 73ms so far, now at startProcess: building log message
+12-07 07:06:29.498   518   548 I ActivityManager: Start proc 6407:com.michi635.slicer.test/u0a193 for next-top-activity {com.michi635.slicer.test/androidx.test.core.app.InstrumentationActivityInvoker$EmptyActivity}
+12-07 07:06:29.498   518   548 W ActivityManager: Slow operation: 74ms so far, now at startProcess: starting to update pids map
+12-07 07:06:29.498   518   548 W ActivityManager: Slow operation: 74ms so far, now at startProcess: done updating pids map
+12-07 07:06:29.819   518  1107 I ActivityManager: Flag disabled. Ignoring finishAttachApplication from uid: 10193. pid: 6407
+12-07 07:06:30.589   518  1919 I ActivityManager: Force stopping com.michi635.slicer appid=10192 user=0: finished inst
+12-07 07:06:30.700   518  1919 E ActivityManager: Unable to freeze binder for 4102: -11
+12-07 07:06:30.714   518  1919 I ActivityManager: Killing 4102:com.michi635.slicer/u0a192 (adj 0): stop com.michi635.slicer due to finished inst
+12-07 07:06:31.006   518   538 W ActivityManager: setHasOverlayUi called on unknown pid: 4102
