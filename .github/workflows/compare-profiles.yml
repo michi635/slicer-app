@@ -34,13 +34,17 @@ jobs:
           set -e
           # Anycubic's apt index is not public (403); the Arch Linux package keeps the link of the current version
           git clone -q --depth 1 https://aur.archlinux.org/anycubicslicernext-bin.git aur || true
-          file=$(grep -hoE "https://cdn-universe-slicer\.anycubic\.com/[^\" ]+\.deb" aur/.SRCINFO aur/PKGBUILD 2>/dev/null | head -1)
-          [ -n "$file" ] || file="https://cdn-universe-slicer.anycubic.com/prod/dists/noble/main/binary-amd64/AnycubicSlicerNext-1.3.7171_20250928_162543-Ubuntu_24_04_2_LTS.deb"
+          grep -E "source|http" aur/.SRCINFO || true
+          # .SRCINFO has the link with the version filled in ("source = name::https://...deb" or plain)
+          file=$(grep -E "^\s*source(_x86_64)?\s*=" aur/.SRCINFO | grep -oE "https?://[^ ]+" | grep -iE "\.(deb|appimage)$" | head -1)
+          [ -n "$file" ] || { echo "no link found"; exit 1; }
           grep -hE "^\s*pkgver|^pkgver" aur/.SRCINFO aur/PKGBUILD 2>/dev/null | head -2 || true
           printf "%s\n" "$(basename "$file")" > asn-version.txt
           echo "Package: $file"
-          curl -fsSL -o asn.deb "$file"
-          dpkg-deb -x asn.deb asn
+          case "$file" in
+            *.deb) curl -fsSL -o asn.deb "$file"; dpkg-deb -x asn.deb asn ;;
+            *) curl -fsSL -o asn.AppImage "$file"; chmod +x asn.AppImage; ./asn.AppImage --appimage-extract >/dev/null; mv squashfs-root asn ;;
+          esac
           dir=$(find asn -type d -path "*resources/profiles" | head -1)
           echo "Profiles: $dir"
           ls "$dir" | head -50
